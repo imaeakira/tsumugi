@@ -1684,7 +1684,7 @@ body.theme-night .mix-active-tag {
 .p-lv0 { fill: none; stroke: var(--teal); stroke-width: 2; }
 .p-lv1 { fill: #9ED3C6; stroke: var(--teal); stroke-width: 1.2; }
 .p-lv2 { fill: #E3AE58; stroke: #B68029; stroke-width: 1; }
-.p-lv3 { fill: #D65E3C; stroke: #B24425; stroke-width: 1; }
+.p-lv3 { fill: #A93A1C; stroke: #7E2A13; stroke-width: 1; }
 
 .people-legend {
   display: flex;
@@ -1708,7 +1708,7 @@ body.theme-night .mix-active-tag {
 .pl-dot.lv0 { border: 2px solid var(--teal); }
 .pl-dot.lv1 { background: #9ED3C6; border: 1px solid var(--teal); }
 .pl-dot.lv2 { background: #E3AE58; }
-.pl-dot.lv3 { background: #D65E3C; }
+.pl-dot.lv3 { background: #A93A1C; }
 
 .clock-controls {
   margin-top: 8px;
@@ -2017,7 +2017,7 @@ button:disabled { cursor: default; opacity: 0.52; }
 #modal-pause .freq-grid { margin-top: 4px; }
 #modal-pause .toggle-list { gap: 5px; }
 #play-night-pill { white-space: nowrap; }
-.quiet-note { text-wrap: balance; }
+.quiet-note { text-wrap: balance; white-space: pre-line; }
 .people-legend { display: grid; grid-template-columns: repeat(2,auto); }
 @media (max-height: 670px) and (max-width: 500px) {
   .people-grid { padding: 6px; margin-top: 3px; gap: 2px; }
@@ -2082,6 +2082,9 @@ body:has(.overlay.open) { overflow: hidden; }
 @media (max-height: 500px) and (max-width: 599px) {
   .choice-tray { max-height: 45dvh; overflow: auto; }
 }
+#tray-prompt:focus { outline: none; }
+/* On a computer the side panel has to end inside the window: show only the mix in use. */
+.sight-column .mix-item:not(.is-active) { display: none; }
 </style>
 </head>
 <body>
@@ -2145,10 +2148,11 @@ body:has(.overlay.open) { overflow: hidden; }
 
       <div class="honesty-box" role="note">
         <strong>はじめにお伝えすること：</strong><br>
-        これは台本で動く見本です。AI は動いていません。選んだ内容は、どこにも送りません。蓮も50人も架空です。
+        これは台本で動く見本です。AI は動いていません。選んだ内容は、どこにも送りません（途中の続きだけ、このタブを閉じるまで残ります）。蓮も50人も架空です。
       </div>
 
       <div class="btn-row">
+        <button type="button" class="btn-primary" id="btn-resume-trip" hidden></button>
         <button type="button" class="btn-primary" id="btn-start-ren">蓮になってみる（約3分）</button>
         <button type="button" class="btn-secondary" id="btn-jump-clock">50人と、時計を見る</button>
       </div>
@@ -2171,7 +2175,7 @@ body:has(.overlay.open) { overflow: hidden; }
 
       <h2 id="feeling-heading">蓮の気持ちを1つ選ぶ</h2>
       <p class="lead">
-        蓮は、プログラミングが好きな高校2年生。オンラインで学んでいます。この二週間をどんな気持ちで過ごすか、ひとつ決めてみてください。
+        蓮は、プログラミングが好きな高校2年生（これは、つむぎにも伝えてあります）。オンラインで学んでいます。この二週間をどんな気持ちで過ごすか、ひとつ決めてみてください。
       </p>
 
       <div class="hidden-badge">
@@ -2221,7 +2225,7 @@ body:has(.overlay.open) { overflow: hidden; }
 
       <div style="margin-top:18px;">
         <h3>1. 声をかけてもらう回数</h3>
-        <p class="body-sm">調子が心配なときでも、ここで決めた回数より増やしません。</p>
+        <p class="body-sm">調子が心配なときでも、ここで決めた回数より増やしません。夜は声をかけません。</p>
         <div class="freq-grid" role="group" aria-label="声をかけてもらう回数">
           <button type="button" class="choice-card" id="freq-1" data-freq="1" aria-pressed="false">
             <span class="choice-card-title">週1回</span>
@@ -2236,7 +2240,7 @@ body:has(.overlay.open) { overflow: hidden; }
 
       <div style="margin-top:20px;">
         <h3>2. 見せる記録</h3>
-        <p class="body-sm">学習・ログイン・チャットの記録です。書いた内容は見えません。</p>
+        <p class="body-sm">学習・ログイン・チャットの記録です。書いた内容は見えません。このほかに、つむぎへの返事を、次の言葉を選ぶのに使います。</p>
         <div class="option-list" id="share-options" role="group" aria-label="見せる記録">
           <button class="choice-card" data-share="all" aria-pressed="false">3つとも見せる</button>
           <button class="choice-card" data-share="some" aria-pressed="false">えらんで見せる</button>
@@ -2299,7 +2303,7 @@ body:has(.overlay.open) { overflow: hidden; }
 
         <div class="choice-tray" id="choice-tray">
           <div class="tray-label">
-            <span id="tray-prompt">蓮の一日を選ぶ</span>
+            <span id="tray-prompt" tabindex="-1">蓮の一日を選ぶ</span>
             <span class="tray-hint" id="tray-hint"></span>
           </div>
           <div class="choice-buttons" id="choice-buttons"></div>
@@ -2438,12 +2442,12 @@ body:has(.overlay.open) { overflow: hidden; }
                 <span class="risk-num" id="clock-risk-num">34</span>
                 <span class="risk-denom">人 / 50人</span>
               </div>
-              <span class="note-small" id="clock-stage-tag">同じ50人のデータ</span>
+              <span class="note-small" id="clock-stage-tag">1周で24時間の時計</span>
             </div>
           </div>
 
           <div>
-            <div class="people-grid" id="people-grid" aria-label="架空の50人の判定結果"></div>
+            <div class="people-grid" id="people-grid" role="img" aria-label="架空の50人の判定結果"></div>
 
             <div class="people-legend" id="people-legend"></div>
 
@@ -2511,7 +2515,7 @@ body:has(.overlay.open) { overflow: hidden; }
         </div>
 
         <p class="note-small" style="margin-top:10px;">
-          ※ 夜に勉強するのが悪い、という話ではありません。本当に見たいのは、その人の「いつも」からの変化です。7時は二つの時間帯の境目で、どちらにも含まれるので両方が100になります。
+          ※ 夜に勉強するのが悪い、という話ではありません。本当に見たいのは、その人の「いつも」からの変化です。直した後も、夜に勉強する人は100のままで、ここはまだ課題です。7時は二つの時間帯の境目で、どちらにも含まれるので両方が100になります。
         </p>
       </details>
 
@@ -2743,7 +2747,7 @@ body:has(.overlay.open) { overflow: hidden; }
       sceneIdx:0, phase:'idle', currentDay:1, blockedUntil:0,
       records:{}, visibleFrom:byKey(() => 1), freqChanged:false,
       outreachTotal:0, outreachByWeek:{1:0,2:0}, outreachDays:[], receivedMessages:[],
-      replyFollowupsCount:0, skipNext:false, deferred:false, hardship:0, game:false,
+      replyFollowupsCount:0, skipNext:'', resting:false, deferred:false, hardship:0, game:false,
       bridgeDay:null, bridgeChoice:null, knotState:'none'
     };
   }
@@ -2835,6 +2839,7 @@ body:has(.overlay.open) { overflow: hidden; }
     clearTimers();
     state.sessionId += 1;
     state.screen = name;
+    if (name !== 'intro') trap();
 
     SCREENS.forEach((s) => {
       const el = document.getElementById('screen-' + s);
@@ -2865,6 +2870,68 @@ body:has(.overlay.open) { overflow: hidden; }
     heading.focus({preventScroll:true});
   }
 
+  /* One spare history entry lets the phone's back gesture close a dialog or step back a screen. */
+  let trapped = false, clockFrom = 'intro';
+  function trap() {
+    if (trapped) return;
+    trapped = true;
+    history.pushState(null,'');
+  }
+  function goBack() {
+    trapped = false;
+    if (dialogs.length) {
+      closeModal(dialogs.at(-1).el.id);
+      if (state.screen !== 'intro') trap();
+      return;
+    }
+    switch (state.screen) {
+      case 'intro': history.back(); break;
+      case 'play': openModal('modal-pause'); break;
+      case 'promise': showScreen('feeling'); break;
+      case 'ending': showScreen('clock'); break;
+      case 'stopped': $('btn-resume-play') ? resumePlay() : showScreen('intro'); break;
+      case 'clock':
+        if (clockFrom === 'stopped' || clockFrom === 'reveal') {
+          showScreen(clockFrom);
+          if (clockFrom === 'reveal') renderRevealThreadSVG();
+        } else showScreen('intro');
+        break;
+      default: showScreen('intro');
+    }
+  }
+  function resumePlay() {
+    showScreen('play');
+    updatePlayHUD(false);
+    scrollChatToBottom();
+  }
+  // The start of the current scene stays in this tab only, so a reload does not lose the journey.
+  const TRIP = 'tsumugi-trip';
+  function keepTrip() {
+    const at = Object.fromEntries(Object.keys({...preferences(),...journey()}).map(k => [k,state[k]]));
+    try { sessionStorage.setItem(TRIP,JSON.stringify({at,log:$('chat-stream').innerHTML})); } catch {}
+  }
+  function forgetTrip() {
+    $('btn-resume-trip').hidden = true;
+    try { sessionStorage.removeItem(TRIP); } catch {}
+  }
+  function offerTrip() {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(TRIP)); } catch {}
+    const scene = SCENES[saved?.at?.sceneIdx];
+    if (!scene || !saved.at.freq) return;
+    const b = $('btn-resume-trip');
+    b.textContent = `続きから（${scene.label}）`;
+    b.hidden = false;
+    b.onclick = () => {
+      b.hidden = true;
+      Object.assign(state,saved.at,{blockedUntil:0});
+      $('chat-stream').innerHTML = saved.log;
+      updatePromiseUI();
+      showScreen('play');
+      enterScene(state.sceneIdx);
+    };
+  }
+
   const dialogs = [];
   function syncInert() {
     $('app-main').inert = document.querySelector('header').inert = !!dialogs.length;
@@ -2877,6 +2944,7 @@ body:has(.overlay.open) { overflow: hidden; }
     if (id === 'modal-sight') renderSightInto($('mobile-sight-host'));
     if (id === 'modal-pause') syncMidPromiseControls();
     dialogs.push({el, opener});
+    trap();
     el.classList.add('open');
     syncInert();
     el.querySelector('.dialog-card').scrollTop = 0;
@@ -2934,11 +3002,13 @@ body:has(.overlay.open) { overflow: hidden; }
     const bridge = day === 12 || (day === 14 && state.deferred);
     const full = count >= (state.freq === '1' ? 1 : 3);
     const reserved = state.freq === '1' && day === 8;
+    const reason = state.resting ? 'rest' : state.skipNext;
+    state.resting = false;
     if (full || reserved) return {reason: full ? 'pace' : 'later'};
-    if (state.skipNext) {
-      state.skipNext = false;
+    if (reason) {
+      state.skipNext = '';
       if (day === 12) state.deferred = true;
-      return {reason:'silent'};
+      return {reason};
     }
     return {send:true, bridge};
   }
@@ -2954,7 +3024,7 @@ body:has(.overlay.open) { overflow: hidden; }
     if (bridge) {
       return hard
         ? '蓮さん、約束の日だから、少しだけ。だれかと話したくなったら、プログラミングの好きな先輩も、先生もいるよ。いまじゃなくても大丈夫。'
-        : '蓮さん、約束の日だから、顔を出したよ。そういえば、プログラミングの話ができる先輩がいるんだ。のぞくだけでもいいし、先生に「少し話したい」とだけ伝えることもできるよ。';
+        : '蓮さん、約束の日だから、顔を出したよ。はじめに教えてくれた、プログラミングの話ができる先輩がいるんだ。のぞくだけでもいいし、先生に「少し話したい」とだけ伝えることもできるよ。';
     }
     const now = view.known.find(key => observation(sc.day,key));
     const why = [
@@ -2964,7 +3034,7 @@ body:has(.overlay.open) { overflow: hidden; }
       '',
       gap ? `蓮さん、今日で二週間だね。${gap}が空いてたから、ひとことだけ。` : '蓮さん、今日で二週間だね。最後の約束の日だから、来てみたよ。'
     ][i];
-    if (!i) return why + (now ? `${labels[now]}の記録を見て、声をかけたよ。最近、どう？` : '約束の日だから、声をかけたよ。最近、どう？');
+    if (!i) return why + (now ? `${now === 'chat' ? 'チャットに書いた日の記録だけ' : labels[now] + 'の記録を'}見て、声をかけたよ。最近、どう？` : '約束の日だから、声をかけたよ。最近、どう？');
     const soft = ['','今日はあいさつだけだよ。','返事は、しなくても大丈夫だよ。','','ゆっくりしててね。'];
     const chat = ['','最近、どんな音楽を聴いてる？','プログラミング、最近なにか作ってる？','','今日はどんな一日だった？'];
     const games = ['','この前のゲーム、まだ続いてる？','話してくれたゲーム、あれからどう？','','あのゲーム、どこまで進んだ？'];
@@ -3179,9 +3249,9 @@ body:has(.overlay.open) { overflow: hidden; }
     if (firstOutreach) {
       const ox = startX + (firstOutreach / 2 - 1) * step;
       parts.push(`<line x1="${ox.toFixed(1)}" y1="${midY + 12}" x2="${ox.toFixed(1)}" y2="104" stroke="rgba(196,139,54,0.45)" stroke-width="1"/>`);
-      parts.push(`<text x="${(x1 - 6).toFixed(1)}" y="120" text-anchor="start" font-size="13" font-weight="700" fill="${colOchre}">${firstOutreach}日目・声かけ</text>`);
+      parts.push(`<text x="${(x1 - 6).toFixed(1)}" y="120" text-anchor="start" font-size="13" font-weight="700" fill="#7E5412">${firstOutreach}日目・声かけ</text>`);
     }
-    parts.push(`<text x="${(x14 + 6).toFixed(1)}" y="120" text-anchor="end" font-size="13" font-weight="700" fill="${colCoral}">${state.bridgeDay ? state.bridgeDay + "日目・" + bridgeWord : "紹介はお休み"}</text>`);
+    parts.push(`<text x="${(x14 + 6).toFixed(1)}" y="120" text-anchor="end" font-size="13" font-weight="700" fill="#A93F20">${state.bridgeDay ? state.bridgeDay + "日目・" + bridgeWord : "紹介はお休み"}</text>`);
 
     svg.innerHTML = parts.join('');
 
@@ -3263,12 +3333,13 @@ body:has(.overlay.open) { overflow: hidden; }
       <div class="sight-section">
         <div class="sight-title"><span class="sight-num">2</span>見えた記録の変化</div>
         <div class="obs-box">${view.obsText}</div>
-        <p class="note-small" style="margin-top:6px;">はじめに選んだ気持ちは見えません。</p>
+        <p class="note-small" style="margin-top:6px;">はじめに選んだ気持ちは見えません。返事は、次の言葉を選ぶのに使います。</p>
       </div>
 
       <div class="sight-section">
         <div class="sight-title"><span class="sight-num">3</span>設計メモ：話題の混ぜ方の目安</div>
         <div class="mix-list">${mixHTML}</div>
+        ${view.known.length ? '' : '<p class="note-small">見えた記録がないあいだは、目安を選びません。</p>'}
         <p class="note-small">設計で決めた配合の目安です。この見本の文は、前もって書いてある台本です。</p>
       </div>
 
@@ -3400,7 +3471,7 @@ body:has(.overlay.open) { overflow: hidden; }
     trayPrompt.textContent = 'つむぎからメッセージが届いています';
     trayHint.textContent = 'タップで早送り';
     trayBtns.className = 'choice-buttons';
-    trayBtns.innerHTML = '';
+    clearTray();
     const ffBtn = document.createElement('button');
     ffBtn.type = 'button';
     ffBtn.className = 'fast-forward-btn';
@@ -3418,6 +3489,7 @@ body:has(.overlay.open) { overflow: hidden; }
 
   function startTwoWeeks() {
     if ($('btn-begin-days').disabled) return;
+    $('btn-resume-trip').hidden = true;
     Object.assign(state,journey());
     $('chat-stream').replaceChildren();
     showScreen('play');
@@ -3432,12 +3504,18 @@ body:has(.overlay.open) { overflow: hidden; }
     $('chat-stream').append(el);
     scrollChatToBottom();
   }
+  function clearTray() {
+    const box = $('choice-buttons');
+    // Keep the keyboard position when the pressed button disappears.
+    if (box.contains(document.activeElement)) $('tray-prompt').focus({preventScroll:true});
+    box.replaceChildren();
+    return box;
+  }
   function choices(prompt, group, options, choose) {
     $('tray-prompt').textContent = prompt;
     $('tray-hint').textContent = '';
-    const box = $('choice-buttons');
+    const box = clearTray();
     box.className = 'choice-buttons two-col';
-    box.replaceChildren();
     state.blockedUntil = Math.max(state.blockedUntil, performance.now()+300);
     for (const [key,text] of options) {
       const b = document.createElement('button');
@@ -3458,6 +3536,7 @@ body:has(.overlay.open) { overflow: hidden; }
     state.currentDay = sc.day-1;
     state.phase = 'action';
     state.blockedUntil = i ? performance.now()+350 : 0;
+    keepTrip();
     updatePlayHUD(false);
     focusHeading('play');
     appendDivider(sc.label);
@@ -3473,22 +3552,28 @@ body:has(.overlay.open) { overflow: hidden; }
           renderNextButton('つぎの日の昼へ', () => {
             state.blockedUntil = performance.now()+350;
             appendDivider('8日目・つぎの日の昼');
-            deliver(sc);
+            deliver(sc,key);
           });
-        } else deliver(sc);
+        } else deliver(sc,key);
       });
   }
-  function deliver(sc) {
+  function seenText(view) {
+    return view.gapKey ? `${labels[view.gapKey]}が${view.gaps[view.gapKey] > 1 ? view.gaps[view.gapKey] + '回続けて' : '今回は'}なし`
+      : view.known.length ? view.known.map(k => labels[k]).join('・') : 'なし（変化は分からない）';
+  }
+  function deliver(sc,did) {
     state.currentDay = sc.day;
     const pick = decide(sc.day);
     if (!pick.send) {
       updatePlayHUD(true);
-      const why = pick.reason === 'silent' ? '前の返事がなかったので、間を空けています'
-        : pick.reason === 'later' ? '今週の1回は、もう少し先に取ってあります' : '週1回の約束に合わせています';
+      const why = {
+        silent:'前の返事がなかったので、間を空けています', asked:'「そっとしておいて」と聞いたので、お休みしています',
+        rest:'お休みの日にしたので', later:'今週の1回は、もう少し先に取ってあります', pace:'週1回の約束に合わせています'
+      }[pick.reason];
       note(`つむぎは、今日は声をかけませんでした（${why}）`,pick.reason);
       state.phase = 'quiet';
       $('tray-prompt').textContent = '　';
-      $('choice-buttons').replaceChildren();
+      clearTray();
       state.pendingFastForward = nextStep;
       schedule(nextStep,500);
       return;
@@ -3503,15 +3588,17 @@ body:has(.overlay.open) { overflow: hidden; }
     state.receivedMessages.push({day:sc.day,text,tier:view.tier});
     state.phase = 'typing';
     updatePlayHUD(true);
+    if (did === 'none') appendNarr('（スマホの通知が、そっと光った）');
     appendTsumugiMessage(text, () => {
       if (pick.bridge) note('（選ぶまで、先輩にも先生にも、何も伝わりません）','privacy');
-      note(`約束の範囲：今週${state.outreachByWeek[wk]}回目`,'count');
+      note(`見えた記録：${seenText(view)}\n約束の範囲：今週${state.outreachByWeek[wk]}回目`,'count');
       state.phase = 'reply';
       const options = pick.bridge ? [
         ['senior','先輩の話を聞きたい'],['teacher','先生に伝えたい'],['pass','いまは、いい']
       ] : [
         state.sceneIdx === 0 ? ['game','ゲームが面白くて'] : ['ok','ぼちぼちかな'],
-        ['hard','ちょっとしんどい'],['pass','今日はいいや']
+        ['hard','ちょっとしんどい'],
+        [1,2].includes(state.sceneIdx) ? ['space','そっとしておいて'] : ['pass','今日はいいや']
       ];
       options.push(['silent','（返事をしない）']);
       choices('どう返事する？',pick.bridge ? 'bridge' : 'reply',options,
@@ -3520,7 +3607,7 @@ body:has(.overlay.open) { overflow: hidden; }
   }
   function respond(key,label,bridge) {
     if (key === 'silent') {
-      state.skipNext = true;
+      state.skipNext = 'silent';
       if (bridge) state.bridgeChoice = {shortLabel:'返事なし'};
       appendNarr('（返事をしない）');
       nextStep();
@@ -3540,10 +3627,12 @@ body:has(.overlay.open) { overflow: hidden; }
     if (bridge) return finishBridge(key);
     if (key === 'hard') state.hardship = 2;
     if (key === 'game') state.game = true;
+    if (key === 'space') state.skipNext = 'asked';
     const answers = {
       game:['ゲームか、いいね。こんど、どんなのか聞かせて。'],
       ok:['','そっか、ぼちぼちか。','そっか。教えてくれて、ありがとう。','','うん、ぼちぼちだね。'],
-      pass:['うん、分かった。またね。','OK、またね。','うん、また今度ね。','','うん、分かったよ。'],
+      pass:['うん、分かった。またね。','','','','うん、分かったよ。'],
+      space:['','分かった。つぎの約束の日は、声をかけないね。','分かった。つぎの約束の日は、お休みするね。'],
       hard:['そっか、しんどいんだね。話してくれてありがとう。','そうだったんだ。くわしく話さなくても大丈夫だよ。','しんどいなか、教えてくれてありがとう。','','そっか。そのひとこと、ちゃんと受け取ったよ。']
     };
     followUp(answers[key][state.sceneIdx],key === 'hard');
@@ -3589,14 +3678,17 @@ body:has(.overlay.open) { overflow: hidden; }
     prompt.textContent = isPrimary ? '二週間がおわりました' : 'つぎへ';
     hint.textContent = '';
     box.className = 'choice-buttons';
-    box.innerHTML = '';
+    clearTray();
+    state.blockedUntil = Math.max(state.blockedUntil, performance.now()+300);
 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'choice-btn primary-action';
     btn.id = 'btn-step-next';
     btn.textContent = label;
-    btn.addEventListener('click', onClick);
+    btn.addEventListener('click', () => {
+      if (btn.isConnected && performance.now() >= state.blockedUntil) onClick();
+    });
     box.appendChild(btn);
     scrollChatToBottom();
   }
@@ -3614,16 +3706,18 @@ body:has(.overlay.open) { overflow: hidden; }
     return history + (hadRecord ? '' : '。記録は一度もありませんでした');
   }
   function openRevealScreen() {
+    forgetTrip();
     const card = document.querySelector(`[data-feeling="${state.feeling}"]`);
     $('rev-feeling-title').textContent = card.querySelector('.choice-card-title').textContent;
     $('rev-feeling-desc').textContent = card.querySelector('.choice-card-desc').textContent;
     const view = computeTsumugiView();
     $('rev-tsumugi-tier').textContent = !view.known.length ? '変化は分からない' : view.gapKey ? MIX_TIERS[view.tier].label : '記録がありました';
     $('rev-tsumugi-obs').textContent = view.obsText;
-    $('rev-sample-quote').textContent = state.receivedMessages.filter(m => m.day !== state.bridgeDay).at(-1).text;
+    const got = state.receivedMessages;
+    $('rev-sample-quote').textContent = (got.filter(m => m.day !== state.bridgeDay).at(-1) || got.at(-1))?.text || '（この二週間、声かけは届きませんでした）';
     setReframeTab(state.feeling);
     $('rev-facts').innerHTML = `<div class="fact-tile"><div class="fact-k">届いた声かけ</div>
-      <div class="fact-v">1週目 ${state.outreachByWeek[1]}回、2週目 ${state.outreachByWeek[2]}回</div></div>` +
+      <div class="fact-v">1週目 ${state.outreachByWeek[1]}回、2週目 ${state.outreachByWeek[2]}回</div>${state.freqChanged ? `<div class="note-small">途中で約束を変えました（いまは${state.freq === '1' ? '週1回' : '週2〜3回'}）</div>` : ''}</div>` +
       keys.map(k => `<div class="fact-tile"><div class="fact-k">${labels[k]}</div><div class="body-sm">${permissionHistory(k)}</div></div>`).join('');
     showScreen('reveal');
     renderRevealThreadSVG();
@@ -3634,12 +3728,13 @@ body:has(.overlay.open) { overflow: hidden; }
   }
   function openStoppedScreen(mode) {
     const isRest = mode === 'rest';
+    if (!isRest) forgetTrip();
 
 
     document.getElementById('stopped-kicker').textContent = isRest ? '今日は休む' : 'つむぎをやめました';
     document.getElementById('stopped-heading').textContent = isRest ? 'わかった。今日はゆっくり休んでね' : '分かった。またね';
     document.getElementById('stopped-body').textContent = isRest
-      ? 'つむぎの声かけはお休みしました。気が向いたときに続きから戻っても、このまま終わっても大丈夫です。'
+      ? '今日はもう、つむぎから声をかけません。気が向いたときに続きから戻っても、このまま終わっても大丈夫です。'
       : 'つむぎからの声かけは、ここで止まりました。';
 
     const permLabels = { study: '学習', login: 'ログイン', chat: 'チャット' };
@@ -3668,11 +3763,7 @@ body:has(.overlay.open) { overflow: hidden; }
       resumeBtn.className = 'btn-primary';
       resumeBtn.id = 'btn-resume-play';
       resumeBtn.textContent = '続きから戻る';
-      resumeBtn.addEventListener('click', () => {
-        showScreen('play');
-        updatePlayHUD(false);
-        scrollChatToBottom();
-      });
+      resumeBtn.addEventListener('click', resumePlay);
       actions.appendChild(resumeBtn);
     }
 
@@ -3697,6 +3788,7 @@ body:has(.overlay.open) { overflow: hidden; }
 
   /* ==================== 50 PEOPLE & CLOCK LAB ==================== */
   function openClockScreen() {
+    if (state.screen !== 'ending') clockFrom = state.screen;
     showScreen('clock');
     renderClockLab();
     startClockAutoDemo();
@@ -3718,7 +3810,7 @@ body:has(.overlay.open) { overflow: hidden; }
         }
         state.clockHour = h;
         renderClockLab();
-      }, h * 260, true);
+      }, 1200 + h * 420, true);
     }
   }
 
@@ -3767,14 +3859,15 @@ body:has(.overlay.open) { overflow: hidden; }
                       stroke="${major ? '#1A313D' : 'rgba(26,49,61,0.35)'}" stroke-width="${major ? 2.6 : 1.3}" stroke-linecap="round"/>`;
     }
 
-    const isNightHour = hour >= 22 || hour <= 5;
+    // One turn is 24 hours; the shaded part is 22:00 to 6:00.
     svg.innerHTML = `
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${isNightHour ? '#E5ECEF' : '#FBF6EC'}" stroke="#1A313D" stroke-width="2.4"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#FBF6EC" stroke="#1A313D" stroke-width="2.4"/>
+      <path d="M ${cx} ${cy} L ${cx - 33} ${cy - 57.2} A 66 66 0 0 1 ${cx + 66} ${cy} Z" fill="#CBD9E0"/>
       ${ticks}
-      <text x="110" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#1A313D">0時</text>
-      <text x="198" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#1A313D">6時</text>
-      <text x="110" y="204" text-anchor="middle" font-size="16" font-weight="700" fill="#1A313D">12時</text>
-      <text x="20" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#1A313D">18時</text>
+      <text x="110" y="30" text-anchor="middle" font-size="25" font-weight="700" fill="#1A313D">0</text>
+      <text x="198" y="119" text-anchor="middle" font-size="25" font-weight="700" fill="#1A313D">6</text>
+      <text x="110" y="211" text-anchor="middle" font-size="25" font-weight="700" fill="#1A313D">12</text>
+      <text x="20" y="119" text-anchor="middle" font-size="25" font-weight="700" fill="#1A313D">18</text>
       <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#D65E3C" stroke-width="4.5" stroke-linecap="round"/>
       <circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="8" fill="#D65E3C" stroke="#FBF6EC" stroke-width="2.2"/>
       <circle cx="${cx}" cy="${cy}" r="6" fill="#1A313D"/>
@@ -3828,6 +3921,7 @@ body:has(.overlay.open) { overflow: hidden; }
       }
     }
     state.prevPeopleLevels = nextLevels;
+    $('people-grid').setAttribute('aria-label',`架空の50人。試作の判定は、リスク${counts[3]}人、兆候${counts[2]}人、軽い変化${counts[1]}人、元気${counts[0]}人`);
 
     const riskEl = document.getElementById('clock-risk-num');
     riskEl.textContent = String(counts[3]);
@@ -3947,6 +4041,7 @@ body:has(.overlay.open) { overflow: hidden; }
   }
 
   function resetToIntro() {
+    forgetTrip();
     Object.assign(state,preferences(),journey());
     $('chat-stream').replaceChildren();
     $('choice-buttons').replaceChildren();
@@ -4001,7 +4096,10 @@ body:has(.overlay.open) { overflow: hidden; }
 
     // Resize listener to keep SVG threads crisp at 1:1 CSS pixels
     window.addEventListener('resize', () => {
-      if (state.screen === 'play') renderThreadSVG(false);
+      if (state.screen === 'play') {
+        renderThreadSVG(false);
+        scrollChatToBottom();
+      }
       if (state.screen === 'reveal') renderRevealThreadSVG();
     });
 
@@ -4077,7 +4175,11 @@ body:has(.overlay.open) { overflow: hidden; }
         updatePlayHUD(false);
       });
     });
-    document.getElementById('btn-do-rest').addEventListener('click', () => openStoppedScreen('rest'));
+    document.getElementById('btn-do-rest').addEventListener('click', () => {
+      // Before today's message: skip it. After it: nothing more comes today anyway.
+      if (['action','night'].includes(state.phase)) state.resting = true;
+      openStoppedScreen('rest');
+    });
     document.getElementById('btn-do-quit').addEventListener('click', () => openStoppedScreen('quit'));
 
     // Tap chat stream to fast-forward typing
@@ -4140,8 +4242,10 @@ body:has(.overlay.open) { overflow: hidden; }
     document.getElementById('btn-end-to-clock').addEventListener('click', () => openClockScreen());
     document.getElementById('btn-end-home').addEventListener('click', () => resetToIntro());
 
+    window.addEventListener('popstate',goBack);
     updatePromiseUI();
     renderClockLab();
+    offerTrip();
   }
 
   // Expose minimal read-only debug hooks for automated verification
