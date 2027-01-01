@@ -19,4 +19,4 @@
 
 書体は Zen Maru Gothic（SIL Open Font License 1.1）を、使う文字だけに絞って同梱しています。ライセンスの文は `fonts/` にあります。
 
-原案・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）。制作には Anthropic Claude・OpenAI ChatGPT・Google Gemini の支援を使いました。
+原案・制作：今江暁（個人の取り組みで、特定の団体の公式のものではありません）。
