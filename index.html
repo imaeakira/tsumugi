@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'self' file: data:; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="theme-color" content="#FBF6EC">
+<meta name="description" content="「つむぎのいる毎日」。オンラインで学ぶ高校生の蓮になって、学ぶ人に寄り添うAIと過ごす体験ページです。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FBF6EC' stroke='%23148570' stroke-width='3'/%3E%3Cpath d='M6 18 Q16 8 26 16' fill='none' stroke='%23D65E3C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<title>二週間だけ、「蓮」になってみる｜つむぎ</title><link rel="apple-touch-icon" href="img/app-180.png"><meta name="apple-mobile-web-app-title" content="つむぎ"><meta name="application-name" content="つむぎ">
-  <meta name="description" content="AIに声をかけられる側になって、二週間を過ごす体験ページです。約3分・登録なし・無料。">
-  <meta property="og:type" content="website"><meta property="og:title" content="おせっかいなAI「つむぎ」に声をかけられてみる">
-  <meta property="og:description" content="約3分の体験ページ。登録なし・広告なし・無料。">
-  <meta property="og:url" content="https://imaeakira.github.io/tsumugi/"><meta property="og:image" content="https://imaeakira.github.io/tsumugi/img/ogp.png">
-  <meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/app-180.png">
+<meta name="apple-mobile-web-app-title" content="つむぎ">
+<meta name="application-name" content="つむぎ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="つむぎのいる毎日">
+<meta property="og:description" content="「つむぎのいる毎日」。高校生の蓮になって、三角形に線を引いたり、午後の自習室で明かりをつけたり。学ぶ人に寄り添うAIとの毎日を体験できます。">
+<meta property="og:url" content="https://imaeakira.github.io/tsumugi/">
+<meta property="og:image" content="https://imaeakira.github.io/tsumugi/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>つむぎのいる毎日</title>
 <style>
 @font-face {
   font-family: 'ZenMaruGothic';
@@ -50,29 +58,7 @@
   --radius-md: 16px;
   --radius-lg: 22px;
   --font-main: 'ZenMaruGothic', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
-  --topbar-h: 52px;
-}
-
-body.theme-night {
-  --bg-paper: #192533;
-  --bg-surface: #223244;
-  --bg-surface-strong: #2A3D52;
-  --bg-chat-tsumugi: #24364A;
-  --bg-chat-ren: #1F4447;
-  --ink: #F4EDE0;
-  --ink-soft: #C7D1D9;
-  --ink-muted: #98AAB6;
-  --teal: #57BDA8;
-  --teal-soft: rgba(87, 189, 168, 0.18);
-  --teal-deep: #7CD3C1;
-  --coral: #EB8565;
-  --coral-soft: rgba(235, 133, 101, 0.2);
-  --ochre: #E3B05C;
-  --ochre-soft: rgba(227, 176, 92, 0.2);
-  --border: rgba(244, 237, 224, 0.16);
-  --border-strong: rgba(244, 237, 224, 0.3);
-  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.28);
-  --focus: #7CD3C1;
+  --topbar-h: 58px;
 }
 
 *, *::before, *::after {
@@ -82,7 +68,7 @@ body.theme-night {
 }
 
 html {
-  font-size: 16px;
+  font-size: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -98,19 +84,12 @@ body {
   background-position: 0 0, 13px 13px;
   line-height: 1.65;
   min-height: 100dvh;
-  overflow-x: hidden;
+  line-break: strict; overflow-wrap: anywhere;
 }
 
-body.theme-night {
-  background-image:
-    radial-gradient(rgba(244, 237, 224, 0.05) 1px, transparent 0),
-    radial-gradient(rgba(87, 189, 168, 0.04) 1px, transparent 0);
-}
 
-body.mode-play {
-  height: 100dvh;
-  overflow: hidden;
-}
+
+
 
 button, input, a {
   font-family: inherit;
@@ -163,16 +142,13 @@ input:focus-visible {
   border-bottom: 1px solid var(--border);
 }
 
-body.mode-play .topbar {
-  position: relative;
-  flex-shrink: 0;
-}
+
 
 .brand-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 46px;
   padding: 4px 6px;
   border-radius: var(--radius-sm);
   font-weight: 700;
@@ -202,8 +178,8 @@ body.mode-play .topbar {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 46px;
+  min-width: 46px;
   padding: 6px 11px;
   border-radius: 999px;
   font-size: 0.875rem;
@@ -255,891 +231,7 @@ body.theme-night .chip-btn.accent-teal {
   .chip-btn {
     padding: 4px 8px;
     font-size: 0.8125rem;
-    min-width: 44px;
-  }
-}
-
-/* Main shell */
-.app-shell {
-  width: 100%;
-  min-height: calc(100dvh - var(--topbar-h));
-}
-
-body.mode-play .app-shell {
-  height: calc(100dvh - var(--topbar-h));
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.screen {
-  display: none;
-}
-
-.screen.active {
-  display: block;
-}
-
-#screen-play.active {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  height: 100%;
-}
-
-/* Standard centered page layout */
-.page-wrap {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 20px 18px 48px;
-}
-
-.page-wrap.wide {
-  max-width: 920px;
-}
-
-/* Typography helpers */
-.kicker {
-  display: inline-block;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--teal);
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
-}
-
-h1, h2, h3 {
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-}
-
-h1 {
-  font-size: clamp(1.5rem, 5vw, 2.05rem);
-}
-
-h2 {
-  font-size: clamp(1.25rem, 4vw, 1.55rem);
-}
-
-h3 {
-  font-size: 1.0625rem;
-}
-
-.lead {
-  font-size: 0.96875rem;
-  color: var(--ink-soft);
-  margin-top: 8px;
-}
-
-.note-small {
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-  line-height: 1.6;
-}
-
-.body-sm {
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-  line-height: 1.65;
-}
-
-/* Paper panels (warm woven feel, NOT stark white boxes) */
-.paper-band {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-}
-
-.paper-note {
-  background: rgba(20, 133, 112, 0.07);
-  border-left: 4px solid var(--teal);
-  border-radius: 4px var(--radius-sm) var(--radius-sm) 4px;
-  padding: 12px 14px;
-  font-size: 0.875rem;
-  color: var(--ink);
-}
-
-.paper-note.coral {
-  background: rgba(214, 94, 60, 0.08);
-  border-left-color: var(--coral);
-}
-
-/* Buttons */
-.btn-primary,
-.btn-secondary,
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font-size: 1rem;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-  transition: background-color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
-}
-
-.btn-primary {
-  background: var(--teal-btn, #0F7561);
-  color: #FBF6EC;
-  border: 2px solid var(--teal);
-}
-
-body.theme-night .btn-primary {
-  background: var(--teal);
-  color: #13202B;
-}
-
-.btn-primary:hover {
-  background: var(--teal-deep);
-  border-color: var(--teal-deep);
-}
-
-.btn-secondary {
-  background: var(--bg-surface);
-  color: var(--ink);
-  border: 1.5px solid var(--border-strong);
-}
-
-.btn-secondary:hover {
-  background: var(--bg-surface-strong);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--ink-soft);
-  border: 1px solid var(--border);
-  min-height: 44px;
-  padding: 8px 16px;
-  font-size: 0.9375rem;
-}
-
-.btn-ghost:hover {
-  background: var(--bg-surface);
-  color: var(--ink);
-}
-
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.btn-row .btn-primary,
-.btn-row .btn-secondary {
-  flex: 1 1 200px;
-}
-
-/* ==================== INTRO SCREEN ==================== */
-.hero-stage {
-  position: relative;
-  padding: 20px 18px 26px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, var(--bg-surface) 0%, rgba(251, 246, 236, 0.7) 100%);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.hero-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.avatar-circle {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2.5px solid var(--teal);
-  background: #E8F3F5;
-  flex-shrink: 0;
-}
-
-.avatar-circle.sm {
-  width: 38px;
-  height: 38px;
-  border-width: 2px;
-}
-
-.hero-body {
-  position: relative;
-  z-index: 2;
-  max-width: 540px;
-}
-
-.hero-ren-wrap {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 126px;
-  pointer-events: none;
-  opacity: 0.92;
-  z-index: 1;
-}
-
-.hero-ren-wrap img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (min-width: 640px) {
-  .hero-stage {
-    padding: 28px 28px 30px;
-  }
-  .hero-ren-wrap {
-    width: 168px;
-  }
-  .hero-body {
-    padding-right: 140px;
-  }
-}
-
-@media (max-width: 639px) {
-  .hero-body {
-    padding-right: 104px;
-  }
-  .hero-ren-wrap {
-    width: 112px;
-  }
-}
-
-.intro-note { margin-top: 14px; font-size: 0.875rem; color: var(--ink-soft); text-align: center; line-height: 1.7; }
-.intro-meta a { color: var(--teal-deep); }
-.rev-gap { margin: 16px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.7; }
-.rev-close { margin: 20px 0 0; line-height: 1.8; }
-.rev-help { display: block; margin: 18px auto 0; }
-.hero-body .lead + .lead { margin-top: 8px; }
-.rev-gap, .rev-close, .reframe-note, .lead { text-wrap: pretty; }
-
-.intro-meta {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-/* ==================== SETUP SCREENS ==================== */
-.step-dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
-.step-pip {
-  width: 28px;
-  height: 6px;
-  border-radius: 99px;
-  background: var(--bg-surface-strong);
-}
-
-.step-pip.done {
-  background: var(--teal);
-}
-
-.hidden-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--coral-soft);
-  color: #8E371E;
-  font-size: 0.875rem;
-  font-weight: 700;
-  margin-top: 12px;
-}
-
-.option-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.choice-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-  min-height: 58px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  border: 2px solid transparent;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.choice-card:hover {
-  background: var(--bg-surface-strong);
-}
-
-.choice-card[aria-pressed="true"],
-.choice-card.selected {
-  border-color: var(--teal);
-  background: var(--teal-soft);
-}
-
-.choice-card-title {
-  font-size: 1rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.choice-card-desc {
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
-.freq-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.toggle-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.toggle-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 56px;
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  border: 1.5px solid var(--border);
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.toggle-row[aria-checked="true"] {
-  border-color: var(--teal);
-  background: var(--teal-soft);
-}
-
-.toggle-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.toggle-title {
-  font-size: 0.96875rem;
-  font-weight: 700;
-}
-
-.toggle-sub {
-  font-size: 0.8125rem;
-  color: var(--ink-soft);
-}
-
-.switch-pill {
-  position: relative;
-  width: 52px;
-  height: 30px;
-  border-radius: 999px;
-  background: var(--bg-surface-strong);
-  border: 1px solid var(--border-strong);
-  flex-shrink: 0;
-  transition: background-color 0.2s ease;
-}
-
-.toggle-row[aria-checked="true"] .switch-pill {
-  background: var(--teal);
-  border-color: var(--teal);
-}
-
-.switch-knob {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #FBF6EC;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-  transition: transform 0.2s ease;
-}
-
-.toggle-row[aria-checked="true"] .switch-knob {
-  transform: translateX(22px);
-}
-
-.perm-status-note {
-  margin-top: 10px;
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
-/* ==================== PLAY SCREEN (1-SCREEN CHAT + SPLIT DESKTOP) ==================== */
-.play-grid {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-.chat-column {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.thread-bar {
-  flex-shrink: 0;
-  padding: 6px 14px 4px;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.thread-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.8125rem;
-  color: var(--ink-soft);
-  margin-bottom: 2px;
-}
-
-.day-badge {
-  font-weight: 700;
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.night-pill {
-  display: none;
-  font-size: 0.8125rem;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--ochre-soft);
-  color: var(--ochre);
-  font-weight: 700;
-}
-
-body.theme-night .night-pill {
-  display: inline-block;
-  background: rgba(227, 176, 92, 0.2);
-  color: #FFDFA0;
-}
-
-.thread-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.thread-end-lbl {
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.thread-svg {
-  display: block;
-  flex: 1 1 auto;
-  min-width: 0;
-  width: 100%;
-  height: 40px;
-}
-
-.thread-seg-new {
-  stroke-dasharray: 300;
-  stroke-dashoffset: 300;
-  animation: threadDraw 0.48s ease-out forwards;
-}
-
-.thread-knot-new {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: knotPop 0.36s ease-out forwards;
-}
-
-@keyframes threadDraw {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes knotPop {
-  0% { transform: scale(0.4); opacity: 0.2; }
-  70% { transform: scale(1.18); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-.chat-stream {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 12px 14px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  scroll-behavior: smooth;
-}
-
-.day-divider {
-  align-self: center;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  padding: 3px 12px;
-  border-radius: 999px;
-  margin: 4px 0 2px;
-}
-
-.narr-msg {
-  align-self: center;
-  max-width: 92%;
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(26, 49, 61, 0.045);
-}
-
-body.theme-night .narr-msg {
-  background: rgba(244, 237, 224, 0.07);
-}
-
-.msg-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  max-width: 92%;
-  animation: msgIn 0.24s ease-out;
-}
-
-.msg-row.from-tsumugi {
-  align-self: flex-start;
-}
-
-.msg-row.from-ren {
-  align-self: flex-end;
-  flex-direction: row-reverse;
-}
-
-.msg-bubble {
-  padding: 10px 14px;
-  border-radius: 18px;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-  word-break: break-word;
-}
-
-.from-tsumugi .msg-bubble {
-  background: var(--bg-chat-tsumugi);
-  border-bottom-left-radius: 5px;
-}
-
-.from-ren .msg-bubble {
-  background: var(--bg-chat-ren);
-  border-color: rgba(20, 133, 112, 0.25);
-  border-bottom-right-radius: 5px;
-}
-
-.from-ren.action-log .msg-bubble {
-  background: var(--bg-surface);
-  border-style: dashed;
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
-.msg-sender {
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-  margin-bottom: 2px;
-  padding: 0 4px;
-}
-
-.typing-bubble {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
-  border-radius: 18px;
-  border-bottom-left-radius: 5px;
-  background: var(--bg-chat-tsumugi);
-  border: 1px solid var(--border);
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-}
-
-.typing-dots {
-  display: inline-flex;
-  gap: 4px;
-}
-
-.typing-dots span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--teal);
-  opacity: 0.4;
-  animation: dotPulse 1.1s infinite ease-in-out;
-}
-
-.typing-dots span:nth-child(2) { animation-delay: 0.18s; }
-.typing-dots span:nth-child(3) { animation-delay: 0.36s; }
-
-@keyframes dotPulse {
-  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
-  40% { opacity: 1; transform: translateY(-2px); }
-}
-
-@keyframes msgIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Bottom choice tray */
-.choice-tray {
-  flex-shrink: 0;
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border);
-  max-height: 44dvh;
-  overflow-y: auto;
-}
-
-.tray-label {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.tray-hint {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.choice-buttons {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 7px;
-}
-
-.choice-buttons.two-col {
-  grid-template-columns: 1fr 1fr;
-}
-
-.choice-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  min-height: 44px;
-  padding: 9px 13px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-paper);
-  border: 1.5px solid var(--border-strong);
-  font-size: 0.90625rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--ink);
-  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
-}
-
-@media (hover: hover) {
-  .choice-btn:hover {
-    border-color: var(--teal);
-    background: var(--teal-soft);
-  }
-}
-
-.choice-btn:active {
-  transform: scale(0.99);
-}
-
-.choice-btn.primary-action {
-  background: var(--teal);
-  color: #FBF6EC;
-  border-color: var(--teal);
-  justify-content: center;
-}
-
-body.theme-night .choice-btn.primary-action {
-  color: #13202B;
-}
-
-.choice-btn.quiet-opt {
-  background: transparent;
-  border-style: dashed;
-  font-weight: 500;
-}
-
-/* ==================== つむぎに見えていること ==================== */
-.seen { display: grid; gap: 8px; }
-.seen-row { display: grid; grid-template-columns: 8.6em 1fr; align-items: center; gap: 8px; font-size: 0.875rem; }
-.seen-name { font-weight: 700; }
-.seen-cells { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; text-align: center; }
-.seen-head { font-size: 0.75rem; color: var(--ink-soft); }
-.seen-cell { height: 30px; display: grid; place-items: center; border-radius: 8px; border: 1.5px dashed var(--border-strong); }
-.seen-cell.on { border-style: solid; border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
-.seen-cell.off { border-style: solid; color: var(--ink-soft); }
-.seen-off { color: var(--ink-soft); }
-.obs-box { margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-md); background: var(--bg-surface); font-weight: 700; }
-#mobile-sight-host .hidden-badge { margin: 12px 0 2px; }
-@media (max-width: 400px) { .seen-row { grid-template-columns: 7.6em 1fr; font-size: 0.8125rem; } }
-
-/* ==================== REVEAL SCREEN ==================== */
-.compare-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-@media (min-width: 680px) {
-  .compare-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.compare-panel {
-  padding: 16px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  border: 1.5px solid var(--border);
-}
-
-.compare-panel.feeling-side {
-  border-color: var(--coral);
-  background: linear-gradient(180deg, var(--coral-soft) 0%, var(--bg-surface) 60%);
-}
-
-.compare-panel.tsumugi-side {
-  border-color: var(--teal);
-  background: linear-gradient(180deg, var(--teal-soft) 0%, var(--bg-surface) 60%);
-}
-
-.compare-label {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-  margin-bottom: 6px;
-}
-
-.compare-main {
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.reframe-box {
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-}
-
-.tab-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.tab-btn {
-  flex: 1 1 170px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border-strong);
-  background: var(--bg-paper);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.tab-btn[aria-selected="true"] {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #FBF6EC;
-}
-
-.quote-sample {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-paper);
-  border-left: 4px solid var(--teal);
-  font-size: 0.9375rem;
-}
-
-.reframe-note {
-  margin-top: 10px;
-  font-size: 0.9rem;
-  color: var(--ink);
-}
-
-/* ==================== ENDING & STOP SCREENS ==================== */
-/* ==================== MODALS & DRAWERS ==================== */
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(16, 28, 36, 0.56);
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 12px;
-}
-
-.overlay.open {
-  display: flex;
-}
-
-@media (min-width: 640px) {
-  .overlay {
-    align-items: center;
+    min-width: 46px;
   }
 }
 
@@ -1155,7 +247,6 @@ body.theme-night .choice-btn.primary-action {
   padding: 18px 18px 22px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 }
-
 .dialog-head {
   display: flex;
   align-items: center;
@@ -1165,10 +256,9 @@ body.theme-night .choice-btn.primary-action {
   margin-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
-
 .close-btn {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 46px;
+  min-height: 46px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -1180,1471 +270,889 @@ body.theme-night .choice-btn.primary-action {
   padding: 0 14px;
 }
 
-.sos-card {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  margin-top: 10px;
-}
+/* 物語は一列。文字を大きくしたときは高さを制限しない。 */
+body{--leaf:#10735f;--rust:#a44023;--card:#fffdf8;--hair:#b5c9bd;--glow:#eee2c6;--sky:#dceee9}
 
-.sos-tel {
-  display: inline-block;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--teal);
-  margin-top: 4px;
-  text-decoration: underline;
+button,summary{touch-action:manipulation;min-height:46px;scroll-margin:72px 0 14px}
+button{font-size:1rem;line-height:1.55;font-weight:700}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.topbar{padding-inline:max(14px,calc((100vw - 976px)/2));padding-top:env(safe-area-inset-top);height:auto;min-height:calc(58px + env(safe-area-inset-top));flex-wrap:wrap}
+.brand-btn{font-size:1.13rem;gap:10px}.chip-btn svg{width:17px;height:17px}
+main{width:min(92%,570px);margin:0 auto;padding:clamp(25px,6vh,72px) 0 calc(30px + env(safe-area-inset-bottom));font-size:1.07rem;line-height:1.78}
+h1,h2,h3,strong{font-weight:700}
+h1{font-size:clamp(1.52rem,5.9vw,2.04rem);line-height:1.4;letter-spacing:.025em;text-wrap:balance;outline:0;margin:.45em 0 .7em}
+h2{font-size:1.09rem;line-height:1.55}h3{font-size:.95rem;line-height:1.5}
+.day{display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:.95rem;line-height:1.4;font-weight:700;color:var(--teal-deep);letter-spacing:.04em}
+.day svg{width:43%;max-width:178px;height:25px;flex-shrink:0}
+.words{display:grid;gap:16px}
+.words p{white-space:pre-line;text-wrap:pretty}
+.small{font-size:.89rem;color:var(--ink-soft);line-height:1.7}
+.picture{width:100%;display:block;border-radius:21px;background:var(--sky)}
+.say{display:flex;align-items:flex-start;gap:12px}
+.face{width:58px;height:58px;border-radius:50%;border:2px solid var(--card);background:#fff;box-shadow:0 0 0 1px var(--hair);flex:none}
+.bubble{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow-soft);border-radius:4px 22px 22px 22px;padding:16px 20px;flex:1}
+.speaker{color:var(--teal-deep);font-weight:700;font-size:.88rem;letter-spacing:.065em;line-height:1.6;display:block;margin-bottom:4px}
+.human{background:var(--card);padding:16px 20px;border-left:5px solid var(--coral);border-radius:3px 18px 18px 3px;box-shadow:var(--shadow-soft)}
+.human .speaker{color:var(--rust)}.human p+p{margin-top:.5em}
+.paper{padding:14px 18px;background:var(--bg-surface);border-radius:14px}
+.paper .speaker{color:var(--ink-soft)}.paper b{display:block}
+.ren{background:var(--teal-soft);border-radius:18px 4px 18px 18px;padding:.7em 1em;justify-self:end;display:flex;gap:1em;align-items:baseline}
+.ren b{font-size:.85rem;color:var(--teal-deep);white-space:nowrap}
+.actions{display:grid;gap:10px;margin-top:26px}
+.choice{width:100%;display:flex;align-items:center;min-height:55px;padding:.78rem 1.1rem;background:var(--card);color:var(--teal-deep);border:1.3px solid var(--hair);border-radius:16px;gap:12px;box-shadow:0 2px 0 rgba(48,68,43,.06);transition:background .14s}
+.choice::after{content:"";border:solid currentColor;border-width:2px 2px 0 0;width:.5em;height:.5em;flex:none;transform:rotate(45deg);margin-left:auto;margin-right:3px}
+.choice.primary{background:var(--leaf);border-color:var(--leaf);color:var(--bg-paper);justify-content:center;position:relative;box-shadow:0 3px 0 #163f3529;font-size:1.05rem}
+.primary::after{margin:0 0 0 2px}
+.choice.minor{background:transparent;text-align:center;justify-content:center;box-shadow:none;color:var(--ink-soft);border:1px dashed var(--border-strong);font-size:.95rem}
+.choice.minor::after{display:none}
+@media(hover:hover){
+.choice:hover,.close-btn:hover{background:var(--teal-soft);border-color:var(--teal)}
+.choice.primary:hover{background:var(--teal-deep)}
+summary:hover{color:var(--rust)}
 }
+.cover{padding:clamp(20px,4.4vh,54px) 0 18px;max-width:510px}
+.cover h1{font-size:clamp(1.8rem,7.6vw,2.85rem);text-align:center;color:var(--teal-deep);line-height:1.4;letter-spacing:.04em;margin:0 0 .44em}
+.hero{position:relative;isolation:isolate;height:clamp(184px,32vh,306px);border-radius:30px;overflow:hidden;background:linear-gradient(150deg,#d9ede3,#eff0d3 72%,#fbdfb9);margin:0 auto 1.05em;border:1px solid #d2dfc9}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero img{position:absolute;bottom:-3%;height:100%;right:1%;width:auto}
+.cover .words{gap:.6em;padding:0 .5em}
+.cover .actions{margin:1.2em 0 .9em}
+.cover .small{padding-inline:.55em}
+.cover .primary{font-size:1.12rem;letter-spacing:.12em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:.93rem;line-height:1.65}
+.pair>div{padding:12px 14px 14px;background:var(--teal-soft);border-radius:15px}
+.pair>div+div{background:var(--bg-surface)}
+.pair h3{margin-bottom:6px;color:var(--teal-deep)}.pair>div+div h3{color:var(--ink-soft)}
+.pair ul{list-style:none}.pair li{padding-left:.8em;position:relative}.pair li:before{content:"";width:5px;height:5px;background:currentColor;position:absolute;top:.68em;left:0;border-radius:50%}
+.pair li+li{margin-top:.32em}
+.end .actions{margin-top:18px;grid-template-columns:1.28fr 1fr;gap:8px}
+.end .primary{grid-column:1/-1}
+.end .choice:not(.primary){font-size:.89rem;min-height:46px;justify-content:center;text-align:center;padding:8px}
+.end .choice:not(.primary):after{display:none}
+.dialog-card{margin:auto;overscroll-behavior:contain;line-height:1.75;width:min(94%,500px)}
+.dialog-card::backdrop{background:#0d263572}
+.close-btn{flex-shrink:0}
+.dialog-card p+p{margin-top:.75em}
+.dialog-card .actions{margin-top:16px}
+#inside .paper{margin-top:14px} .tel{font-size:1.55rem;color:var(--teal-deep);letter-spacing:.05em}
+fieldset{border:0;min-width:0;margin:.85em 0 1em}legend{font-weight:700;margin-bottom:6px;color:var(--ink-soft)}
+.radios{display:flex;flex-wrap:wrap;gap:6px}
+.radios label{cursor:pointer;display:flex;align-items:center;gap:6px;min-height:46px;padding:.5em .7em;border:1px solid var(--border-strong);border-radius:13px;background:var(--card);font-size:.93rem}
+.radios input{accent-color:#0e6555;width:18px;height:18px}
+.radios label:has(:checked){background:var(--teal-soft);border-color:var(--teal);font-weight:700}
 
-.sos-link {
-  display: inline-block;
-  font-size: 0.96875rem;
-  font-weight: 700;
-  color: var(--teal);
-  margin-top: 4px;
-  text-decoration: underline;
-  word-break: break-all;
-}
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+a.choice{font-weight:700;text-decoration:none;line-height:1.45;touch-action:manipulation}
+a.choice[target]::after{display:block!important;content:"";width:.65em;height:.65em;border-width:2px 2px 0 0;margin:0;transform:none;background:linear-gradient(135deg,transparent 42%,currentColor 43% 57%,transparent 58%)}
+main{width:min(91%,640px);padding:clamp(18px,3.6vh,36px) 0 20px;line-height:1.65;font-size:1.125rem}
+h1{margin:.3em 0 .55em;font-size:2rem}
+.day::after{content:'';height:1px;flex:1;background:var(--border);margin-left:4px}
+.day i{height:9px;width:9px;border-radius:50%;background:var(--coral);order:1}
+.actions{margin-top:20px;gap:10px}
+.choice{font-size:1.1rem;min-height:55px;padding:11px 19px}
+.choice.primary{font-size:1.13rem}.choice.minor{font-size:1rem}
+.ren{max-width:94%;padding:.53em .92em;gap:.8em}
+.words{gap:14px}
+.bubble,.human{padding:12px 17px}
+.say{gap:11px}
+.face{width:51px;height:51px}
+.cover{max-width:620px;padding-top:clamp(24px,5vh,64px)}
+.hero{height:clamp(180px,35vh,330px)}
+.hero img{height:102%;right:4%}
+.cover .small{text-wrap:pretty}
+.paper{white-space:pre-line}
+.pair{font-size:1em;line-height:1.65}
+.pair h3{font-size:1em}.pair>div{padding:1em}
+.pair li+li{margin-top:.55em}
+.pair .speaker{font-size:.88em}
+.review .picture{max-height:164px;object-fit:cover}
+.chat .words{gap:10px}.chat .ren{padding:.46em .87em}
+.chat .bubble{padding:9px 16px}
+.chat .actions{margin-top:14px}
+.chat .speaker{font-size:.82em;margin-bottom:2px}
+.article-note{color:var(--ink-soft)}
+.morning .picture{max-width:540px;margin:auto}
+.room .human{font-size:.96em;padding:9px 15px}
+.room .words,.room .actions{gap:10px}
+.room h1{font-size:1.65em;margin:.2em 0 .38em}
+.room{padding-block:15px}
+.room .actions{margin-top:12px}
+.room-art{position:relative;width:min(100%,52vh,490px);margin:auto;isolation:isolate;container-type:inline-size}
+.room-art svg{display:block;width:100%;border-radius:20px;box-shadow:0 0 0 1px #ffffff2b}
+.sticky{position:absolute;background:#ffeaac;color:#43352a;font-weight:700;text-align:center;display:grid;place-items:center;
+ line-height:1.38;letter-spacing:.01em;font-size:3.65cqw;box-shadow:1px 3px 4px #101c2959;padding:.37em .22em;border-radius:2px 1px 10px 2px}
+.sticky:after{content:'';position:absolute;width:28%;height:7px;background:#fff4d4b5;top:-4px;left:36%;transform:rotate(-5deg)}
+.senior-note{left:39%;width:37%;top:29%;transform:rotate(-3deg)}
+.my-note{left:14%;width:32%;top:73%;transform:rotate(3deg);min-height:12%}
+.next-note{left:52%;width:34%;top:70%;background:#f8c5b1;transform:rotate(-4deg);min-height:14%}
+.spot{position:absolute;display:flex;align-items:end;justify-content:center;left:2%;top:64%;width:46%;height:25%;border-radius:14px;border:2px dashed #ffe5a0;background:#fffad00e;touch-action:manipulation}
+.spot span{position:relative;top:10px;font-size:4cqw;padding:.28em .9em;background:#ffefb6;color:#293548;border-radius:99px;box-shadow:0 2px 6px #101c2969}
+.lamp .spot{left:3%;top:46%;width:31%;height:36%;border-radius:50% 50% 18px 18px}
+.place .spot{border-color:#87e3cd;background:#90eddb22}
+.place .spot span{background:#b6f2d9}
+.strips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:5px}
+.strip{position:relative;padding:.6em .14em;min-height:52px;border-radius:3px 1px 9px 2px;font-size:.93em;font-weight:700;
+ box-shadow:1px 4px 5px #101c2944;text-align:center;touch-action:none;color:#293442}
+.tone0{background:#ffe49c}.tone1{background:#b1e6d6}.tone2{background:#d9d3ff}
+.strip[aria-pressed=true]{outline:2px solid #126d5c;outline-offset:3px;transform:translateY(-4px)}
+.strip.dragging{z-index:3;box-shadow:0 8px 14px #0c172858;pointer-events:none}
+.sheet{display:grid;justify-items:center;align-content:start;width:min(100%,510px);margin:auto;position:relative;padding:16px 12px;
+ border-radius:9px 18px 18px 9px;box-shadow:0 4px 0 #e6d8c6,0 8px 22px #674a2710;
+ background:linear-gradient(to right,transparent 7%,#d975553d 7% 7.4%,transparent 7.4%),repeating-linear-gradient(0deg,#fffdf6 0 24px,#c2d7cd88 24px 25px);
+ border:1px solid #e2d9bf;color:var(--ink);text-align:center;line-height:1.55}
+.sheet svg{display:block;width:min(100%,43vh);overflow:visible}
+.draw,.reel{touch-action:none;user-select:none;cursor:grab;-webkit-user-select:none}
+.draw:active,.reel:active{cursor:grabbing}
+.task{font-size:1.05em;font-weight:700}
+.draw .stroke{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--line,0))}
+.draw .pencil{transform:translateY(calc(var(--line,0)*116px))}
+.hint{color:var(--teal-deep);font-weight:700;font-size:.95em}
+.solved{padding-block:10px}
+.solved svg{width:min(100%,32vh)}
+.solved .pencil{transform:translate(38px,159px)}
+.formula{font-size:.94em;font-weight:700}
+.formula b{color:var(--teal-deep)}
+.stamp{border:2px solid #ca5331;border-radius:40px;color:#b24222;padding:.14em 1em;margin:.4em 0 0;transform:rotate(-3deg);font-size:.96em}
+.answered .actions{margin-top:15px;gap:8px}
+.answered .words{gap:12px}
+.answered .bubble{padding:9px 15px}
+.season{width:100%;border-radius:16px}
+.spool .words{gap:11px}
+.spool .actions{margin-top:16px}
+.reel{position:relative;display:grid;justify-items:center;gap:5px;border-radius:20px;padding:8px 8px 13px;
+ width:100%;color:var(--teal-deep);background:var(--card);border:1px solid var(--hair);box-shadow:var(--shadow-soft)}
+.reel svg{width:min(100%,470px);display:block;overflow:visible}
+.reel .pull{transform:translateX(var(--drag,0px))}
+.reel small{display:block;font-size:.86em;font-weight:500;color:var(--ink-soft)}
+.compact .ren,.compact .bubble{padding:.42em .83em}
+.compact .say{align-items:center}
+.compact .speaker{display:none}.compact .face{width:42px;height:42px}
+.compact .season{max-width:440px;justify-self:center}
+.compact .words{gap:8px}
+.finish .season{margin-block:10px}
+.finish h1{color:var(--teal-deep)}
+@media(max-width:600px){
+ main{width:calc(100% - 36px);font-size:1rem;line-height:1.7;padding-top:25px}
+ .day{font-size:.89rem}.topbar{padding-inline:12px}h1,.room h1{font-size:1.5rem}
+ .say{gap:9px}.face{width:44px;height:44px}.bubble,.human{padding:12px 14px}
+ .choice,.choice.primary{font-size:1rem;min-height:52px;padding:11px 14px}
+ .choice.primary{font-size:1.07rem}.choice.minor{font-size:.96rem}
+ .hero{height:clamp(182px,31vh,63vw);border-radius:21px}.hero img{right:-3%;height:96%}
+ .dialog-card{margin:auto auto 0;width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ .pair{font-size:.90rem;gap:7px}.pair>div{padding:12px 9px}
+ .pair h3{font-size:.97em}
+ .strips{gap:7px}.strip{font-size:.895rem}.room .human{font-size:.93rem}
+ .sheet.solved svg{width:min(88%,34vh)}
+ .end .choice:not(.primary){font-size:.84rem;padding:7px 3px;gap:5px}
+ .compact .words{gap:11px}
 }
+@media(min-width:821px) and (max-height:840px){
+ main{padding-block:18px}.room{padding-block:10px}
+ .room-art{width:min(100%,49vh)}
+ .room h1{font-size:1.5em}
+ .sheet.solved svg{width:29vh}
+ .spool h1,.chat h1,.answered h1{font-size:1.75rem;margin:.24em 0 .4em}
+ .spool .words{gap:8px}.compact .words{gap:6px}
+ .spool .season{max-width:530px;justify-self:center}
+ .compact .season{max-width:386px}
+ .spool .actions{gap:8px;margin-top:14px}
+ .choice{min-height:53px;padding-block:10px}
+}
+@media(max-width:370px),(max-height:730px){
+ main,.room{padding-block:12px}.words,.actions{gap:8px}.actions{margin-top:12px}
+ h1{font-size:1.45em}.choice{min-height:46px;padding-block:8px}
+ .chat .bubble,.room .human{padding:7px 11px}
+ .room-art{width:min(100%,46vh)}.strip{font-size:.84rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes write{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+ @keyframes run{0%{transform:translate(0,0)}55%{transform:translate(0,116px)}100%{transform:translate(38px,159px)}}
+ @keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes stamp{from{opacity:0;transform:scale(1.5) rotate(-9deg)}to{opacity:1;transform:scale(1) rotate(-3deg)}}
+ .solved .stroke{stroke-dasharray:1;animation:write .85s ease-in-out both}
+ .solved .pencil{animation:run .85s ease-in-out both}
+ .formula{animation:reveal .55s .48s both}
+ .stamp{animation:stamp .27s 1s both}
+ @keyframes bow{0%,100%{transform:rotate(0)}45%,57%{transform:rotate(27deg) translateY(4px)}}
+ @keyframes bloom{from{opacity:.12}to{opacity:1}}
+ @keyframes stick{from{opacity:0;translate:0 13px;scale:1.15}to{opacity:1;translate:0;scale:1}}
+ .lit .neck{transform-origin:0 -5px}
+ .lit .mine .neck{animation:bow .62s .12s both}
+ .lit .senior .neck{animation:bow .68s .96s both}
+ .lit .mine .beam{animation:bloom .35s both}
+ .lit+.strips{animation:stick .3s 1.65s both}
+ .joined .my-note{animation:stick .32s both}
+ .joined .neighbor .other{animation:bloom .72s .85s both}
+ .joined .neighbor .beam{animation:bloom .68s .94s both}
+ .joined .next-note{animation:stick .38s 1.42s both}
+ @keyframes season{from{opacity:.4;translate:0 6px}to{opacity:1;translate:0}}
+ .spool .season{animation:season .45s both}
+ .reel .pull{animation:stick .44s ease-out}
+ .reel:hover,.draw:hover{border-color:var(--teal)}
+ .choice:active{transform:translateY(1px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){button,a{border:1px solid ButtonText}.picture,.room-art,.sheet svg,.hero,.reel svg{forced-color-adjust:none}}
 
-/* Compact adjustments for small 360x640 screens */
-@media (max-height: 670px) and (max-width: 500px) {
-  :root {
-    --topbar-h: 46px;
-  }
-  .thread-bar {
-    padding: 4px 12px 2px;
-  }
-  .thread-svg {
-    height: 36px;
-  }
-  .chat-stream {
-    padding: 8px 12px 10px;
-    gap: 7px;
-  }
-  .msg-bubble {
-    padding: 8px 12px;
-    font-size: 0.875rem;
-  }
-  .choice-tray {
-    padding: 7px 12px 8px;
-  }
-  .choice-buttons {
-    gap: 5px;
-  }
-  .choice-btn {
-    min-height: 44px;
-    padding: 7px 11px;
-    font-size: 0.875rem;
-  }
+.official{font-size:.96em}
+.room .strips{margin-top:8px}
+.room .strip{box-shadow:1px 3px 5px #59443433}
+.room .spot{background:#30353829}
+.room .spot:focus-visible{outline:4px solid white;outline-offset:4px}
+.compact .speaker{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:821px){.room .human{width:min(100%,57vh);margin:auto}}
+.choice{text-wrap:balance}
+.solved .pencil>g{transform:translate(236.918px,41px) rotate(-17deg) scale(.78)}
+@media(min-width:821px){.room .strips,.room .actions{width:min(100%,57vh);margin-inline:auto}.room{max-width:490px}.room .day,.room h1{width:min(100%,57vh);margin-inline:auto}}
+/* 文節をひとまとまりにして、Safariでも許したところだけで折る。 */
+main :is(p,h1,h3,li,.day,.choice,.speaker,.strip,.hint,.task,.reel),dialog :is(p,h2,.choice){
+ word-break:keep-all;line-break:strict;overflow-wrap:normal
 }
-
-.msg-bubble { max-width: 34em; }
-button:disabled { cursor: default; opacity: 0.52; }
-.thread-meta:focus, .screen h2:focus, .screen h1:focus { outline: none; }
-#modal-pause .dialog-head { padding-bottom: 4px; margin-bottom: 6px; }
-#modal-pause .paper-band { padding: 10px; }
-#modal-pause .option-list { gap: 6px; }
-#modal-pause .freq-grid { margin-top: 4px; }
-#modal-pause .toggle-list { gap: 5px; }
-#play-night-pill { white-space: nowrap; }
-.quiet-note { text-wrap: balance; white-space: pre-line; }
-.chat-stream > * { flex-shrink: 0; }
-.chat-stream { scroll-behavior: auto; }
-.thread-meta { line-height: 1.5; }
-#share-options { gap: 6px; margin-top: 10px; }
-#share-options button { min-height: 44px; padding: 9px 14px; font-size: 0.94rem; font-weight: 700; }
-.choice-tray { max-height: none; overflow: visible; }
-.quiet-note, .offer-help { font-size: 0.8125rem; color: var(--ink-soft); text-align: center; align-self: center; }
-.quiet-note { animation: msgIn 0.48s ease-out; }
-.offer-help { min-height: 44px; text-decoration: underline; color: var(--teal-deep); }
-#reframe-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-#reframe-tabs button { white-space: normal; padding: 7px; min-height: 48px; }
-.dialog-head .close-btn { flex-shrink: 0; }
-.dialog-card { overscroll-behavior: contain; }
-body:has(.overlay.open) { overflow: hidden; }
-@media (max-width: 480px) {
-  .dialog-card { padding: 12px; }
-  .choice-btn { padding: 8px 9px; }
+.phrase{white-space:nowrap}
+.words,.pair{grid-auto-columns:minmax(0,1fr)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bubble,.ren p,.choice>span,.words>*,.pair>div{min-width:0}
+.encouraged .words{gap:10px}
+.encouraged .bubble{padding:.54em .9em}
+.encouraged .say+.say .face{visibility:hidden}
+.encouraged .say+.say .speaker{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.encouraged .say+.say .bubble{border-radius:20px}
+.encouraged .actions{margin-top:14px}
+@media(max-width:600px){
+ .encouraged{padding-block:15px;line-height:1.55}
+ .encouraged .words{gap:8px}
+ .encouraged .bubble{padding:.52em .77em}
+ .encouraged .actions{gap:8px}
 }
-@media (max-height: 500px) and (min-width: 600px) {
-  .chat-column { display: grid; grid-template-columns: 1fr 38%; grid-template-rows: auto minmax(0,1fr); }
-  .thread-bar { grid-column: 1/-1; display: flex; align-items: center; gap: 20px; padding-block: 0; }
-  .thread-row { flex: 1; }
-  .choice-tray { padding: 10px; border-left: 1px solid var(--border); overflow: auto; }
-  .choice-buttons.two-col { grid-template-columns: 1fr; gap: 5px; }
-  .choice-btn { padding: 5px 10px; }
-  .chat-stream { padding: 7px 12px; gap: 6px; }
-}
-@media (max-height: 500px) and (max-width: 599px) {
-  .choice-tray { max-height: 45dvh; overflow: auto; }
-}
-#tray-prompt:focus { outline: none; }
-.rev-gap span, .rev-close span { display: inline-block; }
-@media (max-width: 639px) { .hero-body { padding-right: 0; } .hero-body .lead + .lead { padding-right: 108px; } .hero-stage { min-height: 250px; } }
-.choice-buttons { min-height: 95px; align-content: center; }
-.choice-btn.primary-action { min-height: 54px; }
-body:not(.theme-night) .choice-btn.primary-action, .tab-btn[aria-selected="true"] { background: #10735F; border-color: #10735F; }
-body:not(.theme-night) .sos-tel, body:not(.theme-night) .sos-link { color: #10735F; }
-body.theme-night .hidden-badge { background: rgba(214,94,60,0.22); color: #FFC9B5; }
 </style>
 </head>
 <body>
-
-<header class="topbar" role="banner">
-  <button type="button" class="brand-btn" id="btn-home" aria-label="つむぎ トップ画面に戻る">
-    <span class="brand-dot" aria-hidden="true"></span>
-    <span>つむぎ</span>
-  </button>
-  <div class="topbar-actions">
-    <button type="button" class="chip-btn accent-teal" id="btn-open-sight" hidden aria-label="つむぎに見えていることを開く">
-      見える記録
-    </button>
-    <button type="button" class="chip-btn subtle" id="btn-open-pause" hidden aria-label="今日は休む・つむぎをやめる">
-      休む・やめる
-    </button>
-    <button type="button" class="chip-btn subtle" id="btn-open-sos" aria-label="相談先の窓口を見る">
-      相談先
-    </button>
-  </div>
+<header class="topbar">
+ <div class="brand-btn"><span class="brand-dot" aria-hidden="true"></span>つむぎ</div>
+ <div class="topbar-actions">
+  <button class="chip-btn subtle" id="help" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16C-3 4 15-3 21 8c4 9-7 14-13 11l-5 2z"/><path d="M7 10h10M7 14h7"/></svg>相談先</button>
+  <button class="chip-btn" id="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>メニュー</button>
+ </div>
 </header>
-
-<main class="app-shell" id="app-main">
-
-  <!-- ==================== 1. INTRO ==================== -->
-  <section class="screen active" id="screen-intro" aria-labelledby="intro-heading">
-    <div class="page-wrap">
-      <div class="hero-stage">
-        <div class="hero-top">
-          <img src="img/tsumugi_face.png" alt="つむぎ" class="avatar-circle" width="52" height="52">
-          <h1 id="intro-heading">二週間だけ、<br>「蓮」になってみる</h1>
-        </div>
-        <div class="hero-body">
-          <p class="lead">「つむぎ」は、学ぶ人の毎日に寄り添って声をかけ、人や活動、支援につなぐAIの試作です。</p>
-          <p class="lead">声をかけられる側の高校生「蓮（れん）」になって、二週間を過ごしてみてください。</p>
-        </div>
-        <div class="hero-ren-wrap" aria-hidden="true"><img src="img/ren.webp" alt="" width="560" height="470"></div>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="btn-resume-trip" hidden></button>
-        <button type="button" class="btn-primary" id="btn-start-ren">蓮になってみる（約3分）</button>
-      </div>
-      <p class="intro-note">台本どおりに進む見本で、AIは動いていません。<br>選んだ内容は、どこにも送りません。</p>
-
-      <footer class="intro-meta">
-        <p class="note-small"><a href="https://note.com/imaeakira" target="_blank" rel="noopener noreferrer">つくった理由を読む（note）</a></p>
-        <p class="note-small">今江暁（個人の取り組みで、特定の団体の公式のものではありません）</p>
-      </footer>
-    </div>
-  </section>
-
-  <!-- ==================== 2. SETUP: FEELING ==================== -->
-  <section class="screen" id="screen-feeling" aria-labelledby="feeling-heading">
-    <div class="page-wrap">
-      <div class="step-dots" aria-label="準備 1/2">
-        <span class="step-pip done"></span>
-        <span class="step-pip"></span>
-        <span>準備 1 / 2</span>
-      </div>
-
-      <h2 id="feeling-heading">蓮の気持ちを選ぶ</h2>
-      <p class="lead">
-        蓮は、プログラミングが好きな高校2年生。オンラインで学んでいます。この二週間の気持ちを、1つ選んでください。
-      </p>
-
-      <div class="hidden-badge">
-        <span aria-hidden="true">●</span>
-        <span>この気持ちは、つむぎには見えません</span>
-      </div>
-
-      <div class="option-list" id="feeling-options" role="group" aria-label="蓮の気持ち">
-        <button type="button" class="choice-card" data-feeling="shindoi" aria-pressed="false">
-          <span class="choice-card-title">じつは、しんどい</span>
-          <span class="choice-card-desc">理由はうまく言えないけれど、画面を開くのがすこし重い。</span>
-        </button>
-        <button type="button" class="choice-card" data-feeling="game" aria-pressed="false">
-          <span class="choice-card-title">ゲームに夢中</span>
-          <span class="choice-card-desc">元気だけれど、いまはゲームがおもしろくて時間を吸われている。</span>
-        </button>
-        <button type="button" class="choice-card" data-feeling="alone" aria-pressed="false">
-          <span class="choice-card-title">いまは、ひとりでいたい</span>
-          <span class="choice-card-desc">だれかと話す気分じゃない。そっとしておいてほしい。</span>
-        </button>
-        <button type="button" class="choice-card" data-feeling="unknown" aria-pressed="false">
-          <span class="choice-card-title">自分でも、よく分からない</span>
-          <span class="choice-card-desc">いまの気持ちに、ぴったりくる言葉がない。</span>
-        </button>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== 3. SETUP: PROMISE ==================== -->
-  <section class="screen" id="screen-promise" aria-labelledby="promise-heading">
-    <div class="page-wrap">
-      <div class="step-dots" aria-label="準備 2/2">
-        <span class="step-pip done"></span>
-        <span class="step-pip done"></span>
-        <span>準備 2 / 2</span>
-      </div>
-
-      <h2 id="promise-heading">つむぎとの約束を決める</h2>
-      <p class="lead">
-        いつでも変えられます。いつでもやめられます。
-      </p>
-
-      <div style="margin-top:18px;">
-        <h3>声をかけてもらう回数</h3>
-        <p class="body-sm">心配なときも、これより増やしません。</p>
-        <div class="freq-grid" role="group" aria-label="声をかけてもらう回数">
-          <button type="button" class="choice-card" id="freq-1" data-freq="1" aria-pressed="false">
-            <span class="choice-card-title">週1回</span>
-          </button>
-          <button type="button" class="choice-card" id="freq-23" data-freq="2-3" aria-pressed="false">
-            <span class="choice-card-title">週2〜3回</span>
-          </button>
-        </div>
-      </div>
-
-      <div style="margin-top:20px;">
-        <h3>見せてもいい記録</h3>
-        <p class="body-sm">学習・ログイン・チャットを「した日」だけが見えます。書いた中身は見えません。</p>
-        <div class="option-list" id="share-options" role="group" aria-label="見せる記録">
-          <button class="choice-card" data-share="all" aria-pressed="false">3つとも見せる</button>
-          <button class="choice-card" data-share="some" aria-pressed="false">えらんで見せる</button>
-          <button class="choice-card" data-share="none" aria-pressed="false">何も見せない</button>
-        </div>
-        <div class="toggle-list" id="select-records" hidden>
-          <button type="button" class="toggle-row" id="perm-study" data-perm="study" role="switch" aria-checked="false">
-            <span class="toggle-text">
-              <span class="toggle-title">学習した日</span>
-              <span class="toggle-sub">レポートを進めた日</span>
-            </span>
-            <span class="switch-pill" aria-hidden="true"><span class="switch-knob"></span></span>
-          </button>
-          <button type="button" class="toggle-row" id="perm-login" data-perm="login" role="switch" aria-checked="false">
-            <span class="toggle-text">
-              <span class="toggle-title">ログインした日</span>
-              <span class="toggle-sub">学習画面を開いた日</span>
-            </span>
-            <span class="switch-pill" aria-hidden="true"><span class="switch-knob"></span></span>
-          </button>
-          <button type="button" class="toggle-row" id="perm-chat" data-perm="chat" role="switch" aria-checked="false">
-            <span class="toggle-text">
-              <span class="toggle-title">チャットに書いた日</span>
-              <span class="toggle-sub">クラスのチャットに書いた日（内容は見ない）</span>
-            </span>
-            <span class="switch-pill" aria-hidden="true"><span class="switch-knob"></span></span>
-          </button>
-        </div>
-        <p class="perm-status-note" id="promise-perm-note"></p>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="btn-ghost" id="btn-back-feeling">もどる</button>
-        <button type="button" class="btn-primary" id="btn-begin-days" disabled>二週間をはじめる</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. PLAY: TWO WEEKS CHAT ==================== -->
-  <section class="screen" id="screen-play" aria-label="蓮の二週間の会話">
-    <div class="play-grid">
-      <!-- Left: Phone-style 1-screen chat -->
-      <div class="chat-column">
-        <div class="thread-bar">
-          <div class="thread-meta" role="heading" aria-level="2" id="play-heading">
-            <span class="day-badge">
-              <span id="play-day-label">1〜2日目</span>
-              <span class="night-pill" id="play-night-pill">23:40</span>
-            </span>
-            <span id="play-scene-progress">1 / 5</span>
-          </div>
-          <div class="thread-row">
-            <span class="thread-end-lbl">1日目</span>
-            <svg class="thread-svg" id="play-thread-svg" viewBox="0 0 360 40" fill="none" role="img" aria-label="二週間の糸の進み具合"></svg>
-            <span class="thread-end-lbl">14日目</span>
-          </div>
-        </div>
-
-        <div class="chat-stream" id="chat-stream" role="log" aria-live="polite" aria-relevant="additions"></div>
-
-        <div class="choice-tray" id="choice-tray">
-          <div class="tray-label">
-            <span id="tray-prompt" tabindex="-1">蓮は、どう過ごす？</span>
-            <span class="tray-hint" id="tray-hint"></span>
-          </div>
-          <div class="choice-buttons" id="choice-buttons"></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== 5. REVEAL (ANSWER CHECK) ==================== -->
-  <section class="screen" id="screen-reveal" aria-labelledby="reveal-heading">
-    <div class="page-wrap">
-      <h2 id="reveal-heading">二週間が、おわりました</h2>
-
-      <div class="compare-grid">
-        <div class="compare-panel feeling-side">
-          <div class="compare-label">蓮の気持ち</div>
-          <div class="compare-main" id="rev-feeling-title"></div>
-        </div>
-        <div class="compare-panel tsumugi-side">
-          <div class="compare-label">つむぎに見えていたこと</div>
-          <div class="compare-main" id="rev-tsumugi-tier"></div>
-          <p class="body-sm" id="rev-tsumugi-obs"></p>
-        </div>
-      </div>
-      <p class="rev-gap" id="rev-gap"></p>
-
-      <div class="reframe-box">
-        <h3>ちがう気持ちで聞いたら？</h3>
-        <div class="quote-sample" id="rev-sample-quote"></div>
-        <div class="tab-row" role="tablist" aria-label="気持ちを切り替えて読み比べる" id="reframe-tabs">
-          <button type="button" class="tab-btn" role="tab" data-rf="shindoi" aria-selected="false">しんどい</button>
-          <button type="button" class="tab-btn" role="tab" data-rf="game" aria-selected="false">ゲームに夢中</button>
-          <button type="button" class="tab-btn" role="tab" data-rf="alone" aria-selected="false">ひとりでいたい</button>
-          <button type="button" class="tab-btn" role="tab" data-rf="unknown" aria-selected="false">よく分からない</button>
-        </div>
-        <p class="reframe-note" id="rev-reframe-text"></p>
-      </div>
-
-      <p class="rev-close"><span>つむぎに、人の気持ちは分かりません。</span><br><span>だから、</span><span>外れても負担の小さい</span><span>声のかけ方を考えています。</span></p>
-
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="btn-retry-from-reveal">別の気持ちでやってみる</button>
-        <a href="https://note.com/imaeakira" target="_blank" rel="noopener noreferrer" class="btn-secondary">つくった理由を読む（note）</a>
-      </div>
-      <button class="offer-help rev-help" data-help>いま、つらい気持ちの方へ（相談できる窓口）</button>
-    </div>
-  </section>
-
-  <!-- ==================== 6. STOPPED / REST SCREEN ==================== -->
-  <section class="screen" id="screen-stopped" aria-labelledby="stopped-heading">
-    <div class="page-wrap">
-      <div class="paper-band" style="padding:22px 20px;">
-        <div class="hero-top" style="margin-bottom:10px;">
-          <img src="img/tsumugi_face.png" alt="つむぎ" class="avatar-circle" width="52" height="52">
-          <div>
-            <span class="kicker" id="stopped-kicker">つむぎを止めました</span>
-            <h2 id="stopped-heading">分かった。またね</h2>
-          </div>
-        </div>
-        <svg viewBox="0 0 420 34" fill="none" style="width:100%;height:34px;margin:6px 0 12px;" aria-hidden="true">
-          <path d="M 10 18 C 90 12, 160 24, 240 18" stroke="#148570" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M 262 18 C 315 24, 360 14, 410 18" stroke="#148570" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6" opacity="0.5"/>
-        </svg>
-        <p class="body-sm" id="stopped-body"></p>
-        <button class="offer-help" data-help>相談できる窓口を見る</button>
-      </div>
-
-      <div class="btn-row" id="stopped-actions"></div>
-    </div>
-  </section>
-
-</main>
-
-<!-- ==================== MODAL: TSUMUGI'S SIGHT (MOBILE) ==================== -->
-<div class="overlay" id="modal-sight" role="dialog" aria-modal="true" aria-labelledby="modal-sight-title">
-  <div class="dialog-card">
-    <div class="dialog-head">
-      <h2 id="modal-sight-title" style="font-size:1.1rem;">つむぎに見えていること</h2>
-      <button type="button" class="close-btn" data-close="modal-sight">とじる</button>
-    </div>
-    <div id="mobile-sight-host"></div>
-  </div>
-</div>
-
-<!-- ==================== MODAL: REST / QUIT / CHANGE PROMISE ==================== -->
-<div class="overlay" id="modal-pause" role="dialog" aria-modal="true" aria-labelledby="modal-pause-title">
-  <div class="dialog-card">
-    <div class="dialog-head">
-      <h2 id="modal-pause-title" style="font-size:1rem;">約束を変える・休む・やめる</h2>
-      <button type="button" class="close-btn" data-close="modal-pause">とじる</button>
-    </div>
-    <p class="body-sm">変えた約束は、この先の声かけから使います。</p>
-
-    <div class="paper-band" style="margin-top:12px;">
-      <div class="freq-grid">
-        <button type="button" class="choice-card" id="mid-freq-1" data-mid-freq="1" style="min-height:46px;padding:8px 10px;">
-          <span class="choice-card-title" style="font-size:0.9rem;">週1回</span>
-        </button>
-        <button type="button" class="choice-card" id="mid-freq-23" data-mid-freq="2-3" style="min-height:46px;padding:8px 10px;">
-          <span class="choice-card-title" style="font-size:0.9rem;">週2〜3回</span>
-        </button>
-      </div>
-      <div class="toggle-list" style="margin-top:8px;">
-        <button type="button" class="toggle-row" id="mid-perm-study" data-mid-perm="study" role="switch" aria-checked="false" style="min-height:46px;padding:7px 12px;">
-          <span class="toggle-title" style="font-size:0.875rem;">学習した日</span>
-          <span class="switch-pill" aria-hidden="true"><span class="switch-knob"></span></span>
-        </button>
-        <button type="button" class="toggle-row" id="mid-perm-login" data-mid-perm="login" role="switch" aria-checked="false" style="min-height:46px;padding:7px 12px;">
-          <span class="toggle-title" style="font-size:0.875rem;">ログインした日</span>
-          <span class="switch-pill" aria-hidden="true"><span class="switch-knob"></span></span>
-        </button>
-        <button type="button" class="toggle-row" id="mid-perm-chat" data-mid-perm="chat" role="switch" aria-checked="false" style="min-height:46px;padding:7px 12px;">
-          <span class="toggle-title" style="font-size:0.875rem;">チャットに書いた日</span>
-          <span class="switch-pill" aria-hidden="true"><span class="switch-knob"></span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="option-list" style="margin-top:14px;">
-      <button type="button" class="choice-btn" id="btn-do-rest">
-        <span>今日は休む</span>
-        <span class="note-small">いつでも戻れる</span>
-      </button>
-      <button type="button" class="choice-btn" id="btn-do-quit" style="border-color:var(--coral);">
-        <span>つむぎをやめる</span>
-        <span class="note-small">引き止めずに終わる</span>
-      </button>
-      <button class="offer-help" data-help>相談できる窓口を見る</button>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== MODAL: SOS ==================== -->
-<div class="overlay" id="modal-sos" role="dialog" aria-modal="true" aria-labelledby="modal-sos-title">
-  <div class="dialog-card">
-    <div class="dialog-head">
-      <h2 id="modal-sos-title" style="font-size:1.1rem;">相談できる窓口</h2>
-      <button type="button" class="close-btn" data-close="modal-sos">とじる</button>
-    </div>
-    <p class="body-sm">
-      いま、つらい気持ちを抱えている方へ。子どもも大人も、相談できる窓口があります。
-    </p>
-    <div class="sos-card">
-      <div style="font-weight:700;">24時間子供SOSダイヤル（文部科学省）</div>
-      <div class="note-small">夜間・休日も相談できます。保護者の方も利用できます。</div>
-      <a href="tel:0120078310" class="sos-tel">0120-0-78310</a>
-    </div>
-    <div class="sos-card">
-      <div style="font-weight:700;">まもろうよ こころ（厚生労働省）</div>
-      <div class="note-small">電話やSNSで相談できる窓口の一覧ページです。</div>
-      <a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" class="sos-link">https://www.mhlw.go.jp/mamorouyokokoro/</a>
-    </div>
-    <p class="note-small" style="margin-top:12px;">
-      このページでは、相談を受けられません。
-    </p>
-  </div>
-</div>
-
+<main id="story"><noscript>この物語で遊ぶには、ブラウザのJavaScriptをオンにしてください。</noscript></main>
+<dialog id="box" class="dialog-card" aria-labelledby="popup-title">
+ <div class="dialog-head"><h2 id="popup-title"></h2><button class="close-btn" id="close" autofocus>とじる</button></div>
+ <div id="inside"></div>
+</dialog>
 <script>
-(function () {
-  'use strict';
+(()=>{
+'use strict';
+const BENEFIT_URL='https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html';
+const NOTE_URL='https://note.com/imaeakira';
 
-  /* ==================== EMBEDDED REAL DATA (hours50.json) ==================== */
-  const $ = id => document.getElementById(id);
-  const labels = { study:'学習', login:'ログイン', chat:'チャット' };
-  const keys = Object.keys(labels);
-  const byKey = fn => Object.fromEntries(keys.map(k => [k, fn(k)]));
-  const weekOf = day => Math.ceil(day / 7);
-  const endDays = [2, 4, 6, 8, 10, 12, 14];
-  const FEELINGS = {
-    shindoi: '気づいてもらえてほっとする人も、返事を考えるのが重い人もいます。',
-    game: '好きな話をしたくなる人も、いまは手を止めたくない人もいます。',
-    alone: '短いひとことがうれしい人も、届くだけで気になる人もいます。',
-    unknown: '気持ちを言葉にせずにすんでほっとする人も、答えが浮かばず戸惑う人もいます。'
+function paint(mode){
+  const sky=mode==="study"||mode==="apple"?["#96d9e0","#fff2bd"]:["#9ed4dd","#ffedc9"];
+  const ink="#335259",wood="#e8b981",light="#f5edce";
+  const tip={apple:"光が入る机に、切り分けたりんご。",study:"日が差す机。鉛筆のそばに、三角形を描いたノート。",window:"窓辺の鉢植えと、向こうに見えるまち。"}[mode];
+  let houses="",plant="",front="";
+  for(let i=0;i<11;i++){
+    let x=i*69-38,y=[144,167,156,149,167,151,156,164,162,145,152][i];
+    houses+=`<path d="M${x} 200V${y}l30 -22 30 22v45" fill="${i%2?"#f7dfba":"#fff3d7"}"/><path d="M${x-4} ${y+2}l34 -26 34 26" stroke="${i%3?"#69928b":"#bd745b"}" fill="none" stroke-width="8"/>`;
+    for(let j=0;j<3;j++)houses+=`<rect x="${x+7+j*16}" y="${y+8}" width="9" height="14" rx="1.5" fill="#92b5ad"/>`;
+  }
+  for(const [x,y,r] of [[19,103,-57],[33,81,-15],[52,104,46],[21,138,-55],[51,137,45],[10,68,-41],[56,58,20]])plant+=`<ellipse cx="${x}" cy="${y}" rx="13" ry="29" transform="rotate(${r} ${x} ${y})" fill="${(r<0?"#518e75":"#7aae74")}" stroke="${ink}" stroke-width="2.5"/>`;
+  const leaf=`<g transform="translate(491 8) scale(.93)"><path d="M38 173L36 98M32 150L12 116M35 114L50 70M34 122L14 81M35 151L60 121" fill="none" stroke="${ink}" stroke-width="4"/>${plant}<path d="M1 149h72l-9 55H10Z" fill="#cf724e" stroke="${ink}" stroke-width="3"/><rect x="-4" y="147" width="82" height="14" rx="5" fill="#efad76" stroke="${ink}" stroke-width="3"/><path d="M14 172l8 22m5-22 7 22m7-22 7 22" stroke="#f3bd85" stroke-width="3"/></g>`;
+  const cup=`<g transform="translate(86 143) rotate(-4)"><path d="M48 13q40-5 30 21t-33 10" fill="none" stroke="${ink}" stroke-width="14"/><path d="M48 13q40-5 30 21t-33 10" fill="none" stroke="#f5cd80" stroke-width="8"/><path d="M0 0h57l-3 48q-1 12-25 12T4 48Z" stroke="${ink}" stroke-width="3" fill="#f2c46e"/><ellipse cx="28.5" cy="1" rx="28.5" ry="6" fill="#73493b" stroke="${ink}" stroke-width="3"/><path d="M12 14v24" stroke="${light}" stroke-width="5" stroke-linecap="round"/><path d="M27 32q-9-7 0-15 12 5 0 15m1 0q16-10 15 0-7 8-15 0" fill="#fff9da"/></g>`;
+  if(mode==="apple"){
+    front=`<ellipse cx="310" cy="203" rx="127" ry="28" fill="#e7ead5" stroke="${ink}" stroke-width="3"/><ellipse cx="311" cy="201" rx="105" ry="17" fill="#ccded0"/>
+    <g transform="translate(261 149) rotate(-12)" stroke="${ink}" stroke-linejoin="round" stroke-width="3"><path d="M0-39C-72-75-69 53-19 53q20-5 28 0C63 59 75-77 0-39Z" fill="#d95739"/><path d="M-35-21q-8 6-8 20" fill="none" stroke="#ffb286" stroke-width="9" stroke-linecap="round"/><path d="M1-37q0-22 12-36" stroke-width="5" stroke="#63463d"/><path d="M5-52Q-34-44-40-78Q-3-81 5-52Z" fill="#638c5e"/></g>
+    <path d="M305 148Q350 173 411 160Q351 251 305 148Z" fill="#ffedbf" stroke="${ink}" stroke-width="3"/><path d="M305 149Q350 251 410 161" stroke="#cb533d" stroke-width="9" fill="none"/>`;
+  } else if(mode==="study"){
+    front=`<g stroke="#335259" stroke-width="3.4" stroke-linejoin="round">
+      <path d="M211 111Q254 94 312 114Q375 93 421 112L454 219Q379 204 314 226Q245 206 178 220Z" fill="#668c7e"/>
+      <path d="M216 100Q260 86 313 105Q373 84 414 100L441 207Q372 194 314 216Q255 194 191 208Z" fill="#fff9e3"/>
+      <path d="M313 105l1 111M231 118l55 1m-63 10 38 1m75-11 59-3m-58 16 52-2m-52 15 67-1m-63 14 45 1" stroke="#b8c9b8"/>
+      <path d="M223 181l29-43 39 45Z" fill="#aad9da"/><path d="M233 169q5 4 4 12m46-9q-6 4-5 10" fill="none" stroke="#c4633c"/>
+      <g transform="translate(379 210) rotate(-44)"><rect width="107" height="13" rx="3" fill="#f6b957"/><path d="M0 0l-19 6.5L0 13Z" fill="#ffedca"/><path d="M93 1v10" stroke="#cb5037" stroke-width="5"/></g></g>`;
+  } else {
+    front=`<g transform="translate(205 164)"><rect y="22" width="187" height="29" rx="6" fill="#e1835b" stroke="${ink}" stroke-width="3"/><path d="M29 29h156v14H29" fill="#fff0d5" stroke="${ink}" stroke-width="2"/><rect x="26" y="-4" width="187" height="27" rx="7" fill="#6d9b89" stroke="${ink}" stroke-width="3"/><path d="M51 3h157v12H51" fill="#fff0d5" stroke="${ink}" stroke-width="2"/><path d="M147 7h17v29l-8-7-9 7Z" fill="#d46b49"/></g><path d="M240 63q10-2 16 10 4-12 14-12m30 28q9-2 13 7 4-10 12-10" stroke="${ink}" fill="none" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  return `<svg class="picture" role="img" aria-label="${tip}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 258">
+  <defs><linearGradient id="sky" x2="0" y2="100%"><stop stop-color="${sky[0]}"/><stop offset="100%" stop-color="${sky[1]}"/></linearGradient></defs>
+  <rect width="640" height="240" fill="url(#sky)"/>
+  <circle cx="123" cy="51" r="27" fill="#ffebaa"/><path d="M47 84q3-17 24-15 16-32 50-6 29-2 32 21Zm340-43q6-15 23-12 21-27 42-1 17-3 24 13Z" fill="#fff7df" opacity=".94"/>
+  <path d="M0 130Q140 74 283 147T640 100V207H0" fill="#9ab8a0"/>
+  ${houses}
+  <g fill="#fff1cc" stroke="${ink}" stroke-width="2"><rect x="39" y="-5" width="18" height="194"/><rect x="577" y="-5" width="18" height="194"/><path d="M0 174h640v18H0Z"/></g>
+  <path d="M0 0h70Q68 54 36 119q26 43 33 73H0Zm640 0h-72q8 67 38 119-26 43-33 73h67Z" fill="#679b92" stroke="${ink}" stroke-width="3"/>
+  <path d="M37-2Q33 70 15 109M600 0q6 64 24 110" fill="none" stroke="#95b8a4" stroke-width="7"/>
+  <rect y="186" width="640" height="72" fill="${wood}"/><path d="M0 186h640" stroke="${ink}" stroke-width="3"/>
+  <path d="M21 230h101m380 9h77m-460 3h136m171 1h51M96 236h47" stroke="#976548" stroke-linecap="round" stroke-width="2.3" opacity=".37"/>
+  <g fill="#663e2b" opacity=".21"><ellipse cx="120" cy="205" rx="55" ry="9"/><ellipse cx="519" cy="205" rx="51" ry="7"/><ellipse cx="317" cy="220" rx="175" ry="11"/></g>${leaf}${cup}${front}</svg>`;
+}
+
+
+const hero = `<div class="hero"><svg aria-hidden="true" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice">
+<path d="M-2 178Q74 151 188 205T492 167V308H-2Z" fill="#99cbb2"/>
+<path d="M-4 248C80 263 65 182 132 207S202 255 211 196 169 177 180 203 304 259 345 186 449 102 484 142" fill="none" stroke="#fff8dc" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 280Q70 240 187 273T484 243V305H0Z" fill="#6aa58f"/>
+<circle cx="98" cy="96" r="56" fill="#ffe6a6"/><path d="M0 95q5-14 23-11 12-23 34-2 16-1 21 13m27 31q6-13 18-11 18-31 42-5 13-3 21 16" fill="#fffdf0"/>
+<g stroke="#486f69" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M68 67q10 0 14 9 4-9 15-10m8-14q9 1 12 7 4-7 10-8"/></g> <path d="M-3 150Q50 106 87 157T214 126L227 202H-4" fill="#a0c8a3"/><path d="M208 47v20m-10-10h20m-22 48v10m-5-5h10M21 126v14m-7-7h14" stroke="#cf8e3e" stroke-width="4" stroke-linecap="round"/></svg><img src="img/ren.webp" alt="タブレットを手にした蓮。画面にはつむぎの顔。" width="560" height="470"></div>`;
+function springTrees(){
+ const blossoms=[[19,18,1.5],[56,17,1.3],[95,1,1.45],[119,18,.83],[16,51,1.15],[50,48,1.17],[78,32,1.05],[4,86,1.3],[138,6,.9],
+  [554,72,1.6],[522,41,1.17],[530,9,1.56],[476,14,1.25],[560,8,1.65],[495,38,.86],[550,39,1.45],[459,6,.77]];
+ const flowers=blossoms.map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) scale(${r})" fill="${['#ffbec0','#ffe0d5','#f8adb9','#ffcfcb'][i%4]}"><circle r="17"/><circle cx="-12" cy="8" r="11"/><circle cx="12" cy="6" r="11"/><circle cx="9" cy="-10" r="10"/><path d="M-13-5q3-5 6 1 2 5-1 6-5 0-5-7m17 10q8-6 8 2-3 5-8-2" fill="#fff5ec"/></g>`).join('');
+ return `<path d="M-12 130Q14 38 105-1M12 75L6 8m573 125Q537 45 483-1m58 73 21-83" stroke="#685350" stroke-width="12" fill="none"/>`+flowers+
+  '<g fill="#f9a7b5"><path d="M146 35q15-6 9 3l-12 2Z M464 64q-6-11 7-8l-2 5Z M85 89q11-13 11-2l-9 6Z M509 96q9-7 9 4l-8 2Z M44 111q13 1 7 6l-6-1Z M368 12q10 1 6 6l-7-2Z"/></g>';
+}
+function outside(){
+ return `<svg class="picture" viewBox="0 0 560 254" role="img" aria-label="春の川沿いの道。桜の向こうを電車が走っていく。">
+ <rect width="560" height="254" fill="#c0e7e9"/><circle cx="354" cy="49" r="28" fill="#fff6bd"/>
+ <path d="M89 85q8-15 29-13 20-36 51-9 28-2 39 22M387 66q7-19 23-15 16-23 35-6 16 0 25 21" fill="#fffdf0"/>
+ <path d="M0 100Q70 65 157 97T340 94T560 88V162H0" fill="#96c3af"/>
+ <path d="M0 140H560V254H0Z" fill="#83bebf"/>
+ <path d="M0 145Q147 142 237 254H0M560 143Q492 142 407 254H560" fill="#80ac79"/>
+ <path d="M0 147C56 160 134 196 155 254H0M560 146Q506 168 459 254H560" fill="#fae1a8"/>
+ <g fill="#758584"><path d="M0 127H560V139H0Z"/><path d="M118 134h22v33h-22zm147 0h24v44h-24zm155 0h23v32h-23z"/></g>
+ <path d="M0 126H560" stroke="#445962" stroke-width="4"/>
+ <g stroke="#35565c" stroke-width="2.8" stroke-linejoin="round">
+ <path d="M107 123V95q0-9 9-9h277q13 0 17 11l9 26Z" fill="#fff9e8"/>
+ <path d="M111 114h302" stroke="#dc7457" stroke-width="7"/>
+ <path d="M127 94h25v11h-25zm37 0h25v11h-25zm75 0h25v11h-25zm37 0h25v11h-25zm71 0h21v11h-21zm38 0h19l5 11h-24z" fill="#76adba"/>
+ <path d="M219 87v36m107-36v36"/></g>
+ <path d="M153 178h59m111-20h34m-43 51h45m-105 24h40" stroke="#dcf0e6" stroke-width="4" stroke-linecap="round"/>
+ <path d="M19 187Q15 86 68 21M537 199Q536 94 488 34" stroke="#70554d" stroke-width="18" fill="none"/>
+ ${springTrees()}
+ <path d="M68 209q10-12 12-4l-9 9m-45 11q11 3 9 7l-13-2m151-47q14-6 13 3l-13 3m201-14q11-3 9 5l-11-1m118 45q8-11 12-4l-8 9" fill="#ffd5d3"/>
+ </svg>`;
+}
+
+function mathPaper(done){
+ const picture=`<svg viewBox="0 0 360 212" role="img" aria-label="底辺10センチ、左の辺8センチ、その間の角は30度">
+ <polygon points="36,157 236.918,41 326,157" fill="#e0efdf" stroke="#214c53" stroke-width="3.2" stroke-linejoin="round"/>
+ <path d="M81.033 131A52 52 0 0 1 88 157" fill="none" stroke="#397164" stroke-width="2"/>
+ <g fill="#254750" font-size="19" text-anchor="middle"><text x="116" y="86">8 cm</text><text x="120" y="143">30°</text>
+ <text x="181" y="198">10 cm</text></g>
+ <path d="M36 166v11m0-6h290m0-5v11" fill="none" stroke="#87aba2" stroke-width="1.5"/>
+ <path d="M236.918 41V157" stroke-dasharray="3 7" stroke-width="3" stroke="#db7b52" stroke-linecap="round"/>
+ <path class="stroke" d="M236.918 41V157" pathLength="1" stroke="#c5512d" stroke-width="3.5" stroke-linecap="round"/>
+ ${done?`<path d="M236.918 142h15v15" fill="none" stroke="#c5512d" stroke-width="2"/>
+ <text x="203" y="116" font-size="19" text-anchor="middle" fill="#963b24">4 cm</text>`:''}
+ <g fill="#fffbf3" stroke="#c85331" stroke-width="3"><circle cx="236.918" cy="41" r="6"/><circle cx="236.918" cy="157" r="6"/></g>
+ <g class="pencil"><g transform="translate(236.918 41) rotate(-14)" stroke="#344a50" stroke-width="1.8" stroke-linejoin="round">
+ <path d="M0 0l17-6h70q8 6 0 12H17Z" fill="#f9ce82"/><path d="M0 0l17-6v12Z" fill="#ffefd5"/>
+ <path d="M0 0l7-2v4Z" fill="#344a50"/><path d="M18 1h57" stroke="#ec8a3e" stroke-width="3"/>
+ <path d="M74-6h13q8 6 0 12H74Z" fill="#f6a18b"/><path d="M72-6v12h5V-6Z" fill="#abc8bb"/></g></g>
+ </svg>`;
+ const lower=done?`<div class="formula">高さは 8 × sin30° = 4cm<br>10 × 4 ÷ 2 = <b>20cm²</b></div><strong class="stamp">1問目　できた</strong>`:
+ '<span class="hint">点と点をなぞるか、図を押してみる</span>';
+ const body='<span class="task">この三角形の面積は？</span>'+picture+lower;
+ return done?'<div class="sheet solved">'+body+'</div>':'<button class="sheet draw" data-action="線を引く" aria-label="線を引く" aria-description="底辺10センチ、左の辺8センチ、その間の角は30度。頂点から底辺へ垂直に線を引きます。">'+body+'</button>';
+}
+function lamp(x,y,kind,lit,color,flip=false){
+ return `<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)" class="${kind}">
+ ${lit?`<ellipse cx="29" cy="-43" rx="71" ry="75" fill="url(#glare)"/>
+ <path class="beam" d="M19-70L43-63 92 1Q59 17-9 6Z" fill="url(#light)"/>`:''}
+ <g stroke="#172638" stroke-width="2.7" stroke-linejoin="round">
+ <path d="M-22 2Q-21-10 0-10T22 2Q1 9-22 2" fill="${color}"/>
+ <g class="neck">
+ <path d="M0-7L-16-66 15-93" fill="none" stroke-width="8"/><path d="M0-7L-16-66 15-93" stroke="${color}" fill="none" stroke-width="4"/>
+ <circle cx="-16" cy="-66" r="5" fill="#ffdf9e"/>
+ <g transform="translate(22 -82) rotate(-28)"><path d="M-5-14V-23H5V-14" fill="#c6b899"/>
+ <path d="M-25 10Q-16-18-4-16H4Q16-18 25 10Z" fill="${color}"/>
+ <ellipse cy="10" rx="25" ry="5.8" fill="${lit?'#fff2af':'#7d8891'}"/>
+ <path d="M-9-7L-15 2" stroke="#fff6de" stroke-opacity=".65" stroke-width="3.8" stroke-linecap="round"/>
+ ${lit?'<circle cy="10" r="5.8" stroke="none" fill="#fffde4"/>':''}</g></g></g></g>`;
+}
+function roomScene(stage,note){
+ const lit=['lit','place','joined'].includes(stage), joined=stage==='joined';
+ const reply=note==='見てるだけ'?'わたしも、<br>見てるだけ':'英語を1問<br>（まねしました）';
+ const desk=(x,y,w,bright)=>`<g transform="translate(${x} ${y})" stroke="#182633" stroke-width="2.4" stroke-linejoin="round">
+ <path d="M13 14V57H23V14m${w-48} 0V57h10V14" fill="#654c44"/>
+ <path d="M0 6h${w}v12H0Z" fill="${bright?'#bc7351':'#604e4b'}"/>
+ <path d="M0 7L13-31H${w-13}L${w} 7Z" fill="${bright?'#f5b872':'#a27857'}"/>
+ <path d="M17-7h39m16 4h72M32-21h76" stroke="${bright?'#bd774d':'#725a4c'}" stroke-width="1.8"/></g>`;
+ const label={seat:'自分の机を選ぶ',lamp:'スタンドをつける',place:'机に貼る'}[stage];
+ return `<div class="room-art ${stage}">
+ <svg viewBox="0 0 420 368" role="img" aria-label="午後の自習室。先輩の机と、手前に並ぶ二つの机。${lit?'自分の明かりがついている。':''}${joined?'隣の机にも明かりがついた。':''}">
+ <defs>
+ <linearGradient id="afternoon" x2="0" y2="1"><stop stop-color="#8bd4df"/><stop offset="1" stop-color="#fff6c2"/></linearGradient>
+ <linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffea91" stop-opacity=".92"/><stop offset="1" stop-color="#ffd283" stop-opacity=".18"/></linearGradient>
+ <radialGradient id="glare"><stop stop-color="#ffcf63" stop-opacity=".55"/><stop offset="1" stop-color="#ffbc68" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="420" height="368" fill="#bbc5af"/><rect width="420" height="110" fill="url(#afternoon)"/>
+ <circle cx="349" cy="36" r="22" fill="#fff3b4"/>
+ <path d="M39 47q10-20 28-15 19-32 43-3 27-5 36 18m101 10q9-15 28-13 18-18 33 0 18-2 25 13" fill="#fff9df"/>
+ <path d="M0 70Q65 49 109 72T250 71 420 79V115H0" fill="#92b999"/>
+ <path d="M57 114V89l35-23 35 23v25m156-2V81l32-20 31 20v32" fill="#fff1c9"/>
+ <path d="M53 90l39-26 39 26m148-7 36-24 36 24" stroke="#ca7856" stroke-width="6" fill="none"/>
+ <path d="M78 91v14M107 91v14M302 87v15m22-15v15" stroke="#73a7aa" stroke-width="10"/>
+ <g fill="#699f76"><circle cx="155" cy="93" r="27"/><circle cx="187" cy="106" r="23"/><circle cx="381" cy="85" r="30"/></g>
+ <path d="M90 0v114M314 0v114M0 109h420" stroke="#fff3d5" stroke-width="8"/>
+ <path d="M0 115h420" stroke="#be835a" stroke-width="6"/>
+ <path d="M0 0h50q-3 51-23 85l14 30H0M420 0h-32q0 39 13 89l-12 26h31" fill="#6c9e8c"/>
+ <path d="M6 87l23-4m369 4 22 1" stroke="#fbc583" stroke-width="5"/>
+ <path d="M0 188H420V368H0" fill="#ac9275"/><path d="M0 194H420M0 234h420m-420 64h420m-210-110v180m-95-180L12 368m289-180 98 180" stroke="#866e58" stroke-width="2" fill="none"/>
+ <path d="M38 117h46L0 218v-50zm58 0h211L194 234H0v-5zm222 0h82L292 234h-81z" fill="#fff3bf" opacity=".53"/>
+ <path d="M0 229L420 198V368H0" fill="#4d5b63" opacity=".22"/>
+ <path d="M99 203l210-7 9 7-59 24-205 1zM0 335l175-16 25 16-53 33H0zm213 0 181-13 26 19-55 27H151" fill="#4a4240" opacity=".22"/>
+ <g stroke="#354944" stroke-width="2.5"><path d="M46 138Q41 120 26 121T44 146Q17 138 22 153L47 161M46 152Q76 139 65 131T45 151Q54 103 41 113T46 152" fill="#648f78"/><path d="M26 153H66L60 187H33Z" fill="#ac7059"/>
+ <path d="M340 185V141h13v44m4 0v-57h16v57m17 0-14-42 10-4 16 43Z" fill="#be9075"/></g>
+ ${desk(95,156,230,true)}${lamp(131,148,'senior',true,'#e9986d')}
+ ${desk(8,301,196,lit)}${lamp(43,282,'mine',lit,'#7ad5bc')}
+ <g class="neighbor">${desk(216,301,196,joined)}${lamp(376,282,'other',joined,'#f5c471',true)}</g>
+ <path d="M75 368v-17q0-17 17-17h46q17 0 17 17v17m110 0v-17q0-17 17-17h46q17 0 17 17v17" fill="#5d8177" stroke="#233d3b" stroke-width="3"/>
+ </svg>
+ <span class="senior-note sticky">机の上を片づける<br>（左半分だけ）</span>
+ ${joined?`<span class="my-note sticky tone${notes.indexOf(note)}">${note}</span><span class="next-note sticky">${reply}</span>`:''}
+ ${label?`<button type="button" class="spot" data-action="${label}" aria-label="${label}"><span>${stage==='lamp'?'つける':stage==='seat'?'自分の机':'ここに貼る'}</span></button>`:''}
+ </div>`;
+}
+function seasonArt(kind){
+ const snow=kind==='snow',fall=kind==='fall',sea=kind==='sea',spring=kind==='spring';
+ const sky=snow?'#aecbd5':fall?'#fdca93':sea?'#8addde':'#bde7ec';
+ let dots='';
+ for(let i=0;i<23;i++)dots+=`<circle fill="#fffdf1" cx="${i*97%550}" cy="${(i*39+5)%135}" r="${i%3+2}"/>`;
+ const view=`<svg class="picture season" viewBox="0 0 560 152" role="img" aria-label="${{snow:'雪の日の窓辺',fall:'あかね色の空と紅葉',sea:'海沿いを走る電車',spring:'窓いっぱいに咲く桜',station:'若葉の向こうに見える電車'}[kind]}">
+ <rect width="560" height="152" fill="${sky}"/><circle cx="340" cy="48" r="28" fill="#fff3c4"/>
+ <path d="M52 54q9-14 30-9 24-30 45 2 15-2 20 7m180 13q12-14 27-7 19-25 49 1 20-5 28 6" fill="#fff8e5"/>
+ <path d="M0 85Q67 37 160 81T347 77T560 78V152H0" fill="${snow?'#7396a1':fall?'#c58b57':'#81b099'}"/>
+ <path d="M0 109Q126 79 210 115T560 97V152H0" fill="${snow?'#edf5f6':sea?'#449eae':fall?'#dc7457':'#97c391'}"/>
+ ${sea||kind==='station'?`<g stroke="#35565c" stroke-width="2.6" stroke-linejoin="round">
+ <path d="M0 105H560" stroke-width="6"/><path d="M141 102V65q0-8 8-8h198q12 0 15 9l10 36Z" fill="#fffae6"/>
+ <path d="M142 92H369" stroke="#dc7457" stroke-width="6"/>
+ <path d="M155 67h24v15h-24zm36 0h24v15h-24zm54 0h24v15h-24zm36 0h24v15h-24zm51 0h24l4 15h-28z" fill="#80b8be"/>
+ <path d="M230 57v45m89-45v45"/></g><path d="M40 131h56m55 10h30m132-13h35m90 10h46" stroke="#ffedb6" stroke-width="3" stroke-linecap="round"/>`:''}
+ ${spring?springTrees():fall?springTrees().replace(/#ffbec0|#ffe0d5|#f8adb9|#ffcfcb|#f9a7b5/g,m=>({'#ffbec0':'#d66c41','#ffe0d5':'#eaa341','#f8adb9':'#cc5433','#ffcfcb':'#ffce6d','#f9a7b5':'#e59248'}[m])):''}
+ ${snow?dots:''}
+ ${sea?'':`<path d="M66 0v152M490 0v152" stroke="#fff6d7" stroke-width="11"/><path d="M0 143h560" stroke="#cc956a" stroke-width="18"/>
+ <g transform="translate(100 99)" stroke="#3a5254" stroke-width="2.8"><path d="M31 5q28-1 18 14t-15 6" fill="none" stroke-width="5"/><path d="M0 0h37v27Q35 40 18 39T0 27Z" fill="#ffd675"/><ellipse cx="18" rx="18" ry="4" fill="#ae7049"/></g>`}
+ </svg>`;
+ return view;
+}
+
+const $=id=>document.getElementById(id),story=$('story'),box=$('box');
+const notes=['数学を1問','ノートを開く','見てるだけ'];
+const letter='何から話せばいいか分かりません。まず文字で話せますか。';
+const question='教育訓練給付金を使えるか知りたいのですが、何を持っていけばいいですか。';
+// 句読点だけでは長い文節と、ふりかえりの細い列に、折り返せる位置を足す。
+const phrases=[
+ 'つむぎのいる毎日を|すごしてみてください。','あとからメニューで|変えられます。',
+ 'カウンセラーさんと|蓮さんの話。','月曜に|カウンセラーさんへ|送った文です。','何から話せば|いいか分かりません。',
+ '途中まででも|出していいですか。','つむぎに|「ちょっとしんどい」と|話す','つむぎに|「きのう、自習室に行ったよ」',
+ 'ひとりだと|始めにくいこと','「しんどい」の|一言','自習室に|行ったこと','布団から|出られなかったこと',
+ 'そのやりとりを|のぞいてみよう。','蓮さんが|「見てるだけでもいいですよ」|って言う側だね。','下見に行っておいて|よかったね。',
+ '国の指定した講座を|修了すると、','受講料の一部が|戻ってくるんだって。','ハローワークで|確かめられるよ。',
+ '教育訓練給付金を|使えるか|知りたいのですが、','国が指定する講座の|受講費用を支える制度',
+ 'このページでは|相談を受け付けていません。','電話やSNSで|相談できる窓口を探せます。','すでに届いた言葉は|そのままです。'
+].map(marked=>[marked.replaceAll('|',''),marked]);
+function flow(t){
+ // 台本の文字列だけを使う。空白のない日本語でも、文節の中では折らない。
+ for(const [plain,marked] of phrases)if(t.includes(plain))t=t.replaceAll(plain,marked);
+ const html=t.split('\n').map(line=>line.replace(/([、。？！][」』]?　?)/g,'$1|').replaceAll('蓮さんなら、|できると思う。','蓮さんなら、できると思う。').split('|').filter(Boolean)
+  .map(block=>'<span class="phrase">'+block+'</span>').join('<wbr>')).join('<br>');
+ return html;
+}
+const p=t=>'<p>'+flow(t)+'</p>';
+const small=t=>'<p class="small">'+flow(t)+'</p>';
+const ren=t=>'<div class="ren"><b>蓮</b>'+p(t)+'</div>';
+const voice=(t,first=false)=>'<div class="say"><img class="face" src="img/tsumugi_face.png" alt="つむぎ" width="52" height="52"><blockquote class="bubble"><span class="speaker">つむぎ'+(first?'（AI）':'')+'</span>'+p(t)+'</blockquote></div>';
+const person=(name,t)=>'<blockquote class="human"><span class="speaker">'+name+'</span>'+p(t)+'</blockquote>';
+const paper=(name,line)=>'<div class="paper"><span class="speaker">'+name+'</span>'+p(line)+'</div>';
+const pick=(label,to,act=null,style='')=>({label,to,act,style});
+const next=(label,to,act)=>pick(label,to,act,'primary');
+const skip=(label,to,act)=>pick(label,to,act,'minor');
+const scene=(time,title,body,actions,cls='')=>({time,title,body,actions,cls});
+const endButtons=()=>[next('もう一度','cover'),pick('つくった理由を読む','note'),pick('相談できる窓口','help')];
+function blank(){
+ return {share:null,visits:null,solved:false,entered:false,posted:'',chosen:'',drafted:false,counsel:null,teacher:false,
+  known:{step:false,wedStep:false,due:false,alone:false,hard:false,visit:false,echo:false,comic:false}};
+}
+let s=blank(),here='cover';
+const mon='月曜・お昼前',wed='翌週の水曜・午後3時',thu='木曜・夕方',fri='金曜・夕方',tue='火曜・昼';
+function play(id){
+ const k=s.known;
+ const choice=pick('「今日は、ちょっとしんどい」','hardM',()=>k.hard=true);
+ const replies=[pick('「ひとりだと、なかなか始められなくて」','offer',()=>k.alone=true),choice,pick('返事をしない','ordinary')];
+ const later=skip('今日はいいや','decline');
+ const roomChoice=[pick('のぞいてみる','seat',()=>s.entered=true),later];
+ const quiet=pick('そのまま過ごす','ordinary');
+ const afterTue=next('次へ','ordinary');
+ const afterThu=next('次へ','apple');
+ const afterWed=next('次へ','friday');
+ const cancel=pick('やっぱりやめる','friday');
+ const fridayDone=next('ふりかえる','review');
+ const post=[pick('「まねされた」','echo',()=>{k.visit=true;k.echo=true})];
+ const impressions=[...(s.posted?post:[]),pick('「いるだけだった」','presence',()=>k.visit=true),pick('返事をしない','ordinary')];
+ const book=pick('「漫画、読んでた」','comic',()=>k.comic=true);
+ switch(id){
+ case 'cover':
+  return scene('','つむぎのいる毎日',p('蓮（れん）は、オンラインで学ぶ高校2年生。')+p('蓮になって、つむぎのいる毎日をすごしてみてください。'),[next('はじめる','hello')],'cover');
+ case 'hello':
+  return scene(mon,'はじめまして',paint('study')+p('数学のレポートを開いた。閉じた。もう一度、開いた。')+
+   voice('こんにちは、蓮さん。つむぎだよ。学習の記録、見てもいい？　どこまで進んだかと、締め切りだけ。',true),
+   [pick('いいよ','pace',()=>s.share=true),pick('見せない','pace',()=>s.share=false)]);
+ case 'pace':
+  return scene(mon,'声をかけるのは',ren(s.share?'いいよ':'見せない')+voice('ときどき、声をかけてもいい？')+small('約束は、あとからメニューで変えられます。'),
+   [pick('うん、いいよ','draw',()=>s.visits=true),pick('こっちから話した時だけ','draw',()=>s.visits=false)]);
+ case 'draw':
+  return scene(mon,'1問だけ',mathPaper(false),[skip('今日は閉じる','closed')]);
+ case 'done':case 'closed':{
+  const solved=id==='done';
+  s.solved=solved;
+  k.step=solved&&s.share&&s.visits;
+  return scene(mon,solved?'線を1本、引いたら':'今日は、ここまで',
+   (solved?mathPaper(true):paint('window')+p('レポートを閉じた。'))+(k.step?voice('おっ、1問進んだね。おつかれさま。'):''),
+   k.step?replies:[pick('つむぎに話しかける','call'),quiet],'answered');
+ }
+ case 'call':
+  return scene(mon,'ちょっと、いい？',ren('ねえ、つむぎ')+voice('うん。どうしたの？'),replies);
+ case 'offer':
+  return scene(mon,'いま、見つけたよ',ren('ひとりだと、なかなか始められなくて')+voice('だれかと話しながらがいい？')+
+   ren('話すのは、ちょっと。だれか、いるだけでいい')+voice('それなら、いま見つけたよ。しゃべらなくていい自習室。今日の2時から、学校の先輩が開けてるって。くわしく聞く？'),
+   [pick('いま聞く','now'),pick('お昼のあとで、また教えて','lunch'),later],'chat');
+ case 'now':
+  return scene(mon,'今日の2時から',voice('カメラもマイクもいらないよ。見てるだけでもいいんだって。')+
+   paper('先輩の自習室','顔も名前も出ません。出入りは自由です。'),roomChoice);
+ case 'lunch':
+  return scene(mon,'お昼の時間',ren('お昼のあとで、また教えて')+voice('分かった。お昼、ごゆっくり。'),[next('お昼を食べた','afterLunch')]);
+ case 'afterLunch':case 'resume':{
+  const manual=id==='resume';
+  if(!manual&&!s.visits)return scene('月曜・午後1時50分','お昼のあとで',p('お皿を洗って、机に戻った。'),[pick('つむぎに「続きを聞かせて」','resume'),quiet]);
+  return scene('月曜・午後1時50分','お昼のあとで',(manual?ren('続きを聞かせて'):'')+voice('さっきの自習室、あと10分で開くよ。見てるだけでもいいんだって。')+
+   paper('先輩の自習室','顔も名前も出ません。出入りは自由です。'),roomChoice);
+ }
+ case 'decline':
+  return scene('月曜','またね',ren('今日はいいや')+voice('うん。明日も2時から開いてるよ。気が向いたらね。'),[afterTue]);
+ case 'seat':case 'lamp':case 'lit':case 'place':case 'joined':{
+  const strips=['lit','place'].includes(id)?'<div class="strips">'+notes.map((n,i)=>`<button class="strip tone${i}" data-action="${n}" aria-pressed="${s.chosen===n}">${n}</button>`).join('')+'</div>':'';
+  return scene('月曜・午後2時','しゃべらなくていい自習室',person('先輩の机の札','こんにちは。見てるだけでもいいですよ。')+
+   roomScene(id,s.posted)+strips,[(id==='joined'?next:skip)('自習室を出る','tuesday')],'room');
+ }
+ case 'tuesday':
+  if(!s.visits)return scene(tue,'昼休み',paint('window'),[pick('つむぎに「きのう、自習室に行ったよ」','tellRoom',()=>k.visit=true),quiet]);
+  return scene(tue,'きのうのこと',voice('きのうの自習室、どうだった？'),impressions);
+ case 'tellRoom':
+  return scene(tue,'きのうのこと',ren('きのう、自習室に行ったよ')+voice('どうだった？'),impressions);
+ case 'echo':
+  return scene(tue,'隣の机',ren('まねされた')+voice('蓮さんがいたから、始められた人がいたんだね。'),[afterTue]);
+ case 'presence':
+  return scene(tue,'そこに、いる',ren('いるだけだった')+voice('いるだけ、できたね。'),[afterTue]);
+ case 'ordinary':
+  return scene(thu,'何でもない日',paint('window')+(s.visits?voice('いま、何してた？'):''),
+   s.visits?[book,pick('返事をしない','apple')]:[pick('つむぎに「漫画、読んでた」と話す','comic',book.act),pick('そのまま過ごす','apple')]);
+ case 'comic':
+  return scene(thu,'料理の漫画',ren('漫画、読んでた')+voice('どんなの？')+ren('料理の。読んでたら、おなかすいた')+voice('それはもう、台所だね。'),[afterThu],'chat');
+ case 'apple':
+  return scene('翌週の水曜・朝から午後へ','りんご、ひと切れ',p('朝、体が重い。布団から出られない。')+small('朝のことは、つむぎには見えません。')+
+   paint('apple')+p('午後3時。すっと、軽くなった。')+person('台所から、家族の声','りんご、むいたよ。'),[next('次へ','due')],'morning');
+ case 'due':{
+  k.due=s.share&&s.visits;
+  const encouragement=k.step?'先週の月曜日、1問目を解いたよね。蓮さんなら、できると思う。':'';
+  const suggestion='数学のレポート、明日までだよ。1問だけ、やってみる？　「今日はいいや」でもいいよ。';
+  return scene(wed,'締め切りの前の日',paper('蓮の手帳','明日まで　数学のレポート')+
+   (k.due?voice(suggestion)+(encouragement?voice(encouragement):''):''),
+   [pick('1問だけやる','worked',()=>{k.wedStep=k.due&&s.share&&s.visits}),pick('先生に聞いてみる','teacher'),pick((k.due?'':'つむぎに')+'「ちょっとしんどい」と話す','hardW',()=>k.hard=true),skip('今日はいいや','friday')],k.due&&encouragement?'encouraged':'');
+ }
+ case 'worked':
+  return scene(wed,'1問だけ',paint('study')+p('数学のレポートを、1問だけ進めた。'),[afterWed]);
+ case 'teacher':
+  return scene(wed,'先生に聞いてみる',paper('数学の先生へ','蓮\n明日のレポート、途中まででも出していいですか。')+
+   small('渡すのは、蓮の名前と上の文だけ。朝のことは書いていません。'),
+   [pick('物語の中で送る','teacherReply',()=>s.teacher=true),cancel]);
+ case 'teacherReply':
+  return scene('水曜・夕方','先生からの返事',person('数学の先生','途中まででいいですよ。続きは、一緒に考えましょう。'),[afterWed]);
+ case 'hardM':case 'moreM':case 'memoM':case 'confirmM':
+ case 'hardW':case 'moreW':case 'memoW':case 'confirmW':{
+  const day=id.at(-1),m=day==='M',date=m?mon:wed,leave=m?'ordinary':'friday';
+  const stop=pick('今日はここまで',leave);
+  if(id.startsWith('hard'))return scene(date,'ちょっとしんどい',ren(m?'今日は、ちょっとしんどい':'ちょっとしんどい')+voice('そっか。話してくれて、ありがとう。'),[pick('もう少し話す','more'+day),stop]);
+  if(id.startsWith('more'))return scene(date,'言葉にするなら',ren('何がしんどいのか、うまく言えない')+
+   voice('うん。うまく言えないままで、いいよ。'+(s.drafted?'一緒に作った一文、手元にあるよ。':'人に話したくなったら、最初の一文だけ、一緒に作れるよ。')),
+   [pick(s.drafted?'手元のメモを見る':'最初の一文を作る','memo'+day,()=>s.drafted=true),stop]);
+  if(id.startsWith('memo'))return scene(date,'最初の一文',paper('蓮の手元のメモ',letter)+small(s.counsel?'月曜にカウンセラーさんへ送った文です。':'まだ、だれにも送っていません。'),s.counsel?[stop]:[pick('カウンセラーに相談する','confirm'+day),stop]);
+  return scene(date,'文字で話せますか',paper('学校のカウンセラーさんへ','蓮\n'+letter)+
+   small('渡すのは、蓮の名前と上の文だけ。学習の記録も、つむぎとの話も渡しません。')+
+   voice('ここから先は、カウンセラーさんと蓮さんの話。つむぎは、のぞかないよ。'),
+   [pick('物語の中で送る','counselReply',()=>s.counsel=day),pick('やっぱりやめる',leave)]);
+ }
+ case 'counselReply':{
+  const monday=s.counsel==='M';
+  const onward=monday?next('次へ',s.entered?'tuesday':'ordinary'):afterWed;
+  return scene(monday?'火曜・お昼前':'木曜・お昼前','文字で届いた返事',
+   person('学校のカウンセラー','はい、文字で大丈夫です。話がまとまっていなくても、かまいません。'),[onward]);
+ }
+ case 'friday':
+  return scene(fri,'金曜の夕方',paint('window')+p('窓を開けたら、遠くで電車の音がした。'),[fridayDone]);
+ case 'review':return review();
+ default:return seasons(id);
+ }
+}
+function review(){
+ const k=s.known,seen=[],privateList=['朝、布団から出られなかったこと'];
+ if(k.step)seen.push('月曜の1問目');
+ if(k.alone)seen.push('ひとりだと始めにくいこと');
+ if(k.hard)seen.push('「しんどい」の一言');
+ if(k.visit)seen.push('自習室に行ったこと');
+ if(k.echo)seen.push('まねされたこと');
+ if(k.comic)seen.push('料理の漫画の話');
+ if(k.due)seen.push('数学の締め切り');
+ if(s.solved&&!k.step)privateList.push('月曜の1問目');
+ if(s.entered&&!k.visit)privateList.push('自習室に行ったこと');
+ if(s.posted)privateList.push('付箋に書いた言葉');
+ if(s.teacher)privateList.push('先生とのやりとり');
+ if(s.counsel)privateList.push('相談の返事の中身');
+ if(!seen.length)seen.push('蓮と決めた約束');
+ const list=(name,values)=>'<div><h3>つむぎが<br>'+name+'</h3><ul>'+values.map(t=>'<li>'+flow(t)+'</li>').join('')+'</ul></div>';
+ return scene('ふりかえり','蓮の毎日','<div class="pair">'+list('知っていたこと',seen)+list('知らなかったこと',privateList)+'</div>',[next('それからも','thread')],'review');
+}
+
+
+const stops=['3年生の秋','卒業の春','働きはじめた5月','1年目の冬','2年目の春','2年目の秋','3年目の春'];
+function reel(i,invitation){
+ const dots=stops.map((_,j)=>{
+  const x=33+j*62,color=j<=i?'#167562':'#9daf9f';
+  return `<g transform="translate(${x} 34)"><g ${j===i?'class="pull"':''}>
+   ${j===i?'<circle r="30" fill="#f8e2d4"/><circle r="24" fill="#fff9e9" stroke="#c55031" stroke-width="1.5"/>':''}
+   <g transform="scale(${j===i?1.1:.71})" stroke-width="4.2" fill="none" stroke-linecap="round">
+   <path d="M-18 1C-4 2-1-20 8-10S-7 14-10 4 7-3 18 1" stroke="${color}"/>
+   <path d="M-13 10Q-3 14 6-3T15 1Q10 11 2 3" stroke="${j<=i?'#cd5736':color}"/></g></g></g>`;
+ }).join('');
+ return `<button class="reel" data-action="糸をたぐる" aria-label="糸をたぐる　${stops[i]}　${invitation}">
+ <svg viewBox="0 0 438 66" aria-hidden="true"><path d="M3 34H435" stroke="#a6bdb3" stroke-width="2"/>${Array.from({length:36},(_,j)=>`<circle cx="${38+j*10.3}" cy="34" r="${j%6===2?3:2.2}" fill="${j<i*6?'#308576':'#b1c5b7'}"/>`).join('')}${dots}</svg>
+ <span>糸をたぐる　${stops[i]}</span><small>${invitation}</small></button>`;
+}
+function benefit(memo){
+ return (memo?paper('ハローワークで聞く一文',question):paper('教育訓練給付金','国が指定する講座の受講費用を支える制度'))+
+  small('本当にある制度です。働いた期間などの条件があります。')+
+  '<a class="choice official" href="'+BENEFIT_URL+'" target="_blank" rel="noopener" referrerpolicy="no-referrer">厚生労働省「教育訓練給付金」</a>';
+}
+function seasons(id){
+ const right=skip('ここで終える','quietEnd');
+ const part=(when,title,kind,copy,actions,cls='')=>scene(when,title,seasonArt(kind)+copy,actions,'spool '+cls);
+ switch(id){
+ case 'thread':
+  return part('それからも','糸をたぐる','fall',p('月に一度、蓮からひとこと。糸をたぐって、そのやりとりをのぞいてみよう。')+
+   reel(0,'蓮から話しかける'),[skip('話さずに、春の道へ','quietEnd')]);
+ case 'fall':{
+  const line=s.entered?ren('今日の自習室、開ける番になった')+voice('じゃあ今日は、蓮さんが「見てるだけでもいいですよ」って言う側だね。'):
+   ren('レポート、ぜんぶ出した')+voice('ぜんぶ！　おつかれさま。');
+  return part('毎月、ひとことずつ','3年生の秋','fall',line+reel(1,'蓮から「卒業したよ」'),[right]);
+ }
+ case 'grad':
+  return part('毎月、ひとことずつ','卒業の春','spring',ren('卒業したよ')+voice('卒業おめでとう。これからも、ときどき声をかけていい？'),
+   [pick('うん、これからも','april',()=>s.visits=true),pick('こっちから話した時だけ','april',()=>s.visits=false),
+    skip('ここで、おしまいにする','bye',()=>{s=blank()})]);
+ case 'bye':
+  return scene('卒業の春','桜の下で',ren('ここで、おしまいにする')+voice('分かった。これまでの話は、消しておくね。元気でね、蓮さん。'),[next('桜の道へ','quietEnd')]);
+ case 'quietEnd':
+  return scene('','桜の道',outside()+p('川沿いの道を歩く。桜がひとひら、蓮の肩にのった。'),endButtons(),'end finish');
+ case 'april':
+  return part('春・4月','新しい駅','station',ren('仕事が決まったよ。下見に行ったら、新しい駅で迷った')+voice('そっか。下見に行っておいてよかったね。')+reel(2,s.visits?'つむぎから、ひとこと':'蓮から、駅の話をする'),[right]);
+ case 'may':
+  return part('毎月、ひとことずつ','働きはじめた5月','sea',(s.visits?'':ren('この前の駅の話、覚えてる？'))+
+   voice('新しい駅、もう迷わなくなった？')+ren('今日、逆の電車に乗った')+voice('えっ、どこまで行ったの？')+ren('海')+
+   reel(3,'蓮から、晩ごはんの話をする'),[right],'compact');
+ case 'winter':
+  return part('毎月、ひとことずつ','働きはじめて1年目の冬','snow',ren('カレー、作りすぎた')+voice('あしたも、あさっても、カレーだね。')+
+   reel(4,'蓮から、窓の外の話をする'),[right]);
+ case 'second':
+  return part('毎月、ひとことずつ','働きはじめて2年目の春','spring',ren('帰りの電車から、桜が見えるよ')+voice('帰り道に、お花見だね。')+
+   reel(5,'蓮から、晩ごはんの話をする'),[right]);
+ case 'secondFall':
+  return part('毎月、ひとことずつ','働きはじめて2年目の秋','fall',ren('今日は、きのこのカレー')+voice('もしかして、あさっての分も？')+
+   reel(6,'蓮から「また、勉強したくなってさ」'),[right]);
+ case 'books':{
+  const effort=s.known.wedStep?'1問ずつ始めてたよね。':'1問目を解いたよね。';
+  const reason=s.known.alone&&s.known.step&&s.share?'高校のころ、ひとりだとなかなか、って言いながら、'+effort+'蓮さんなら、できると思う。':'';
+  return scene('働きはじめて3年目の春・仕事の帰り','気になる講座',ren('また、勉強したくなってさ。いい講座があったけど、値段を見て、閉じた')+
+   voice('こんな制度もあるよ。働いている人が、国の指定した講座を修了すると、受講料の一部が戻ってくるんだって。使えるかどうかは、ハローワークで確かめられるよ。')+(reason?voice(reason):''),
+   [pick('くわしく聞く','details'),pick('あとで見る','saved'),pick('近況だけ話す','news')],reason?'encouraged':'');
+ }
+ case 'details':
+  return scene('働きはじめて3年目の春・仕事の帰り','教育訓練給付金',
+   voice('申し込む前に、ハローワークで聞いてみよう。たとえば、こんなふうに。')+benefit(true),
+   [next('メモを手元に残す','endMemo')]);
+ case 'saved':
+  return scene('働きはじめて3年目の春・仕事の帰り','あとで、ゆっくり',ren('あとで見る')+voice('うん。ここに置いておくね。')+
+   benefit(false),[next('次へ','end')]);
+ case 'news':
+  return scene('働きはじめて3年目の春・仕事の帰り','そういえば',ren('このごろ、カレーはちょうどよく作れるよ')+voice('おっ、あしたの分まで？')+ren('うん、あしたの分まで。'),[next('次へ','end')],'chat');
+ case 'endMemo':case 'end':
+  return scene('','窓の外に、桜',seasonArt('spring')+(id==='endMemo'?benefit(true):''),endButtons(),'end finish');
+ default:throw Error('場面がありません');
+ }
+}
+
+
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastTap=null;
+function tooSoon(x,y,now){
+ return lastTap&&now-lastTap.time<360&&Math.hypot(x-lastTap.x,y-lastTap.y)<36;
+}
+function guardTap(e){
+ if(e.detail===0&&!e.pointerType&&!e.clientX&&!e.clientY)return;
+ const t={x:e.clientX,y:e.clientY,time:performance.now()};
+ if(e.detail>1||tooSoon(t.x,t.y,t.time)){
+  e.preventDefault();e.stopImmediatePropagation();lastTap=t;return;
+ }
+ const label=e.target.closest('label');
+ if(label&&label.control&&label.control!==e.target)return;
+ lastTap=t;
+}
+document.addEventListener('click',guardTap,true);
+const turns={thread:'fall',fall:'grad',april:'may',may:'winter',winter:'second',second:'secondFall',secondFall:'books'};
+function activate(label){
+ if(label==='線を引く')return render('done');
+ if(label==='自分の机を選ぶ')return render('lamp');
+ if(label==='スタンドをつける')return render('lit');
+ if(notes.includes(label)){
+  s.chosen=label;
+  return render('place');
+ }
+ if(label==='机に貼る'&&s.chosen){
+  s.posted=s.chosen;return render('joined');
+ }
+ if(label==='糸をたぐる')return render(turns[here]);
+}
+function gesture(control){
+ const type=control.classList.contains('strip')?'strip':control.classList.contains('reel')?'thread':'line';
+ let start=null;
+ const clear=()=>{
+  start=null;
+  control.style.removeProperty('transform');control.classList.remove('dragging');
+  control.style.removeProperty('--line');control.style.removeProperty('--drag');
+ };
+ control.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary||box.open)return;
+  start={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};
+  if(e.isTrusted)control.setPointerCapture(e.pointerId);
+ });
+ control.addEventListener('pointermove',e=>{
+  if(!start||e.pointerId!==start.id)return;
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;
+  if(Math.hypot(dx,dy)<7&&!start.moved)return;
+  start.moved=true;
+  if(reduced())return;
+  if(type==='line'){
+   const r=control.querySelector('svg').getBoundingClientRect();
+   control.style.setProperty('--line',Math.min(1,Math.max(0,((e.clientY-r.top)/r.height*212-41)/116)));
+  }else if(type==='thread'){
+   const w=control.querySelector('svg').getBoundingClientRect().width;
+   // 両端でも画面の内側を引けるよう、隣の結び目の手前で止める。
+   const raw=dx*438/w;
+   const pull=here==='thread'?Math.abs(raw):here==='secondFall'?-Math.abs(raw):raw;
+   control.style.setProperty('--drag',Math.max(-25,Math.min(25,pull))+'px');
+  }else{
+   control.classList.add('dragging');
+   control.style.transform=`translate(${dx}px,${dy}px) rotate(-4deg)`;
+  }
+ });
+ // なぞった直後に、ブラウザが次のタップをスクロール停止用に消費しないようにする。
+ control.addEventListener('touchmove',e=>{
+  if(start?.moved&&e.touches.length===1&&e.cancelable)e.preventDefault();
+ },{passive:false});
+ control.addEventListener('pointercancel',clear);
+ control.addEventListener('lostpointercapture',clear);
+ control.addEventListener('pointerup',e=>{
+  if(!start||e.pointerId!==start.id)return;
+  const {moved,x,y}=start;
+  clear();
+  if(!moved)return; // 短いタップとキー操作は標準のクリックに任せる。
+  const t={time:performance.now(),x:e.clientX,y:e.clientY};
+  const blocked=tooSoon(t.x,t.y,t.time);
+  lastTap=t; // 指を離した直後の、自動で届くクリックもここで止める。
+  if(blocked||box.open||!control.isConnected)return;
+  if(type==='strip'){
+   const r=story.querySelector('.room-art').getBoundingClientRect();
+   const px=(t.x-r.x)/r.width,py=(t.y-r.y)/r.height;
+   if(px>=0&&px<.51&&py>.44&&py<=1){
+    s.chosen=control.dataset.action;activate('机に貼る');
+   }else activate(control.dataset.action);
+  }else if(type==='line'?Math.abs(t.y-y)>14:Math.abs(t.x-x)>14)activate(control.dataset.action);
+ });
+}
+function render(id,focus=true){
+ if(id==='cover'||id==='quietEnd')s=blank();
+ here=id;
+ 
+ const screen=play(id);
+ const time=screen.time?'<div class="day">'+screen.time+'<i aria-hidden="true"></i></div>':'';
+ story.className=screen.cls;
+ story.innerHTML=time+'<h1 tabindex="-1">'+screen.title+'</h1>'+(id==='cover'?hero:'')+
+  '<div class="words">'+screen.body+'</div><div class="actions"></div>'+
+  (id==='cover'?small('台本どおりに進み、AIは動きません。選んだ内容は保存せず、どこにも送りません。人と学校は架空です。'):'');
+ for(const b of story.querySelectorAll('[data-action]')){
+  b.onclick=()=>{if(b.isConnected&&!box.open)activate(b.dataset.action)};
+  if(b.matches('.draw,.strip,.reel'))gesture(b);
+ }
+ const actions=story.querySelector('.actions');
+ for(const action of screen.actions){
+  const b=document.createElement(action.to==='note'?'a':'button');
+  b.className='choice '+action.style;
+  b.innerHTML='<span>'+flow(action.label)+'</span>';
+  if(action.to==='note'){
+   b.href=NOTE_URL;b.target='_blank';b.rel='noopener';b.referrerPolicy='no-referrer';
+  }else b.onclick=()=>{
+   if(!b.isConnected||box.open)return;
+   if(action.to==='help')return help();
+   if(action.act)action.act();
+   render(action.to);
   };
-  // Five decisions, each referring to just one two-day interval. No observation at 5–6 or 9–10.
-  const SCENES = [
-    {day:2, label:'1〜2日目・昼', narr:'朝の光で目が覚めた。お昼は、好きなパンを少し焼いて食べた。',
-      actions:['レポートを進める','画面だけ開く','チャットに一言書く','今日は開かない']},
-    {day:4, label:'3〜5日目・夕方', narr:'台所から「りんご、食べる？」と声がした。「あとで」と返した。',
-      actions:['教材を少し読む','お知らせを見る','チャットに挨拶する','音楽を聴いて過ごす']},
-    {day:8, label:'6〜8日目・深夜', night:true, narr:'7日目の23時40分。作りかけの小さな時計のプログラムが、やっと動いた。',
-      actions:['課題を書き足す','画面を開いて閉じる','チャットに一言書く','そのまま眠る']},
-    {day:12, label:'9〜12日目・夕方', narr:'川沿いを散歩してきた。帰り道、パン屋さんから甘い匂いがした。',
-      actions:['レポートを読み直す','時間割を見る','チャットに返事する','散歩の写真を眺める']},
-    {day:14, label:'13〜14日目・さいごの日', narr:'窓を開けたら、遠くから電車の音。机の上の小さな時計は、今日も動いている。',
-      actions:['教材の続きを見る','画面だけ開く','チャットに一言書く','好きな本を読む']}
-  ];
-  const actionKeys = ['study','login','chat','none'];
-  function journey() {
-    return {
-      sceneIdx:0, phase:'idle', currentDay:1, blockedUntil:0,
-      records:{}, visibleFrom:byKey(() => 1), freqChanged:false,
-      outreachTotal:0, outreachByWeek:{1:0,2:0}, outreachDays:[], receivedMessages:[],
-      replyFollowupsCount:0, skipNext:'', resting:false, deferred:false, hardship:0, told:{}, game:false,
-      bridgeDay:null, bridgeChoice:null, knotState:'none'
-    };
-  }
-  function preferences() {
-    return { feeling:null, freq:null, share:null, perms:byKey(() => false) };
-  }
-  /* ==================== APPLICATION STATE ==================== */
-  const state = {
-    screen:'intro', sessionId:0, timers:new Set(), pendingFastForward:null,
-    ...preferences(), ...journey()
-  };
-  const prefersReducedMotion = () =>
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ==================== TIMER MANAGEMENT (ZERO LEAKS) ==================== */
-  function clearTimers() {
-    state.timers.forEach((id) => clearTimeout(id));
-    state.timers.clear();
-    state.pendingFastForward = null;
-  }
-
-  function schedule(fn, ms) {
-    const sid = state.sessionId;
-    const delay = prefersReducedMotion() ? 0 : ms;
-    if (delay <= 0) {
-      if (sid === state.sessionId) fn();
-      return null;
-    }
-    const id = setTimeout(() => {
-      state.timers.delete(id);
-      if (sid !== state.sessionId) return;
-      fn();
-    }, delay);
-    state.timers.add(id);
-    return id;
-  }
-
-  function fastForwardTyping() {
-    if (typeof state.pendingFastForward === 'function') {
-      const fn = state.pendingFastForward;
-      clearTimers();
-      fn();
-    }
-  }
-
-  /* ==================== SCREEN NAVIGATION ==================== */
-  const SCREENS = ['intro', 'feeling', 'promise', 'play', 'reveal', 'stopped'];
-
-  function showScreen(name) {
-    clearTimers();
-    state.sessionId += 1;
-    state.screen = name;
-    if (name !== 'intro') trap();
-
-    SCREENS.forEach((s) => {
-      const el = document.getElementById('screen-' + s);
-      if (el) el.classList.toggle('active', s === name);
-    });
-
-    const isPlay = name === 'play';
-    document.body.classList.toggle('mode-play', isPlay);
-    if (!isPlay) {
-      document.body.classList.remove('theme-night');
-    } else {
-      document.body.classList.toggle('theme-night', isNight());
-    }
-
-    document.getElementById('btn-open-sight').hidden = !isPlay;
-    document.getElementById('btn-open-pause').hidden = !isPlay;
-
-    closeAllModals();
-    focusHeading(name);
-    if (!isPlay) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-  }
-
-  function focusHeading(name) {
-    const heading = $(`${name}-heading`);
-    heading.tabIndex = -1;
-    heading.focus({preventScroll:true});
-  }
-
-  /* One spare history entry lets the phone's back gesture close a dialog or step back a screen. */
-  let trapped = false;
-  function trap() {
-    if (trapped) return;
-    trapped = true;
-    history.pushState(null,'');
-  }
-  function goBack() {
-    trapped = false;
-    if (dialogs.length) {
-      closeModal(dialogs.at(-1).el.id);
-      if (state.screen !== 'intro') trap();
-      return;
-    }
-    switch (state.screen) {
-      case 'intro': history.back(); break;
-      case 'play': openModal('modal-pause'); break;
-      case 'promise': showScreen('feeling'); break;
-      case 'stopped': $('btn-resume-play') ? resumePlay() : showScreen('intro'); break;
-      default: showScreen('intro');
-    }
-  }
-  function resumePlay() {
-    showScreen('play');
-    updatePlayHUD(false);
-    scrollChatToBottom();
-  }
-  // The start of the current scene stays in this tab only, so a reload does not lose the journey.
-  const TRIP = 'tsumugi-trip';
-  function keepTrip() {
-    const at = Object.fromEntries(Object.keys({...preferences(),...journey()}).map(k => [k,state[k]]));
-    try { sessionStorage.setItem(TRIP,JSON.stringify({at,log:$('chat-stream').innerHTML})); } catch {}
-  }
-  function forgetTrip() {
-    $('btn-resume-trip').hidden = true;
-    try { sessionStorage.removeItem(TRIP); } catch {}
-  }
-  function offerTrip() {
-    let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem(TRIP)); } catch {}
-    const scene = SCENES[saved?.at?.sceneIdx];
-    if (!scene || !saved.at.freq) return;
-    const b = $('btn-resume-trip');
-    b.textContent = `続きから（${scene.label}）`;
-    b.hidden = false;
-    b.onclick = () => {
-      b.hidden = true;
-      Object.assign(state,saved.at,{blockedUntil:0});
-      $('chat-stream').innerHTML = saved.log;
-      updatePromiseUI();
-      showScreen('play');
-      enterScene(state.sceneIdx);
-    };
-  }
-
-  const dialogs = [];
-  function syncInert() {
-    $('app-main').inert = document.querySelector('header').inert = !!dialogs.length;
-    dialogs.forEach(({el},i) => el.inert = i !== dialogs.length-1);
-  }
-  function openModal(id, opener = document.activeElement) {
-    fastForwardTyping();
-    const el = $(id);
-    if (id === 'modal-sight') renderSightInto($('mobile-sight-host'));
-    if (id === 'modal-pause') syncMidPromiseControls();
-    dialogs.push({el, opener});
-    trap();
-    el.classList.add('open');
-    syncInert();
-    el.querySelector('.dialog-card').scrollTop = 0;
-    el.querySelector('.close-btn').focus({preventScroll:true});
-  }
-  function closeModal(id) {
-    if (dialogs.at(-1)?.el.id !== id) return;
-    const {el, opener} = dialogs.pop();
-    el.classList.remove('open');
-    el.inert = false;
-    syncInert();
-    opener?.focus({preventScroll:true});
-  }
-  function closeAllModals() {
-    while (dialogs.length) closeModal(dialogs.at(-1).el.id);
-  }
-
-  // Store only authorized facts. A missing key means no permission, not a negative observation.
-  function recordChoice(day, key) {
-    const rec = {};
-    for (const k of keys) {
-      if (state.perms[k]) rec[k] = k === 'login' ? key !== 'none' : key === k;
-    }
-    state.records[day] = rec;
-  }
-  function observation(day, key) {
-    if (!state.perms[key] || day < state.visibleFrom[key]) return undefined;
-    return state.records[day]?.[key];
-  }
-  function computeTsumugiView() {
-    const gaps = byKey(k => {
-      // Opening the learning screen is the one thing that is always expected, so silence counts from the start.
-      let n = k === 'login' && state.perms.login ? 0 : null;
-      for (const day of endDays) {
-        const value = observation(day,k);
-        if (value === true) n = 0;
-        else if (value === false && n !== null) n++;
-      }
-      return n;
-    });
-    const known = keys.filter(k => gaps[k] !== null);
-    // A single quiet kind is not a gap while another visible kind continues.
-    const longest = known.length ? Math.min(...known.map(k => gaps[k])) : 0;
-    const gapKey = longest ? (known.includes('login') ? 'login' : known[0]) : null;
-    const tier = longest >= 2 ? 'wide' : longest ? 'slight' : 'normal';
-    const obsText = gapKey
-      ? `${labels[gapKey]}の記録が${longest >= 2 ? '、しばらく' : '少し'}空いています。`
-      : known.length ? `${known.map(k => labels[k]).join('・')}の記録があります。`
-      : '見えている記録は、まだありません。';
-    return {gaps, known, gapKey, tier, obsText};
-  }
-
-  // Keep the weekly slot for the introduction. A skipped appointment consumes no quota.
-  function decide(day) {
-    const count = state.outreachByWeek[weekOf(day)];
-    const bridge = day === 12 || (day === 14 && state.deferred);
-    const full = count >= (state.freq === '1' ? 1 : 3);
-    const reserved = state.freq === '1' && day === 8;
-    const reason = state.resting ? 'rest' : state.skipNext;
-    state.resting = false;
-    if (full || reserved) return {reason: full ? 'pace' : 'later'};
-    if (reason) {
-      state.skipNext = '';
-      if (day === 12) state.deferred = true;
-      return {reason};
-    }
-    return {send:true, bridge};
-  }
-
-  function outreach(sc, bridge, view) {
-    const i = state.sceneIdx;
-    const k = view.gapKey;
-    const hard = state.hardship > 0;
-    const gap = !hard && k && labels[k] + 'の記録';
-    const game = state.game && !hard;
-    if (hard) state.hardship--;
-    state.game = false;
-    if (bridge) {
-      return hard
-        ? '蓮さん、こんばんは。だれかと話したくなったら、プログラミングが好きな先輩も、先生もいるよ。いまじゃなくても大丈夫。'
-        : '蓮さん、プログラミングが好きって教えてくれたよね。話の合いそうな先輩がいるんだけど、のぞいてみる？ 見るだけでもいいよ。先生に「少し話したい」とだけ伝えることもできるよ。';
-    }
-    const now = view.known.find(key => observation(sc.day,key));
-    const why = [
-      '蓮さん、はじめまして。つむぎだよ。',
-      gap ? `蓮さん、こんばんは。${gap}が少し空いてたから、声をかけたよ。` : '蓮さん、こんばんは。約束の日だから、声をかけにきたよ。',
-      gap ? `こんにちは、蓮さん。${gap}が空いてたから、ちょっと顔を出したよ。` : 'こんにちは、蓮さん。今日も約束の日だから、ちょっと顔を出したよ。',
-      '',
-      gap ? `蓮さん、今日で二週間だね。${gap}が空いてたから、ひとことだけ。` : '蓮さん、今日で二週間だね。'
-    ][i];
-    const saw = {study:'レポートを進めた記録が見えたから', login:'学習の画面を開いた記録が見えたから', chat:'チャットに書いた記録が見えたから'};
-    if (!i) return why + (now ? saw[now] : '約束の日だから') + '、声をかけてみたよ。最近、どう？';
-    const soft = ['','今日はあいさつだけ。ゆっくりしててね。','返事は、しなくても大丈夫だよ。','','ここまで、おつかれさま。ゆっくりしててね。'];
-    const chat = ['','最近、どんな音楽を聴いてる？','プログラミング、最近なにか作ってる？','','今日はどんな一日だった？'];
-    const games = ['','この前のゲーム、まだ続いてる？','話してくれたゲーム、あれからどう？','','あのゲーム、どこまで進んだ？'];
-    const quietQuestion = i === 2 ? '返事は、気が向いたらで大丈夫。' : '気が向いたら、どんな二週間だったか聞かせてね。';
-    return why + (hard ? soft[i] : game ? games[i] : view.tier === 'wide' ? quietQuestion : chat[i]);
-  }
-
-
-  // The thread shows what was visible at each decision, never a hidden action.
-  function observed(slot) {
-    return Object.keys(state.records[slot*2] || {}).length > 0;
-  }
-  function dayHasRecord(slot) {
-    return Object.values(state.records[slot*2] || {}).some(Boolean);
-  }
-  function renderThreadSVG(animateNew) {
-    const svg = document.getElementById('play-thread-svg');
-    if (!svg) return;
-    const isNight = document.body.classList.contains('theme-night');
-    const colTeal = isNight ? '#57BDA8' : '#148570';
-    const colSlack = isNight ? '#82AAA4' : '#7CA69E';
-    const colCoral = isNight ? '#EB8565' : '#D65E3C';
-    const colOchre = isNight ? '#E3B05C' : '#C48B36';
-    const colBg = isNight ? '#192533' : '#FBF6EC';
-    const colEmpty = isNight ? 'rgba(244,237,224,0.24)' : 'rgba(26,49,61,0.20)';
-
-    const rect = svg.getBoundingClientRect();
-    const W = Math.max(120, Math.round(rect.width || 320));
-    const H = Math.max(36, Math.round(rect.height || 40));
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-
-    const startX = 12;
-    const endX = W - 12;
-    const step = (endX - startX) / 6;
-    const midY = Math.round(H * 0.45);
-    const outreachSet = new Set(state.outreachDays);
-
-    const cursor = SCENES[state.sceneIdx].day / 2;
-    const parts = [];
-
-    // Future guide thread
-    parts.push(`<line x1="${startX}" y1="${midY}" x2="${endX}" y2="${midY}" stroke="${colEmpty}" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>`);
-
-    // A dotted guide remains visible for intervals without an observation.
-    for (let d = 1; d < cursor; d++) {
-      const x1 = startX + (d - 1) * step;
-      const x2 = startX + d * step;
-      const mx = (x1 + x2) / 2;
-      const active = dayHasRecord(d + 1);
-      const isNew = animateNew && d === cursor-1;
-      if (!observed(d+1)) continue;
-      const clsAttr = isNew ? ' class="thread-seg-new"' : '';
-
-      if (active) {
-        // Firm taut thread (slightly arched)
-        const cy = midY - 4;
-        parts.push(`<path${clsAttr} d="M ${x1.toFixed(1)} ${midY} Q ${mx.toFixed(1)} ${cy} ${x2.toFixed(1)} ${midY}" stroke="${colTeal}" stroke-width="3.2" stroke-linecap="round"/>`);
-      } else {
-        // Slack drooping thread for empty/quiet day
-        const cy = Math.min(H - 4, midY + 13);
-        parts.push(`<path${clsAttr} d="M ${x1.toFixed(1)} ${midY} Q ${mx.toFixed(1)} ${cy} ${x2.toFixed(1)} ${midY}" stroke="${colSlack}" stroke-width="2.6" stroke-linecap="round"/>`);
-      }
-    }
-
-    // The introduction can move to the last interval.
-    const kx = startX + (state.bridgeDay / 2 - 1) * step;
-    if (state.knotState === 'senior' || state.knotState === 'teacher') {
-      const clsAttr = animateNew && state.currentDay >= 12 ? ' class="thread-seg-new"' : '';
-      parts.push(`<path${clsAttr} d="M ${(kx - 20).toFixed(1)} ${H - 3} C ${(kx - 5).toFixed(1)} ${H - 7}, ${(kx - 2).toFixed(1)} ${midY}, ${kx.toFixed(1)} ${midY} C ${(Math.min(endX, kx + step * 0.9)).toFixed(1)} ${midY - 7}, ${(endX - 10).toFixed(1)} ${midY - 8}, ${endX.toFixed(1)} ${midY - 6}" stroke="${colCoral}" stroke-width="3" stroke-linecap="round"/>`);
-      // Tied double-color knot
-      parts.push(`<circle cx="${kx.toFixed(1)}" cy="${midY}" r="7.5" fill="${colCoral}" opacity="0.25"/>`);
-      parts.push(`<circle cx="${kx.toFixed(1)}" cy="${midY}" r="5.2" fill="${colCoral}" stroke="${colBg}" stroke-width="1.6"/>`);
-    } else if (state.bridgeDay) {
-      parts.push(`<path d="M ${(kx - 6).toFixed(1)} ${H - 4} Q ${((kx + endX) / 2).toFixed(1)} ${H - 6} ${endX.toFixed(1)} ${H - 7}" stroke="${colCoral}" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.72"/>`);
-    }
-
-    // Beads and outreach knots
-    for (let d = 1; d <= 7; d++) {
-      const x = startX + (d - 1) * step;
-      const isPast = d <= cursor;
-      const isNow = d === cursor;
-      const active = dayHasRecord(d);
-      const hasOutreach = outreachSet.has(2*d);
-
-      // Small knot on outreach day (organic woven loop above & below thread)
-      if (hasOutreach && isPast) {
-        const kCls = animateNew && d === cursor ? ' class="thread-knot-new"' : '';
-        parts.push(`<g${kCls}>
-          <path d="M ${(x - 5).toFixed(1)} ${midY} C ${(x - 4).toFixed(1)} ${(midY - 8.5).toFixed(1)}, ${(x + 4).toFixed(1)} ${(midY - 8.5).toFixed(1)}, ${(x + 5).toFixed(1)} ${midY} C ${(x + 4).toFixed(1)} ${(midY + 8.5).toFixed(1)}, ${(x - 4).toFixed(1)} ${(midY + 8.5).toFixed(1)}, ${(x - 5).toFixed(1)} ${midY}" fill="none" stroke="${colOchre}" stroke-width="2.1" stroke-linecap="round"/>
-        </g>`);
-      }
-
-      if (isNow && !state.records[d*2]) {
-        parts.push(`<circle cx="${x.toFixed(1)}" cy="${midY}" r="5.6" fill="${colCoral}" stroke="${colBg}" stroke-width="2"/>`);
-      } else if (isPast && observed(d)) {
-        if (active) {
-          parts.push(`<circle cx="${x.toFixed(1)}" cy="${midY}" r="4.2" fill="${colTeal}" stroke="${colBg}" stroke-width="1.2"/>`);
-        } else {
-          parts.push(`<circle cx="${x.toFixed(1)}" cy="${midY}" r="3.6" fill="${colBg}" stroke="${colSlack}" stroke-width="2"/>`);
-        }
-      } else {
-        parts.push(`<circle cx="${x.toFixed(1)}" cy="${midY}" r="2.4" fill="${colEmpty}"/>`);
-      }
-    }
-
-    svg.innerHTML = parts.join('');
-
-  }
-
-  function buildSightHTML() {
-    const view = computeTsumugiView();
-    const rows = [['study','学習した日'],['login','ログインした日'],['chat','チャットに書いた日']].map(([k,label]) => {
-      if (!state.perms[k]) return `<div class="seen-row"><span class="seen-name">${label}</span><span class="seen-off">見せていません</span></div>`;
-      const cells = SCENES.map(s => {
-        const v = observation(s.day,k);
-        const word = v === true ? '記録あり' : v === false ? '記録なし' : 'まだ';
-        return `<span class="seen-cell ${v === true ? 'on' : v === false ? 'off' : ''}" role="img" aria-label="${s.day-1}〜${s.day}日目：${word}">${v === true ? '●' : v === false ? '–' : ''}</span>`;
-      }).join('');
-      return `<div class="seen-row" data-kind="${k}"><span class="seen-name">${label}</span><span class="seen-cells">${cells}</span></div>`;
-    }).join('');
-    const head = `<div class="seen-row seen-head" aria-hidden="true"><span class="seen-name"></span><span class="seen-cells">${SCENES.map(s => `<span>${s.day}日目</span>`).join('')}</span></div>`;
-    return `<div class="seen">${head}${rows}</div>
-      <div class="obs-box">${view.obsText}</div>
-      <p class="hidden-badge"><span aria-hidden="true">●</span><span>蓮の気持ちは、つむぎには見えません</span></p>`;
-  }
-
-  function renderSightInto(host) {
-    if (!host) return;
-    host.innerHTML = buildSightHTML();
-  }
-
-
-  function isNight() {
-    return SCENES[state.sceneIdx].night && state.currentDay === 7;
-  }
-  function updatePlayHUD(animate) {
-    const sc = SCENES[state.sceneIdx];
-    $('play-day-label').textContent = sc.night && !isNight() ? '8日目・昼' : sc.label;
-    $('play-scene-progress').textContent = `${state.sceneIdx+1} / 5`;
-    document.body.classList.toggle('theme-night', !!isNight());
-    renderThreadSVG(animate);
-  }
-  /* ==================== CHAT STREAM RENDERING ==================== */
-  function scrollChatToBottom() {
-    const stream = document.getElementById('chat-stream');
-    if (stream) {
-      stream.scrollTop = stream.scrollHeight;
-      requestAnimationFrame(() => {
-        stream.scrollTop = stream.scrollHeight;
-      });
-    }
-  }
-
-  function appendDivider(text) {
-    const stream = document.getElementById('chat-stream');
-    const div = document.createElement('div');
-    div.className = 'day-divider';
-    div.textContent = text;
-    stream.appendChild(div);
-    scrollChatToBottom();
-  }
-
-  function appendNarr(text) {
-    const stream = document.getElementById('chat-stream');
-    const div = document.createElement('div');
-    div.className = 'narr-msg';
-    div.textContent = text;
-    stream.appendChild(div);
-    scrollChatToBottom();
-  }
-
-  function appendRenMessage(text, isActionLog) {
-    const stream = document.getElementById('chat-stream');
-    const row = document.createElement('div');
-    row.className = 'msg-row from-ren' + (isActionLog ? ' action-log' : '');
-    const wrap = document.createElement('div');
-    const sender = document.createElement('div');
-    sender.className = 'msg-sender';
-    sender.style.textAlign = 'right';
-    sender.textContent = '蓮';
-    const bubble = document.createElement('div');
-    bubble.className = 'msg-bubble';
-    bubble.textContent = text;
-    wrap.appendChild(sender);
-    wrap.appendChild(bubble);
-    row.appendChild(wrap);
-    stream.appendChild(row);
-    scrollChatToBottom();
-  }
-
-  function appendTsumugiMessage(text, onDone, metaKind) {
-    const stream = document.getElementById('chat-stream');
-    const trayBtns = document.getElementById('choice-buttons');
-    const trayPrompt = document.getElementById('tray-prompt');
-    const trayHint = document.getElementById('tray-hint');
-
-    const typingRow = document.createElement('div');
-    typingRow.className = 'msg-row from-tsumugi';
-    typingRow.innerHTML = `
-      <img src="img/tsumugi_face.png" alt="" class="avatar-circle sm" width="38" height="38">
-      <div class="typing-bubble" aria-label="つむぎが入力中">
-        <span>入力中…</span>
-        <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-      </div>`;
-    stream.appendChild(typingRow);
-    scrollChatToBottom();
-
-    const finish = () => {
-      state.pendingFastForward = null;
-      if (typingRow.parentNode) typingRow.remove();
-      const row = document.createElement('div');
-      row.className = 'msg-row from-tsumugi';
-      if (metaKind) row.dataset.msgKind = metaKind;
-      row.innerHTML = `<img src="img/tsumugi_face.png" alt="つむぎ" class="avatar-circle sm" width="38" height="38">`;
-      const wrap = document.createElement('div');
-      const sender = document.createElement('div');
-      sender.className = 'msg-sender';
-      sender.textContent = 'つむぎ';
-      const bubble = document.createElement('div');
-      bubble.className = 'msg-bubble';
-      bubble.textContent = text;
-      wrap.appendChild(sender);
-      wrap.appendChild(bubble);
-      row.appendChild(wrap);
-      stream.appendChild(row);
-      scrollChatToBottom();
-      if (onDone) onDone();
-    };
-
-    if (prefersReducedMotion()) {
-      finish();
-      return;
-    }
-
-    trayPrompt.textContent = 'つむぎが入力中…';
-    trayHint.textContent = '';
-    trayBtns.className = 'choice-buttons';
-    clearTray();
-
-    state.pendingFastForward = finish;
-    const ms = Math.min(850, Math.max(420, text.length * 10));
-    schedule(finish, ms);
-  }
-
-  /* ==================== PLAY ENGINE ==================== */
-
-
-  function startTwoWeeks() {
-    if ($('btn-begin-days').disabled) return;
-    $('btn-resume-trip').hidden = true;
-    Object.assign(state,journey());
-    $('chat-stream').replaceChildren();
-    showScreen('play');
-    enterScene(0);
-  }
-
-  function note(text, kind) {
-    const el = document.createElement('div');
-    el.className = 'quiet-note';
-    el.dataset.note = kind;
-    el.textContent = text;
-    $('chat-stream').append(el);
-    scrollChatToBottom();
-  }
-  function clearTray() {
-    const box = $('choice-buttons');
-    // Keep the keyboard position when the pressed button disappears.
-    if (box.contains(document.activeElement)) $('tray-prompt').focus({preventScroll:true});
-    box.replaceChildren();
-    return box;
-  }
-  function choices(prompt, group, options, choose) {
-    $('tray-prompt').textContent = prompt;
-    $('tray-hint').textContent = '';
-    const box = clearTray();
-    box.className = 'choice-buttons two-col';
-    state.blockedUntil = Math.max(state.blockedUntil, performance.now()+300);
-    for (const [key,text] of options) {
-      const b = document.createElement('button');
-      b.className = 'choice-btn' + (key === 'silent' ? ' quiet-opt' : '');
-      b.dataset[group + 'Id'] = key;
-      b.textContent = text;
-      b.onclick = () => {
-        if (!b.isConnected || performance.now() < state.blockedUntil) return;
-        choose(key,text);
-      };
-      box.append(b);
-    }
-    scrollChatToBottom();
-  }
-  function enterScene(i) {
-    const sc = SCENES[i];
-    state.sceneIdx = i;
-    state.currentDay = sc.day-1;
-    state.phase = 'action';
-    state.blockedUntil = i ? performance.now()+350 : 0;
-    keepTrip();
-    updatePlayHUD(false);
-    focusHeading('play');
-    appendDivider(sc.label);
-    appendNarr(sc.narr);
-    if (sc.night) note('（夜のあいだ、つむぎは声をかけません）','night');
-    choices('蓮は、どう過ごす？', 'action',
-      sc.actions.map((text,j) => [actionKeys[j],text]), (key,text) => {
-        recordChoice(sc.day,key);
-        appendRenMessage(text,true);
-        if (sc.night) {
-          state.phase = 'night';
-          updatePlayHUD(true);
-          renderNextButton('つぎの日の昼へ', () => {
-            state.blockedUntil = performance.now()+350;
-            appendDivider('8日目・つぎの日の昼');
-            deliver(sc,key);
-          });
-        } else deliver(sc,key);
-      });
-  }
-  function deliver(sc,did) {
-    state.currentDay = sc.day;
-    const pick = decide(sc.day);
-    if (!pick.send) {
-      updatePlayHUD(true);
-      const why = {
-        silent:'前の返事がなかったので、間を空けています', asked:'「そっとしておいて」と言われたので、お休みしています',
-        rest:'今日は休む、と決めたので', later:'週1回の約束なので', pace:'週1回の約束なので'
-      }[pick.reason];
-      note(`つむぎは、今日は声をかけませんでした\n（${why}）`,pick.reason);
-      state.phase = 'quiet';
-      $('tray-prompt').textContent = '　';
-      clearTray();
-      state.pendingFastForward = nextStep;
-      schedule(nextStep,500);
-      return;
-    }
-    const wk = weekOf(sc.day);
-    const view = computeTsumugiView();
-    const text = outreach(sc,pick.bridge,view);
-    if (pick.bridge) state.bridgeDay = sc.day;
-    state.outreachTotal++;
-    state.outreachByWeek[wk]++;
-    state.outreachDays.push(sc.day);
-    state.receivedMessages.push({day:sc.day,text,tier:view.tier});
-    state.phase = 'typing';
-    updatePlayHUD(true);
-    if (did === 'none') appendNarr('（スマホの通知が、そっと光った）');
-    appendTsumugiMessage(text, () => {
-      if (pick.bridge) note('（選ぶまで、だれにも伝わりません）','privacy');
-      state.phase = 'reply';
-      const options = pick.bridge ? [
-        ['senior','先輩の話を聞きたい'],['teacher','先生に伝えたい'],['pass','いまは、いい']
-      ] : [
-        state.sceneIdx === 0 ? ['game','ゲームが面白くて'] : ['ok','ぼちぼちかな'],
-        ['hard','ちょっとしんどい'],
-        [1,2].includes(state.sceneIdx) ? ['space','そっとしておいて'] : ['pass','今日はいいや']
-      ];
-      options.push(['silent','（返事をしない）']);
-      choices('どう返事する？',pick.bridge ? 'bridge' : 'reply',options,
-        (key,label) => respond(key,label,pick.bridge));
-    },'outreach');
-  }
-  function respond(key,label,bridge) {
-    if (key === 'silent') {
-      state.skipNext = 'silent';
-      if (bridge) state.bridgeChoice = {shortLabel:'返事なし'};
-      appendNarr('（返事をしない）');
-      nextStep();
-      return;
-    }
-    appendRenMessage(label,false);
-    if (key === 'teacher') {
-      state.phase = 'confirm';
-      appendNarr('先生に送るのは、この一文だけです：『少し話したいです』');
-      note('（ほかの記録や会話は、先生に渡しません）','privacy');
-      choices('先生に送る？','confirm',[['send','これで送る'],['cancel','やっぱりやめる']], (id,text) => {
-        appendRenMessage(text,false);
-        finishBridge(id === 'send' ? 'teacher' : 'cancel');
-      });
-      return;
-    }
-    if (bridge) return finishBridge(key);
-    state.told[key] = true;
-    if (key === 'hard') state.hardship = 2;
-    if (key === 'game') state.game = true;
-    if (key === 'space') state.skipNext = 'asked';
-    const answers = {
-      game:['ゲームか、いいね。こんど、どんなのか聞かせて。'],
-      ok:['','そっか、ぼちぼちか。','そっか。教えてくれて、ありがとう。','','うん、ぼちぼちだね。'],
-      pass:['うん、分かった。またね。','','','','うん、分かったよ。'],
-      space:['','分かった。つぎの約束の日は、声をかけないね。','分かった。つぎの約束の日は、お休みするね。'],
-      hard:['そっか、しんどいんだね。話してくれてありがとう。「今日はいいや」の日があっても、全然OKだよ。','そうだったんだ。くわしく話さなくても大丈夫だよ。','しんどいなか、教えてくれてありがとう。','','そっか。そのひとこと、ちゃんと受け取ったよ。']
-    };
-    followUp(answers[key][state.sceneIdx],key === 'hard');
-  }
-  function finishBridge(key) {
-    const [shortLabel,answer] = {
-      senior:['先輩へ','分かった。のぞくだけでも、途中でやめてもいいからね。'],
-      teacher:['先生へ','分かった。その一文だけ伝えるね。ほかのことは話さないよ。'],
-      cancel:['伝言なし','わかった。送らないね。'],
-      pass:['いまは、いい','わかった。']
-    }[key];
-    state.bridgeChoice = {shortLabel};
-    if (key === 'senior' || key === 'teacher') state.knotState = key;
-    updatePlayHUD(true);
-    followUp(answer);
-  }
-  function followUp(text, help) {
-    state.phase = 'typing';
-    state.replyFollowupsCount++;
-    appendTsumugiMessage(text,() => {
-      if (help && !$('chat-stream').querySelector('[data-help]')) {
-        const link = document.createElement('button');
-        link.className = 'offer-help';
-        link.dataset.help = '';
-        link.textContent = '話を聞いてくれる窓口もあります';
-        $('chat-stream').append(link);
-      }
-      nextStep();
-    },'reply');
-  }
-  function nextStep() {
-    state.pendingFastForward = null;
-    state.phase = 'next';
-    const last = state.sceneIdx === SCENES.length-1;
-    renderNextButton(last ? '二週間をふりかえる' : 'つぎの日へ進む',
-      last ? openRevealScreen : () => enterScene(state.sceneIdx+1), last);
-  }
-  function renderNextButton(label, onClick, isPrimary) {
-    const prompt = document.getElementById('tray-prompt');
-    const hint = document.getElementById('tray-hint');
-    const box = document.getElementById('choice-buttons');
-
-    prompt.textContent = '　';
-    hint.textContent = '';
-    box.className = 'choice-buttons';
-    clearTray();
-    state.blockedUntil = Math.max(state.blockedUntil, performance.now()+300);
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'choice-btn primary-action';
-    btn.id = 'btn-step-next';
-    btn.textContent = label;
-    btn.addEventListener('click', () => {
-      if (btn.isConnected && performance.now() >= state.blockedUntil) onClick();
-    });
-    box.appendChild(btn);
-    scrollChatToBottom();
-  }
-
-  /* ==================== REVEAL SCREEN ==================== */
-
-  function openRevealScreen() {
-    forgetTrip();
-    const card = document.querySelector(`[data-feeling="${state.feeling}"]`);
-    $('rev-feeling-title').textContent = card.querySelector('.choice-card-title').textContent;
-    const view = computeTsumugiView();
-    const quiet = !view.known.length;
-    $('rev-tsumugi-tier').textContent = quiet ? '分からない' : {normal:'いつもどおり',slight:'少し間が空いた',wide:'だいぶ間が空いた'}[view.tier];
-    $('rev-tsumugi-obs').textContent = view.obsText;
-    // Keep each clause together, so a line never breaks inside a word.
-    $('rev-gap').replaceChildren(...gapText(state.feeling,quiet,view.tier !== 'normal',state.told).match(/[^、。]+[、。]?/g).map(x => {
-      const el = document.createElement('span'); el.textContent = x; return el;
-    }));
-    const got = state.receivedMessages;
-    $('rev-sample-quote').textContent = (got.filter(m => m.day !== state.bridgeDay).at(-1) || got.at(-1))?.text || '（この二週間、声かけは届きませんでした）';
-    setReframeTab(state.feeling);
-    showScreen('reveal');
-  }
-  // What the records could and could not show, for the feeling the reader chose.
-  function gapText(feeling,quiet,gap,told) {
-    const said = {shindoi:['hard','しんどいこと'], game:['game','ゲームに夢中なこと'], alone:['space','そっとしておいてほしいこと']}[feeling];
-    if (said && told[said[0]]) return `${said[1]}は、蓮が返事で教えてくれたから、伝わりました。記録だけでは分かりません。`;
-    if (quiet) return `${Object.values(state.perms).some(Boolean) ? '見せた記録が一度もなかった' : '記録を見せていない'}ので、つむぎには何も分からないままでした。`;
-    return {
-      shindoi: gap ? '間が空いたことには、気づけました。でも、しんどいかどうかは、分かりませんでした。' : 'しんどいことに、つむぎは気づけませんでした。',
-      game: gap ? '元気なのに、心配されていました。' : '元気なことは合っていました。ゲームに夢中なことは、記録には出ていません。',
-      alone: gap ? 'ひとりでいたいのか、困っているのか、記録では見分けがつきませんでした。' : 'ひとりでいたいことに、つむぎは気づけませんでした。',
-      unknown: '自分でもよく分からない気持ちは、つむぎにも分かりませんでした。'
-    }[feeling];
-  }
-  function setReframeTab(key) {
-    document.querySelectorAll('[data-rf]').forEach(b => b.setAttribute('aria-selected',b.dataset.rf === key));
-    $('rev-reframe-text').textContent = FEELINGS[key];
-  }
-  function openStoppedScreen(mode) {
-    const isRest = mode === 'rest';
-    if (!isRest) forgetTrip();
-
-
-    document.getElementById('stopped-kicker').textContent = isRest ? '今日は休む' : 'つむぎをやめました';
-    document.getElementById('stopped-heading').textContent = isRest ? 'わかった。今日はゆっくり休んでね' : '分かった。またね';
-    document.getElementById('stopped-body').textContent = isRest
-      ? '今日はもう、つむぎから声をかけません。気が向いたときに続きから戻っても、このまま終わっても大丈夫です。'
-      : 'つむぎからの声かけは、ここで止まりました。';
-
-    const actions = document.getElementById('stopped-actions');
-    actions.innerHTML = '';
-
-    if (isRest) {
-      const resumeBtn = document.createElement('button');
-      resumeBtn.type = 'button';
-      resumeBtn.className = 'btn-primary';
-      resumeBtn.id = 'btn-resume-play';
-      resumeBtn.textContent = '続きから戻る';
-      resumeBtn.addEventListener('click', resumePlay);
-      actions.appendChild(resumeBtn);
-    }
-
-    const restartBtn = document.createElement('button');
-    restartBtn.type = 'button';
-    restartBtn.className = isRest ? 'btn-secondary' : 'btn-primary';
-    restartBtn.id = 'btn-stopped-restart';
-    restartBtn.textContent = 'はじめからやり直す';
-    restartBtn.addEventListener('click', () => resetToIntro());
-    actions.appendChild(restartBtn);
-
-    showScreen('stopped');
-  }
-
-  /* ==================== SETUP & MID-WAY PROMISE SYNC ==================== */
-
-  function updatePromiseUI() {
-    document.getElementById('freq-1').classList.toggle('selected', state.freq === '1');
-    document.getElementById('freq-1').setAttribute('aria-pressed', state.freq === '1' ? 'true' : 'false');
-    document.getElementById('freq-23').classList.toggle('selected', state.freq === '2-3');
-    document.getElementById('freq-23').setAttribute('aria-pressed', state.freq === '2-3' ? 'true' : 'false');
-
-    ['study', 'login', 'chat'].forEach((k) => {
-      const el = document.getElementById('perm-' + k);
-      if (el) el.setAttribute('aria-checked', state.perms[k] ? 'true' : 'false');
-    });
-
-    const onCount = Object.values(state.perms).filter(Boolean).length;
-
-    document.querySelectorAll('[data-share]').forEach(b => b.setAttribute('aria-pressed',b.dataset.share === state.share));
-    $('select-records').hidden = state.share !== 'some';
-    const empty = state.share === 'some' && !onCount;
-    $('btn-begin-days').disabled = !state.freq || !state.share || empty;
-    $('promise-perm-note').textContent = empty ? '見せる記録を選んでください。' :
-      '';
-  }
-  function syncMidPromiseControls() {
-    document.getElementById('mid-freq-1').classList.toggle('selected', state.freq === '1');
-    document.getElementById('mid-freq-23').classList.toggle('selected', state.freq === '2-3');
-    document.querySelectorAll('[data-mid-freq]').forEach(b => b.setAttribute('aria-pressed',b.dataset.midFreq === state.freq));
-    ['study', 'login', 'chat'].forEach((k) => {
-      const el = document.getElementById('mid-perm-' + k);
-      if (el) el.setAttribute('aria-checked', state.perms[k] ? 'true' : 'false');
-    });
-  }
-
-  function resetToIntro() {
-    forgetTrip();
-    Object.assign(state,preferences(),journey());
-    $('chat-stream').replaceChildren();
-    $('choice-buttons').replaceChildren();
-    updatePromiseUI();
-    document.querySelectorAll('#feeling-options .choice-card').forEach((c) => {
-      c.classList.remove('selected');
-      c.setAttribute('aria-pressed', 'false');
-    });
-    showScreen('intro');
-  }
-
-  /* ==================== EVENT WIRING ==================== */
-  function init() {
-    document.addEventListener('click', ev => {
-      const link = ev.target.closest('[data-help]');
-      if (link) openModal('modal-sos',link);
-    });
-    // Topbar
-    document.getElementById('btn-home').addEventListener('click', () => {
-      if (state.screen === 'play') openModal('modal-pause');
-      else resetToIntro();
-    });
-    document.getElementById('btn-open-sight').addEventListener('click', ev => openModal('modal-sight', ev.currentTarget));
-    document.getElementById('btn-open-pause').addEventListener('click', ev => openModal('modal-pause', ev.currentTarget));
-    document.getElementById('btn-open-sos').addEventListener('click', ev => openModal('modal-sos', ev.currentTarget));
-
-    // Modal close buttons & backdrop click
-    document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
-    });
-    document.querySelectorAll('.overlay').forEach((ov) => {
-      ov.addEventListener('click', (ev) => {
-        if (ev.target === ov) closeModal(ov.id);
-      });
-    });
-    document.addEventListener('keydown', (ev) => {
-      const dialog = dialogs.at(-1)?.el;
-      if (!dialog) return;
-      if (ev.key === 'Escape') closeModal(dialog.id);
-      if (ev.key === 'Tab') {
-        const items = [...dialog.querySelectorAll('button, a[href]')];
-        const edge = ev.shiftKey ? items[0] : items.at(-1);
-        if (document.activeElement === edge) {
-          ev.preventDefault();
-          (ev.shiftKey ? items.at(-1) : items[0]).focus();
-        }
-      }
-    });
-
-    // Resize listener to keep SVG threads crisp at 1:1 CSS pixels
-    window.addEventListener('resize', () => {
-      if (state.screen === 'play') {
-        renderThreadSVG(false);
-        scrollChatToBottom();
-      }
-    });
-
-    // Intro
-    document.getElementById('btn-start-ren').addEventListener('click', () => showScreen('feeling'));
-
-    // Feeling screen
-    document.querySelectorAll('#feeling-options .choice-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        state.feeling = card.dataset.feeling;
-        document.querySelectorAll('#feeling-options .choice-card').forEach((c) => {
-          const on = c === card;
-          c.classList.toggle('selected', on);
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        updatePromiseUI();
-        showScreen('promise');
-      });
-    });
-    // Promise screen
-    document.querySelectorAll('[data-freq]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.freq = btn.dataset.freq;
-        updatePromiseUI();
-      });
-    });
-
-    document.querySelectorAll('[data-share]').forEach(btn => {
-      btn.onclick = () => {
-        if (state.share !== btn.dataset.share) {
-          state.share = btn.dataset.share;
-          state.perms = byKey(() => state.share === 'all');
-          updatePromiseUI();
-        }
-      };
-    });
-    document.querySelectorAll('[data-perm]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const k = btn.dataset.perm;
-        state.perms[k] = !state.perms[k];
-        updatePromiseUI();
-      });
-    });
-    document.getElementById('btn-back-feeling').addEventListener('click', () => showScreen('feeling'));
-    document.getElementById('btn-begin-days').addEventListener('click', () => startTwoWeeks());
-
-    // Mid-journey promise change + Rest / Quit
-    document.querySelectorAll('[data-mid-freq]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (state.freq !== btn.dataset.midFreq) state.freqChanged = true;
-        state.freq = btn.dataset.midFreq;
-        syncMidPromiseControls();
-        updatePlayHUD(false);
-      });
-    });
-    document.querySelectorAll('[data-mid-perm]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const k = btn.dataset.midPerm;
-        // A new grant starts at the next unchosen interval, including after re-enabling.
-        if (!state.perms[k]) {
-          const d = SCENES[state.sceneIdx].day;
-          state.visibleFrom[k] = state.records[d] ? d+1 : d-1;
-        }
-        state.perms[k] = !state.perms[k];
-        syncMidPromiseControls();
-        updatePlayHUD(false);
-      });
-    });
-    document.getElementById('btn-do-rest').addEventListener('click', () => {
-      // Before today's message: skip it. After it: nothing more comes today anyway.
-      if (['action','night'].includes(state.phase)) state.resting = true;
-      openStoppedScreen('rest');
-    });
-    document.getElementById('btn-do-quit').addEventListener('click', () => openStoppedScreen('quit'));
-
-    // Tap chat stream to fast-forward typing
-    document.getElementById('chat-stream').addEventListener('click', () => {
-      if (state.pendingFastForward) fastForwardTyping();
-    });
-
-    // Reveal screen
-    document.querySelectorAll('#reframe-tabs .tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setReframeTab(btn.dataset.rf));
-    });
-    document.getElementById('btn-retry-from-reveal').addEventListener('click', () => {
-      resetToIntro();
-      showScreen('feeling');
-    });
-
-    window.addEventListener('popstate',goBack);
-    updatePromiseUI();
-    offerTrip();
-  }
-
-  // Expose minimal read-only debug hooks for automated verification
-  window.__TSUMUGI_STATE__ = () => ({
-    screen: state.screen,
-    feeling: state.feeling,
-    freq: state.freq,
-    perms: { ...state.perms },
-    sceneIdx: state.sceneIdx,
-    phase: state.phase,
-    currentDay: state.currentDay,
-    gaps:computeTsumugiView().gaps,
-    hardship:state.hardship,
-    bridgeDay:state.bridgeDay,
-    outreachTotal: state.outreachTotal,
-    outreachByWeek: { ...state.outreachByWeek },
-    outreachDays: [...state.outreachDays],
-    replyFollowupsCount: state.replyFollowupsCount,
-    receivedMessages: state.receivedMessages.map((m) => ({ ...m })),
-    activeTimers: state.timers.size
-  });
-
-  init();
+  actions.append(b);
+ }
+ if(focus){
+  const title=story.querySelector('h1');
+  title.focus({preventScroll:true});
+ }
+ window.scrollTo(0,0);
+}
+function popup(title,copy){
+ $('popup-title').textContent=title;
+ $('inside').innerHTML=copy;
+ if(!box.open)box.showModal();
+ box.scrollTop=0;
+ $('close').focus({preventScroll:true});
+}
+function help(){
+ popup('実際に相談できる窓口',p('ここは物語の外です。このページでは相談を受け付けていません。')+
+ '<div class="paper"><b>24時間子供SOSダイヤル<wbr><span class="phrase">（文部科学省）</span></b><a class="tel" href="tel:0120078310">0120-0-78310</a>'+small('夜間・休日も相談できます。保護者の方も利用できます。')+'</div>'+
+ '<div class="paper"><b><a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer">まもろうよ こころ（厚生労働省）</a></b>'+small('電話やSNSで相談できる窓口を探せます。')+'</div>');
+}
+function menu(){
+ const canChange=s.visits!==null&&!['grad','bye','quietEnd','endMemo','end'].includes(here);
+ const settings=canChange?'<button id="edit" class="choice">約束を変える</button>':'';
+ popup('メニュー','<div class="actions">'+settings+'<button class="choice" id="again">はじめから</button></div>');
+ if(canChange)$('edit').onclick=edit;
+ $('again').onclick=()=>{
+  if(here==='cover'){box.close();return}
+  popup('はじめから遊びますか？',p('ここまでの選択を消して、表紙に戻ります。')+
+  '<div class="actions"><button class="choice" id="clear">選択を消してはじめから</button><button class="choice" id="stay">続きに戻る</button></div>');
+  $('stay').onclick=()=>box.close();
+  $('clear').onclick=()=>{box.close();render('cover')};
+ };
+}
+function edit(){
+ const radios=(key,title,values)=>'<fieldset><legend>'+title+'</legend><div class="radios">'+values.map((v,i)=>'<label><input type="radio" name="'+key+'" value="'+i+'" '+(s[key]===(i===0)?'checked':'')+'>'+v+'</label>').join('')+'</div></fieldset>';
+ const school=!['review','thread','fall','april','may','winter','second','secondFall','books','news','details','saved'].includes(here);
+ popup('約束を変える',small('次の声かけから変わります。すでに届いた言葉はそのままです。')+
+ (school?radios('share','学習の進み具合と締め切り',['見せる','見せない']):'')+
+ radios('visits','つむぎからの声かけ',['ときどき','こっちから話した時だけ'])+
+ '<button id="apply" class="choice primary">この約束にする</button>');
+ $('apply').onclick=()=>{
+  for(const key of (school?['share','visits']:['visits']))s[key]=box.querySelector('input[name="'+key+'"]:checked').value==='0';
+  box.close();
+  if(here==='april')render(here);
+ };
+}
+$('help').onclick=help;
+$('menu').onclick=menu;
+$('close').onclick=()=>box.close();
+box.onclick=e=>{
+ if(e.target!==box)return;
+ const r=box.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close();
+};
+box.onclose=()=>{if(!box.open)$('inside').replaceChildren()};
+window.addEventListener('pagehide',()=>{if(box.open)box.close();s=blank();story.replaceChildren()});
+window.addEventListener('pageshow',e=>{if(e.persisted)render('cover',false)});
+render('cover',false);
 })();
 </script>
 </body>
 </html>
-
