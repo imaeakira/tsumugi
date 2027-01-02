@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FBF6EC' stroke='%23148570' stroke-width='3'/%3E%3Cpath d='M6 18 Q16 8 26 16' fill='none' stroke='%23D65E3C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<title>つむぎ — 二週間だけ「蓮」になってみる体験</title>
-  <meta name="description" content="学びから離れそうな人に声をかける AI「つむぎ」の試作。声をかけられる側になって、二週間を体験する見本です。登録なし・約3分。">
-  <meta property="og:type" content="website"><meta property="og:title" content="二週間だけ、「蓮」になってみる｜つむぎの体験ページ">
-  <meta property="og:description" content="声をかけられる側になって、AI「つむぎ」との二週間を体験する見本です。登録なし・約3分。AI は動いていません。">
+<title>二週間だけ、「蓮」になってみる｜つむぎ</title><link rel="apple-touch-icon" href="img/app-180.png"><meta name="apple-mobile-web-app-title" content="つむぎ"><meta name="application-name" content="つむぎ">
+  <meta name="description" content="AIに声をかけられる側になって、二週間を過ごす体験ページです。約3分・登録なし・無料。">
+  <meta property="og:type" content="website"><meta property="og:title" content="おせっかいなAI「つむぎ」に声をかけられてみる">
+  <meta property="og:description" content="約3分の体験ページ。登録なし・広告なし・無料。">
   <meta property="og:url" content="https://imaeakira.github.io/tsumugi/"><meta property="og:image" content="https://imaeakira.github.io/tsumugi/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -470,13 +470,6 @@ body.theme-night .btn-primary {
   border-width: 2px;
 }
 
-.hero-thread-svg {
-  display: block;
-  width: 100%;
-  height: 56px;
-  margin: 12px 0 8px;
-}
-
 .hero-body {
   position: relative;
   z-index: 2;
@@ -520,19 +513,13 @@ body.theme-night .btn-primary {
   }
 }
 
-.honesty-box {
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: var(--bg-paper);
-  border: 1.5px dashed var(--border-strong);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.honesty-box strong {
-  color: var(--teal-deep);
-}
+.intro-note { margin-top: 14px; font-size: 0.875rem; color: var(--ink-soft); text-align: center; line-height: 1.7; }
+.intro-meta a { color: var(--teal-deep); }
+.rev-gap { margin: 16px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.7; }
+.rev-close { margin: 20px 0 0; line-height: 1.8; }
+.rev-help { display: block; margin: 18px auto 0; }
+.hero-body .lead + .lead { margin-top: 8px; }
+.rev-gap, .rev-close, .reframe-note, .lead { text-wrap: pretty; }
 
 .intro-meta {
   margin-top: 22px;
@@ -714,7 +701,7 @@ body.theme-night .btn-primary {
   flex: 1;
   min-height: 0;
   width: 100%;
-  max-width: 1220px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
@@ -1026,275 +1013,19 @@ body.theme-night .choice-btn.primary-action {
   font-weight: 500;
 }
 
-.fast-forward-btn {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  border: 1px dashed var(--border-strong);
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-  text-align: center;
-}
-
-/* ==================== VISIBILITY PANEL ("つむぎに見えていること") ==================== */
-.sight-column {
-  display: none;
-  flex-direction: column;
-  width: 455px;
-  flex-shrink: 0;
-  border-left: 1px solid var(--border);
-  background: var(--bg-surface);
-  overflow-y: auto;
-  padding: 10px 16px 10px;
-}
-
-@media (min-width: 960px) {
-  .sight-column {
-    display: flex;
-  }
-  .mobile-only-sight-btn {
-    display: none !important;
-  }
-}
-
-.sight-section {
-  padding-bottom: 8px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-}
-
-.sight-section:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-.sight-title {
-  font-size: 0.875rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-}
-
-.sight-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: var(--teal);
-  color: #FBF6EC;
-  font-size: 0.8125rem;
-  flex-shrink: 0;
-}
-
-body.theme-night .sight-num {
-  color: #13202B;
-}
-
-.dot-matrix {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.dot-row {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.dot-row-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.dot-row-status {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-}
-
-.dots-7 {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 3px;
-  align-items: center;
-}
-
-.day-dot {
-  height: 14px;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8125rem;
-  position: relative;
-}
-
-.day-dot.has-data {
-  background: var(--teal);
-}
-
-.day-dot.unknown {
-  background: transparent;
-  border: 1.5px solid var(--border-strong);
-}
-
-.day-dot.unknown::after {
-  content: "";
-  width: 4px;
-  height: 1.5px;
-  background: var(--ink-muted);
-}
-
-.day-dot.future {
-  background: transparent;
-  border: 1px dotted var(--border);
-  opacity: 0.55;
-}
-
-.day-dot.current-col {
-  box-shadow: 0 0 0 1.5px var(--coral);
-}
-
-.hidden-row-bar {
-  height: 20px;
-  border-radius: 6px;
-  border: 1px dashed var(--border-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-  background: rgba(26, 49, 61, 0.03);
-}
-
-.dot-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 6px;
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-}
-
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.legend-swatch {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  display: inline-block;
-}
-
-.legend-swatch.on { background: var(--teal); }
-.legend-swatch.unk { border: 1.5px solid var(--border-strong); }
-
-.sight-section .note-small {
-  line-height: 1.42;
-}
-
-.obs-box {
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-paper);
-  border: 1px solid var(--border);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.mix-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.mix-item {
-  padding: 5px 8px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid transparent;
-  background: rgba(26, 49, 61, 0.03);
-}
-
-.mix-item.is-active {
-  border-color: var(--teal);
-  background: var(--bg-paper);
-}
-
-.mix-item-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  margin-bottom: 3px;
-}
-
-.mix-active-tag {
-  font-size: 0.8125rem;
-  padding: 0 7px;
-  border-radius: 999px;
-  background: var(--teal);
-  color: #FBF6EC;
-}
-
-body.theme-night .mix-active-tag {
-  color: #13202B;
-}
-
-.mix-bar {
-  display: flex;
-  height: 20px;
-  border-radius: 6px;
-  overflow: hidden;
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.mix-seg {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  overflow: hidden;
-  padding: 0 4px;
-}
-
-.mix-seg.praise { background: #93C4B9; color: #12332D; }
-.mix-seg.chat   { background: #F0C49E; color: #4A2B11; }
-.mix-seg.care   { background: #E9A690; color: #4A1F13; }
-.mix-seg.ask    { background: #E8D08B; color: #47360B; }
-
-.freq-meter {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-paper);
-  border: 1px solid var(--border);
-  font-size: 0.875rem;
-}
-
-.freq-count-big {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--teal);
-}
+/* ==================== つむぎに見えていること ==================== */
+.seen { display: grid; gap: 8px; }
+.seen-row { display: grid; grid-template-columns: 8.6em 1fr; align-items: center; gap: 8px; font-size: 0.875rem; }
+.seen-name { font-weight: 700; }
+.seen-cells { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; text-align: center; }
+.seen-head { font-size: 0.75rem; color: var(--ink-soft); }
+.seen-cell { height: 30px; display: grid; place-items: center; border-radius: 8px; border: 1.5px dashed var(--border-strong); }
+.seen-cell.on { border-style: solid; border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+.seen-cell.off { border-style: solid; color: var(--ink-soft); }
+.seen-off { color: var(--ink-soft); }
+.obs-box { margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-md); background: var(--bg-surface); font-weight: 700; }
+#mobile-sight-host .hidden-badge { margin: 12px 0 2px; }
+@media (max-width: 400px) { .seen-row { grid-template-columns: 7.6em 1fr; font-size: 0.8125rem; } }
 
 /* ==================== REVEAL SCREEN ==================== */
 .compare-grid {
@@ -1389,496 +1120,7 @@ body.theme-night .mix-active-tag {
   color: var(--ink);
 }
 
-.facts-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-@media (min-width: 540px) {
-  .facts-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .facts-grid.cols-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.fact-tile {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-}
-
-.fact-k {
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
-}
-
-.fact-v {
-  font-size: 0.96875rem;
-  font-weight: 700;
-  margin-top: 3px;
-}
-
-.keepsake-card {
-  margin-top: 16px;
-  padding: 16px 16px 14px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-paper);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: var(--shadow-soft);
-}
-
-.keepsake-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.keepsake-svg {
-  display: block;
-  width: 100%;
-  height: 136px;
-}
-
-.keepsake-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border);
-  font-size: 0.8125rem;
-  color: var(--ink-soft);
-}
-
-.kl-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.kl-line {
-  display: inline-block;
-  width: 16px;
-  height: 3px;
-  border-radius: 2px;
-}
-
-.kl-line.taut { background: var(--teal); }
-.kl-line.slack { border-top: 2.5px dashed #7CA69E; height: 0; }
-.kl-line.coral { background: var(--coral); }
-
-.kl-knot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2.2px solid var(--ochre);
-  background: var(--bg-paper);
-}
-
-/* ==================== 50 PEOPLE & CLOCK SCREEN ==================== */
-#screen-clock .page-wrap {
-  padding: 10px 14px 40px;
-}
-
-.clock-head-compact {
-  margin-bottom: 8px;
-}
-
-.clock-head-compact .kicker {
-  margin-bottom: 2px;
-  font-size: 0.8125rem;
-}
-
-.clock-head-compact h2 {
-  font-size: clamp(1.0625rem, 4.1vw, 1.5rem);
-  line-height: 1.3;
-}
-
-.stage-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.stage-tab {
-  min-height: 44px;
-  padding: 6px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 2px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 1px;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.stage-tab[aria-selected="true"] {
-  border-color: var(--teal);
-  background: var(--teal-soft);
-}
-
-.stage-tab-code {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--teal-deep);
-  line-height: 1.1;
-}
-
-.stage-tab-label {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-@media (min-width: 640px) {
-  #screen-clock .page-wrap {
-    padding: 18px 18px 48px;
-  }
-  .stage-tabs {
-    gap: 10px;
-  }
-  .stage-tab {
-    flex-direction: row;
-    gap: 6px;
-    padding: 10px 12px;
-  }
-  .stage-tab-code {
-    font-size: 0.875rem;
-  }
-  .stage-tab-label {
-    font-size: 0.9375rem;
-  }
-}
-
-.clock-lab {
-  margin-top: 8px;
-  padding: 12px 12px 12px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-}
-
-.clock-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.clock-dial-wrap {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.clock-svg {
-  width: 122px;
-  height: 122px;
-  cursor: pointer;
-  touch-action: none;
-  user-select: none;
-  display: block;
-}
-
-.clock-stat-col {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.clock-time-pill {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--bg-paper);
-  border: 1px solid var(--border-strong);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.risk-counter {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  margin-top: 2px;
-}
-
-.risk-label {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.risk-num {
-  font-size: clamp(2.25rem, 10vw, 3rem);
-  font-weight: 700;
-  color: var(--coral);
-  line-height: 1;
-  transition: color 0.2s ease;
-}
-
-.risk-num.is-zero {
-  color: var(--teal);
-}
-
-.risk-denom {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-
-.people-grid {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 4px 3px;
-  padding: 9px 7px;
-  margin-top: 10px;
-  border-radius: var(--radius-md);
-  background: var(--bg-paper);
-  border: 1px solid var(--border);
-}
-
-.person-icon {
-  display: block;
-  width: 100%;
-  max-width: 28px;
-  height: auto;
-  margin: 0 auto;
-  transform-origin: center bottom;
-}
-
-.person-icon.just-changed {
-  animation: personShift 0.26s ease-out;
-}
-
-@keyframes personShift {
-  0% { transform: scale(0.84); }
-  55% { transform: scale(1.12); }
-  100% { transform: scale(1); }
-}
-
-.p-part {
-  transition: fill 0.24s ease, stroke 0.24s ease;
-}
-
-.p-lv0 { fill: none; stroke: var(--teal); stroke-width: 2; }
-.p-lv1 { fill: #9ED3C6; stroke: var(--teal); stroke-width: 1.2; }
-.p-lv2 { fill: #E3AE58; stroke: #B68029; stroke-width: 1; }
-.p-lv3 { fill: #A93A1C; stroke: #7E2A13; stroke-width: 1; }
-
-.people-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 10px;
-  margin-top: 7px;
-  font-size: 0.8125rem;
-  color: var(--ink-soft);
-}
-
-.pl-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  vertical-align: middle;
-  margin-right: 3px;
-}
-
-.pl-dot.lv0 { border: 2px solid var(--teal); }
-.pl-dot.lv1 { background: #9ED3C6; border: 1px solid var(--teal); }
-.pl-dot.lv2 { background: #E3AE58; }
-.pl-dot.lv3 { background: #A93A1C; }
-
-.clock-controls {
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.slider-wrap {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.range-input {
-  width: 100%;
-  height: 36px;
-  accent-color: var(--teal);
-  cursor: pointer;
-}
-
-.hour-presets {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-
-.rhythm-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.preset-pill {
-  min-height: 44px;
-  min-width: 52px;
-  padding: 6px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-paper);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.preset-pill.active {
-  background: var(--teal);
-  color: #FBF6EC;
-  border-color: var(--teal);
-}
-
-@media (min-width: 780px) {
-  .clock-lab {
-    padding: 18px 20px;
-  }
-  .clock-lab-desktop {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 22px;
-    align-items: center;
-  }
-  .clock-top-row {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
-  }
-  .clock-svg {
-    width: 176px;
-    height: 176px;
-  }
-  .clock-stat-col {
-    align-items: center;
-  }
-  .clock-time-pill {
-    align-self: center;
-  }
-  .risk-counter {
-    justify-content: center;
-  }
-  .people-grid {
-    margin-top: 0;
-    padding: 12px 12px;
-    gap: 6px 4px;
-  }
-  .person-icon {
-    max-width: 34px;
-  }
-  .people-legend {
-    justify-content: flex-start;
-    gap: 10px 16px;
-    font-size: 0.8125rem;
-  }
-}
-
-/* Rhythm bonus section */
-.rhythm-box {
-  margin-top: 20px;
-  padding: 18px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-}
-
-.rhythm-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.rhythm-card {
-  padding: 14px 12px;
-  border-radius: var(--radius-md);
-  background: var(--bg-paper);
-  border: 1.5px solid var(--border);
-  text-align: center;
-}
-
-.rhythm-card.is-high {
-  border-color: var(--coral);
-  background: var(--coral-soft);
-}
-
-.rhythm-score {
-  font-size: clamp(1.7rem, 6vw, 2.3rem);
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 4px 0;
-}
-
-.rhythm-card.is-high .rhythm-score {
-  color: var(--coral);
-}
-
 /* ==================== ENDING & STOP SCREENS ==================== */
-.dont-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.dont-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  font-size: 0.96875rem;
-}
-
-.dont-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--teal-soft);
-  color: var(--teal-deep);
-  font-weight: 700;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
 /* ==================== MODALS & DRAWERS ==================== */
 .overlay {
   position: fixed;
@@ -2009,7 +1251,6 @@ body.theme-night .mix-active-tag {
 
 .msg-bubble { max-width: 34em; }
 button:disabled { cursor: default; opacity: 0.52; }
-.freq-count-big { white-space: nowrap; }
 .thread-meta:focus, .screen h2:focus, .screen h1:focus { outline: none; }
 #modal-pause .dialog-head { padding-bottom: 4px; margin-bottom: 6px; }
 #modal-pause .paper-band { padding: 10px; }
@@ -2018,14 +1259,6 @@ button:disabled { cursor: default; opacity: 0.52; }
 #modal-pause .toggle-list { gap: 5px; }
 #play-night-pill { white-space: nowrap; }
 .quiet-note { text-wrap: balance; white-space: pre-line; }
-.people-legend { display: grid; grid-template-columns: repeat(2,auto); }
-@media (max-height: 670px) and (max-width: 500px) {
-  .people-grid { padding: 6px; margin-top: 3px; gap: 2px; }
-  .person-icon { max-width: 20px; }
-  .clock-head-compact .kicker { display: none; }
-  #screen-clock .page-wrap { padding-top: 7px; }
-  .clock-controls .slider-tip { display: none; }
-}
 .chat-stream > * { flex-shrink: 0; }
 .chat-stream { scroll-behavior: auto; }
 .thread-meta { line-height: 1.5; }
@@ -2035,27 +1268,12 @@ button:disabled { cursor: default; opacity: 0.52; }
 .quiet-note, .offer-help { font-size: 0.8125rem; color: var(--ink-soft); text-align: center; align-self: center; }
 .quiet-note { animation: msgIn 0.48s ease-out; }
 .offer-help { min-height: 44px; text-decoration: underline; color: var(--teal-deep); }
-.day-dot.hidden-mark { background: var(--bg-surface-strong); color: var(--ink-soft); }
-.dot-legend { flex-wrap: wrap; }
-.mix-bar { height: auto; min-height: 24px; }
-.mix-seg { white-space: normal; text-align: center; line-height: 1.4; padding: 3px 1px; flex-wrap: wrap; }
-.mix-seg span { white-space: nowrap; }
 #reframe-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 #reframe-tabs button { white-space: normal; padding: 7px; min-height: 48px; }
-#clock-caption { color: var(--teal-deep); text-align: center; font-size: 0.875rem; font-weight: 700; }
-.clock-warning { margin-top: 3px; text-align: center; font-size: 0.8125rem; line-height: 1.5; }
-.risk-counter { flex-wrap: wrap; }
-.rhythm-box summary { cursor: pointer; font-weight: 700; min-height: 44px; }
 .dialog-head .close-btn { flex-shrink: 0; }
 .dialog-card { overscroll-behavior: contain; }
 body:has(.overlay.open) { overflow: hidden; }
 @media (max-width: 480px) {
-  .clock-top-row { gap: 4px; }
-  .clock-svg { width: min(30vw,122px); height: min(30vw,122px); }
-  .clock-lab { padding: 9px; }
-  .risk-counter { gap: 3px; }
-  .risk-counter .risk-num { font-size: 2rem; }
-  .risk-counter .risk-label, .risk-counter .risk-denom { font-size: 13px; }
   .dialog-card { padding: 12px; }
   .choice-btn { padding: 8px 9px; }
 }
@@ -2067,24 +1285,18 @@ body:has(.overlay.open) { overflow: hidden; }
   .choice-buttons.two-col { grid-template-columns: 1fr; gap: 5px; }
   .choice-btn { padding: 5px 10px; }
   .chat-stream { padding: 7px 12px; gap: 6px; }
-  #screen-clock .page-wrap { padding-top: 6px; }
-  .clock-head-compact .kicker { display: none; }
-  .clock-lab { padding: 6px 14px; }
-  .clock-lab-desktop { align-items: start; }
-  .clock-top-row { flex-direction: row; gap: 5px; text-align: left; }
-  .clock-svg { width: 94px; height: 94px; }
-  .clock-lab-desktop { display: grid; grid-template-columns: 42% 1fr; gap: 12px; }
-  .clock-stat-col { align-items: flex-start; }
-  .clock-stat-col .risk-num { font-size: 2rem; }
-  .people-grid { gap: 3px 4px; padding: 5px; margin-top: 0; }
-  .person-icon { max-width: 23px; }
 }
 @media (max-height: 500px) and (max-width: 599px) {
   .choice-tray { max-height: 45dvh; overflow: auto; }
 }
 #tray-prompt:focus { outline: none; }
-/* On a computer the side panel has to end inside the window: show only the mix in use. */
-.sight-column .mix-item:not(.is-active) { display: none; }
+.rev-gap span, .rev-close span { display: inline-block; }
+@media (max-width: 639px) { .hero-body { padding-right: 0; } .hero-body .lead + .lead { padding-right: 108px; } .hero-stage { min-height: 250px; } }
+.choice-buttons { min-height: 95px; align-content: center; }
+.choice-btn.primary-action { min-height: 54px; }
+body:not(.theme-night) .choice-btn.primary-action, .tab-btn[aria-selected="true"] { background: #10735F; border-color: #10735F; }
+body:not(.theme-night) .sos-tel, body:not(.theme-night) .sos-link { color: #10735F; }
+body.theme-night .hidden-badge { background: rgba(214,94,60,0.22); color: #FFC9B5; }
 </style>
 </head>
 <body>
@@ -2095,7 +1307,7 @@ body:has(.overlay.open) { overflow: hidden; }
     <span>つむぎ</span>
   </button>
   <div class="topbar-actions">
-    <button type="button" class="chip-btn accent-teal mobile-only-sight-btn" id="btn-open-sight" hidden aria-label="つむぎに見えていることを開く">
+    <button type="button" class="chip-btn accent-teal" id="btn-open-sight" hidden aria-label="つむぎに見えていることを開く">
       見える記録
     </button>
     <button type="button" class="chip-btn subtle" id="btn-open-pause" hidden aria-label="今日は休む・つむぎをやめる">
@@ -2114,52 +1326,25 @@ body:has(.overlay.open) { overflow: hidden; }
     <div class="page-wrap">
       <div class="hero-stage">
         <div class="hero-top">
-          <img src="img/tsumugi_face.png" alt="つむぎのイラスト" class="avatar-circle" width="52" height="52">
-          <div>
-            <span class="kicker">スマホで3分・会話を選んで進む体験</span>
-            <h1 id="intro-heading">二週間だけ、「蓮」になってみる</h1>
-          </div>
+          <img src="img/tsumugi_face.png" alt="つむぎ" class="avatar-circle" width="52" height="52">
+          <h1 id="intro-heading">二週間だけ、<br>「蓮」になってみる</h1>
         </div>
-
-        <svg class="hero-thread-svg" viewBox="0 0 600 56" fill="none" aria-hidden="true">
-          <path d="M 10 34 C 95 6, 165 52, 260 28 C 345 7, 410 46, 515 24 C 548 17, 574 22, 592 28"
-                stroke="#148570" stroke-width="3" stroke-linecap="round"/>
-          <path d="M 412 46 C 458 48, 495 32, 535 16 C 556 8, 575 12, 592 20"
-                stroke="#D65E3C" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/>
-          <circle cx="96" cy="21" r="4.5" fill="#148570"/>
-          <circle cx="260" cy="28" r="4.5" fill="#148570"/>
-          <circle cx="410" cy="36" r="4.5" fill="#FBF6EC" stroke="#148570" stroke-width="2.2"/>
-          <circle cx="515" cy="24" r="5.5" fill="#D65E3C"/>
-        </svg>
-
         <div class="hero-body">
-          <p class="lead">
-            「つむぎ」は、学びから静かに離れていきそうな変化に気づいて、声をかけ、人につなぐきっかけを作る AI の試作です。
-          </p>
-          <p class="body-sm" style="margin-top:8px;">
-            オンラインで学ぶ高校2年生「蓮（れん）」として二週間を過ごし、後半では「架空の50人の本物の計算結果」を時計で回して確かめます。
-          </p>
+          <p class="lead">「つむぎ」は、学校や学びから離れそうな人に気づいて、声をかけるAIの試作です。</p>
+          <p class="lead">声をかけられる側の高校生「蓮（れん）」になって、二週間を過ごしてみてください。</p>
         </div>
-
-        <div class="hero-ren-wrap" aria-hidden="true">
-          <img src="img/ren.webp" alt="" width="892" height="748">
-        </div>
-      </div>
-
-      <div class="honesty-box" role="note">
-        <strong>はじめにお伝えすること：</strong><br>
-        これは台本で動く見本です。AI は動いていません。選んだ内容は、どこにも送りません（途中の続きだけ、このタブを閉じるまで残ります）。蓮も50人も架空です。
+        <div class="hero-ren-wrap" aria-hidden="true"><img src="img/ren.webp" alt="" width="560" height="470"></div>
       </div>
 
       <div class="btn-row">
         <button type="button" class="btn-primary" id="btn-resume-trip" hidden></button>
         <button type="button" class="btn-primary" id="btn-start-ren">蓮になってみる（約3分）</button>
-        <button type="button" class="btn-secondary" id="btn-jump-clock">50人と、時計を見る</button>
       </div>
+      <p class="intro-note">台本どおりに進む見本で、AIは動いていません。<br>選んだ内容は、どこにも送りません。</p>
 
       <footer class="intro-meta">
-        <p class="note-small">※ つむぎの効果や負担の軽さは、まだ確かめられていません。いまは完成していない試作の段階です。</p>
-        <p class="note-small">この体験は個人の取り組みで、特定の団体の公式のものではありません。原案・制作：今江暁。</p>
+        <p class="note-small"><a href="https://note.com/imaeakira" target="_blank" rel="noopener noreferrer">つくった理由を読む（note）</a></p>
+        <p class="note-small">今江暁（個人の取り組みで、特定の団体の公式のものではありません）</p>
       </footer>
     </div>
   </section>
@@ -2173,9 +1358,9 @@ body:has(.overlay.open) { overflow: hidden; }
         <span>準備 1 / 2</span>
       </div>
 
-      <h2 id="feeling-heading">蓮の気持ちを1つ選ぶ</h2>
+      <h2 id="feeling-heading">蓮の気持ちを選ぶ</h2>
       <p class="lead">
-        蓮は、プログラミングが好きな高校2年生（これは、つむぎにも伝えてあります）。オンラインで学んでいます。この二週間をどんな気持ちで過ごすか、ひとつ決めてみてください。
+        蓮は、プログラミングが好きな高校2年生。オンラインで学んでいます。この二週間の気持ちを、1つ選んでください。
       </p>
 
       <div class="hidden-badge">
@@ -2189,7 +1374,7 @@ body:has(.overlay.open) { overflow: hidden; }
           <span class="choice-card-desc">理由はうまく言えないけれど、画面を開くのがすこし重い。</span>
         </button>
         <button type="button" class="choice-card" data-feeling="game" aria-pressed="false">
-          <span class="choice-card-title">ゲームに夢中なだけ</span>
+          <span class="choice-card-title">ゲームに夢中</span>
           <span class="choice-card-desc">元気だけれど、いまはゲームがおもしろくて時間を吸われている。</span>
         </button>
         <button type="button" class="choice-card" data-feeling="alone" aria-pressed="false">
@@ -2202,10 +1387,6 @@ body:has(.overlay.open) { overflow: hidden; }
         </button>
       </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn-ghost" id="btn-back-intro">もどる</button>
-        <button type="button" class="btn-primary" id="btn-to-promise" disabled>つぎへ：つむぎとの約束</button>
-      </div>
     </div>
   </section>
 
@@ -2220,27 +1401,25 @@ body:has(.overlay.open) { overflow: hidden; }
 
       <h2 id="promise-heading">つむぎとの約束を決める</h2>
       <p class="lead">
-        声をかけてもらうペースと、見てもいい記録を自分で決めます。<strong>いつでも変えられる。いつでもやめられる。</strong>
+        いつでも変えられます。いつでもやめられます。
       </p>
 
       <div style="margin-top:18px;">
-        <h3>1. 声をかけてもらう回数</h3>
-        <p class="body-sm">調子が心配なときでも、ここで決めた回数より増やしません。夜は声をかけません。</p>
+        <h3>声をかけてもらう回数</h3>
+        <p class="body-sm">心配なときも、これより増やしません。</p>
         <div class="freq-grid" role="group" aria-label="声をかけてもらう回数">
           <button type="button" class="choice-card" id="freq-1" data-freq="1" aria-pressed="false">
             <span class="choice-card-title">週1回</span>
-            <span class="choice-card-desc">二週間で最大2回</span>
           </button>
           <button type="button" class="choice-card" id="freq-23" data-freq="2-3" aria-pressed="false">
             <span class="choice-card-title">週2〜3回</span>
-            <span class="choice-card-desc">二週間で最大5回</span>
           </button>
         </div>
       </div>
 
       <div style="margin-top:20px;">
-        <h3>2. 見せる記録</h3>
-        <p class="body-sm">学習・ログイン・チャットの記録です。書いた内容は見えません。このほかに、つむぎへの返事を、次の言葉を選ぶのに使います。</p>
+        <h3>見せてもいい記録</h3>
+        <p class="body-sm">学習・ログイン・チャットを「した日」だけが見えます。書いた中身は見えません。</p>
         <div class="option-list" id="share-options" role="group" aria-label="見せる記録">
           <button class="choice-card" data-share="all" aria-pressed="false">3つとも見せる</button>
           <button class="choice-card" data-share="some" aria-pressed="false">えらんで見せる</button>
@@ -2290,7 +1469,7 @@ body:has(.overlay.open) { overflow: hidden; }
               <span id="play-day-label">1〜2日目</span>
               <span class="night-pill" id="play-night-pill">23:40</span>
             </span>
-            <span id="play-scene-progress">場面 1 / 5</span>
+            <span id="play-scene-progress">1 / 5</span>
           </div>
           <div class="thread-row">
             <span class="thread-end-lbl">1日目</span>
@@ -2303,80 +1482,53 @@ body:has(.overlay.open) { overflow: hidden; }
 
         <div class="choice-tray" id="choice-tray">
           <div class="tray-label">
-            <span id="tray-prompt" tabindex="-1">蓮の一日を選ぶ</span>
+            <span id="tray-prompt" tabindex="-1">蓮は、どう過ごす？</span>
             <span class="tray-hint" id="tray-hint"></span>
           </div>
           <div class="choice-buttons" id="choice-buttons"></div>
         </div>
       </div>
 
-      <!-- Right (Desktop always visible): Tsumugi's Sight -->
-      <aside class="sight-column" id="desktop-sight-host" aria-label="つむぎに見えていること"></aside>
     </div>
   </section>
 
   <!-- ==================== 5. REVEAL (ANSWER CHECK) ==================== -->
   <section class="screen" id="screen-reveal" aria-labelledby="reveal-heading">
     <div class="page-wrap">
-      <span class="kicker">二週間がおわりました</span>
-      <h2 id="reveal-heading">二週間を、ふりかえる</h2>
-      <p class="lead">
-        蓮の気持ちと、つむぎから見えた記録を並べてみます。
-      </p>
+      <h2 id="reveal-heading">二週間が、おわりました</h2>
 
       <div class="compare-grid">
         <div class="compare-panel feeling-side">
-          <div class="compare-label">はじめに選んだ気持ち（つむぎには非公開）</div>
+          <div class="compare-label">蓮の気持ち</div>
           <div class="compare-main" id="rev-feeling-title"></div>
-          <p class="body-sm" id="rev-feeling-desc"></p>
         </div>
         <div class="compare-panel tsumugi-side">
-          <div class="compare-label">つむぎに見えていたこと（許可された記録だけ）</div>
+          <div class="compare-label">つむぎに見えていたこと</div>
           <div class="compare-main" id="rev-tsumugi-tier"></div>
           <p class="body-sm" id="rev-tsumugi-obs"></p>
         </div>
       </div>
-
-      <div class="keepsake-card" id="reveal-thread-card">
-        <div class="keepsake-head">
-          <h3>この二週間の糸</h3>
-          <span class="note-small" id="rev-thread-summary"></span>
-        </div>
-        <svg class="keepsake-svg" id="reveal-thread-svg" viewBox="0 0 560 136" fill="none" role="img" aria-label="二週間の記録と声かけの糸"></svg>
-        <div class="keepsake-legend">
-          <span class="kl-item"><span class="kl-line taut"></span>記録あり</span>
-          <span class="kl-item"><span class="kl-line slack"></span>記録なし</span>
-          <span class="kl-item">点線は分からない</span>
-          <span class="kl-item"><span class="kl-knot"></span>声かけ</span>
-          <span class="kl-item"><span class="kl-line coral"></span>人につながる糸</span>
-        </div>
-      </div>
+      <p class="rev-gap" id="rev-gap"></p>
 
       <div class="reframe-box">
-        <h3>この声かけは、別の気持ちの日だったら、どう聞こえるでしょう？</h3>
-        <p class="body-sm">二週間の中で届いた声かけを、ちがう気持ちに切り替えて読み比べてみてください。</p>
+        <h3>ちがう気持ちで聞いたら？</h3>
         <div class="quote-sample" id="rev-sample-quote"></div>
         <div class="tab-row" role="tablist" aria-label="気持ちを切り替えて読み比べる" id="reframe-tabs">
-          <button type="button" class="tab-btn" role="tab" data-rf="shindoi" aria-selected="false">じつは、しんどい</button>
-          <button type="button" class="tab-btn" role="tab" data-rf="game" aria-selected="false">ゲームに夢中なだけ</button>
-          <button type="button" class="tab-btn" role="tab" data-rf="alone" aria-selected="false">いまは、ひとりでいたい</button>
-          <button type="button" class="tab-btn" role="tab" data-rf="unknown" aria-selected="false">自分でも、よく分からない</button>
+          <button type="button" class="tab-btn" role="tab" data-rf="shindoi" aria-selected="false">しんどい</button>
+          <button type="button" class="tab-btn" role="tab" data-rf="game" aria-selected="false">ゲームに夢中</button>
+          <button type="button" class="tab-btn" role="tab" data-rf="alone" aria-selected="false">ひとりでいたい</button>
+          <button type="button" class="tab-btn" role="tab" data-rf="unknown" aria-selected="false">よく分からない</button>
         </div>
         <p class="reframe-note" id="rev-reframe-text"></p>
-        <p class="note-small" style="margin-top:8px;">※ それでも負担に感じる人はいます。本当に負担が減るのかは、まだ確かめられていません。</p>
       </div>
 
-      <div class="paper-note" style="margin-top:16px;">
-        <strong>つむぎは、当てていません。</strong><br>
-        記録だけで人の気持ちは分かりません。当てることより先に、「外れても負担が小さいこと」を考えて作っています。
-      </div>
-
-      <div class="facts-grid" id="rev-facts"></div>
+      <p class="rev-close"><span>つむぎに、人の気持ちは分かりません。</span><br><span>だから、</span><span>外れても負担の小さい</span><span>声のかけ方を考えています。</span></p>
 
       <div class="btn-row">
-        <button type="button" class="btn-primary" id="btn-to-clock">つぎへ：50人と、時計を見る</button>
-        <button type="button" class="btn-secondary" id="btn-retry-from-reveal">別の気持ちでやり直す</button>
+        <button type="button" class="btn-primary" id="btn-retry-from-reveal">別の気持ちでやってみる</button>
+        <a href="https://note.com/imaeakira" target="_blank" rel="noopener noreferrer" class="btn-secondary">つくった理由を読む（note）</a>
       </div>
+      <button class="offer-help rev-help" data-help>いま、つらい気持ちの方へ（相談できる窓口）</button>
     </div>
   </section>
 
@@ -2397,196 +1549,9 @@ body:has(.overlay.open) { overflow: hidden; }
         </svg>
         <p class="body-sm" id="stopped-body"></p>
         <button class="offer-help" data-help>相談できる窓口を見る</button>
-        <div class="facts-grid cols-3" id="stopped-facts" style="margin-top:14px;"></div>
       </div>
 
       <div class="btn-row" id="stopped-actions"></div>
-    </div>
-  </section>
-
-  <!-- ==================== 7. 50 PEOPLE & CLOCK ==================== -->
-  <section class="screen" id="screen-clock" aria-labelledby="clock-heading">
-    <div class="page-wrap wide">
-      <div class="clock-head-compact">
-        <span class="kicker">本物の計算の結果</span>
-        <h2 id="clock-heading">50人と、時計</h2>
-      </div>
-
-      <div class="stage-tabs" role="tablist" aria-label="試作の3つの段階">
-        <button type="button" class="stage-tab" role="tab" id="tab-stage-A" data-stage="A" aria-selected="false">
-          <span class="stage-tab-code">A</span>
-          <span class="stage-tab-label">最初の試作</span>
-        </button>
-        <button type="button" class="stage-tab" role="tab" id="tab-stage-B" data-stage="B" aria-selected="true">
-          <span class="stage-tab-code">B</span>
-          <span class="stage-tab-label">半分直した</span>
-        </button>
-        <button type="button" class="stage-tab" role="tab" id="tab-stage-C" data-stage="C" aria-selected="false">
-          <span class="stage-tab-code">C</span>
-          <span class="stage-tab-label">直したあと</span>
-        </button>
-      </div>
-
-      <div class="clock-lab">
-        <p id="clock-caption"></p>
-        <p class="clock-warning">「リスク」などは試作の判定名です。<br>本当に困っている人の数ではありません。</p>
-        <div class="clock-lab-desktop">
-          <div class="clock-top-row">
-            <div class="clock-dial-wrap">
-              <svg class="clock-svg" id="clock-svg" viewBox="0 0 220 220" role="img" aria-label="24時間時計（ドラッグやクリックで時刻を変更）"></svg>
-            </div>
-            <div class="clock-stat-col">
-              <span class="clock-time-pill" id="clock-hour-pill">0時（深夜0時）</span>
-              <div class="risk-counter">
-                <span class="risk-label">「リスク」</span>
-                <span class="risk-num" id="clock-risk-num">34</span>
-                <span class="risk-denom">人 / 50人</span>
-              </div>
-              <span class="note-small" id="clock-stage-tag">1周で24時間の時計</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="people-grid" id="people-grid" role="img" aria-label="架空の50人の判定結果"></div>
-
-            <div class="people-legend" id="people-legend"></div>
-
-            <div class="clock-controls">
-              <div class="slider-wrap">
-                <label for="clock-slider" class="note-small" style="display:flex;justify-content:space-between;font-weight:700;color:var(--ink-soft);">
-                  <span>動かす時刻<span class="slider-tip">（つまみでも変えられます）</span></span>
-                  <span id="clock-hour-label">0時（深夜0時）</span>
-                </label>
-                <input type="range" id="clock-slider" class="range-input" min="0" max="23" step="1" value="0" aria-label="判定を動かす時刻（0時から23時）">
-              </div>
-              <div class="hour-presets" aria-label="代表的な時刻">
-                <button type="button" class="preset-pill active" data-hour="0">0時</button>
-                <button type="button" class="preset-pill" data-hour="9">9時</button>
-                <button type="button" class="preset-pill" data-hour="15">15時</button>
-                <button type="button" class="preset-pill" data-hour="22">22時</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="paper-note coral" style="margin-top:14px;" id="clock-stage-explain"></div>
-
-      <p class="body-sm" style="margin-top:12px;">
-        架空の50人を、試作のプログラムで1時間ごとに判定した本物の結果です。時計の針やつまみを動かすと、A・B・C の違いが見えます。
-      </p>
-
-      <!-- Rhythm bonus -->
-      <details class="rhythm-box">
-        <summary>小さなおまけ：この人は毎日、何時に勉強している？</summary>
-        <p class="body-sm" style="margin-top:4px;">
-          日本時間に直す前の試作は、<strong>昼にこつこつ勉強している人を「生活リズムがとても乱れている」と判定していました</strong>。つまみを動かして比べてみてください。
-        </p>
-
-        <div style="margin-top:12px;">
-          <label for="rhythm-slider" class="body-sm" style="display:flex;justify-content:space-between;font-weight:700;">
-            <span>毎日、勉強している時刻</span>
-            <span id="rhythm-hour-label">毎日 14時（昼の2時）</span>
-          </label>
-          <input type="range" id="rhythm-slider" class="range-input" min="0" max="23" step="1" value="14" aria-label="毎日勉強する時刻（0時から23時）">
-          <div class="rhythm-presets" style="margin-top:4px;">
-            <button type="button" class="preset-pill" data-rhour="14">昼の14時</button>
-            <button type="button" class="preset-pill" data-rhour="1">夜中の1時</button>
-            <button type="button" class="preset-pill" data-rhour="7">朝7時</button>
-            <button type="button" class="preset-pill" data-rhour="22">夜22時</button>
-          </div>
-        </div>
-
-        <div class="rhythm-cards">
-          <div class="rhythm-card" id="rhythm-before-card">
-            <div class="note-small" style="font-weight:700;">直す前（世界標準時のまま）</div>
-            <div class="note-small">規則正しさの計算</div>
-            <div class="rhythm-score" id="rhythm-before-score">100</div>
-            <div class="body-sm" id="rhythm-before-label">「とても乱れている」</div>
-            <div class="note-small" style="margin-top:4px;">7〜16時が100</div>
-          </div>
-          <div class="rhythm-card" id="rhythm-after-card">
-            <div class="note-small" style="font-weight:700;">直した後（日本時間）</div>
-            <div class="note-small">規則正しさの計算</div>
-            <div class="rhythm-score" id="rhythm-after-score">0</div>
-            <div class="body-sm" id="rhythm-after-label">「乱れていない」</div>
-            <div class="note-small" style="margin-top:4px;">22〜7時が100</div>
-          </div>
-        </div>
-
-        <p class="note-small" style="margin-top:10px;">
-          ※ 夜に勉強するのが悪い、という話ではありません。本当に見たいのは、その人の「いつも」からの変化です。直した後も、夜に勉強する人は100のままで、ここはまだ課題です。7時は二つの時間帯の境目で、どちらにも含まれるので両方が100になります。
-        </p>
-      </details>
-
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="btn-to-ending">おわりに</button>
-        <button type="button" class="btn-secondary" id="btn-clock-to-ren">蓮の二週間を体験する</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 8. ENDING ==================== -->
-  <section class="screen" id="screen-ending" aria-labelledby="ending-heading">
-    <div class="page-wrap">
-      <div class="hero-top">
-        <img src="img/tsumugi_face.png" alt="つむぎ" class="avatar-circle" width="52" height="52">
-        <div>
-          <span class="kicker">おわりに</span>
-          <h2 id="ending-heading">つむぎが、しないこと</h2>
-        </div>
-      </div>
-
-      <svg viewBox="0 0 560 44" fill="none" style="width:100%;height:44px;margin:8px 0 4px;" aria-hidden="true">
-        <path d="M 8 24 C 95 6, 185 40, 290 22 C 385 6, 465 34, 550 20" stroke="#148570" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M 320 38 C 390 38, 440 20, 550 20" stroke="#D65E3C" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="460" cy="24" r="5" fill="#D65E3C"/>
-      </svg>
-
-      <ul class="dont-list">
-        <li>
-          <span class="dont-mark" aria-hidden="true">1</span>
-          <div><strong>診断や治療をしない。</strong><br><span class="body-sm">記録だけで気持ちを決めつけず、医療や専門家の代わりにはなりません。</span></div>
-        </li>
-        <li>
-          <span class="dont-mark" aria-hidden="true">2</span>
-          <div><strong>回数を増やして追いかけない。</strong><br><span class="body-sm">心配なときも本人が決めたペースを守り、返事がないときは減らします。</span></div>
-        </li>
-        <li>
-          <span class="dont-mark" aria-hidden="true">3</span>
-          <div><strong>緊急のときに、AI だけで抱えない。</strong><br><span class="body-sm">人につながるきっかけづくりが役割です。安全に受け止める体制なしに実際の場面では使いません。</span></div>
-        </li>
-        <li>
-          <span class="dont-mark" aria-hidden="true">4</span>
-          <div><strong>家族や先生の方へ</strong><br><span class="body-sm">本人に知らせずに、家族や先生が見るための道具ではありません。</span></div>
-        </li>
-      </ul>
-
-      <div class="paper-note" style="margin-top:16px;">
-        この仕組みで本当に人の役に立つのか、負担が軽くなるのかは、<strong>まだ、確かめられていません</strong>。
-      </div>
-
-      <div class="btn-row">
-        <a href="https://note.com/imaeakira" target="_blank" rel="noopener noreferrer" class="btn-primary">記事を読む（note）</a>
-        <button type="button" class="btn-secondary" id="btn-end-restart">もう一度、蓮になってみる</button>
-      </div>
-      <div class="btn-row" style="margin-top:10px;">
-        <button type="button" class="btn-ghost" id="btn-end-to-clock">50人と、時計に戻る</button>
-        <button type="button" class="btn-ghost" id="btn-end-home">はじめの画面に戻る</button>
-      </div>
-
-      <div class="sos-card" style="margin-top:22px;">
-        <p class="body-sm"><strong>いま、つらい気持ちを抱えている方へ。</strong>子どもも大人も、相談できる窓口があります。</p>
-        <p class="body-sm" style="margin-top:6px;">
-          ・24時間子供SOSダイヤル（文部科学省）：<a href="tel:0120078310" class="sos-tel">0120-0-78310</a><br>
-          ・厚生労働省：<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" class="sos-link">まもろうよ こころ</a>
-        </p>
-      </div>
-
-      <footer class="intro-meta">
-        <p class="note-small">これは台本で動く見本です。AI は動いていません。選んだ内容は、どこにも送りません。蓮も50人も架空です。</p>
-        <p class="note-small">この体験は個人の取り組みで、特定の団体の公式のものではありません。原案・制作：今江暁。</p>
-      </footer>
     </div>
   </section>
 
@@ -2607,10 +1572,10 @@ body:has(.overlay.open) { overflow: hidden; }
 <div class="overlay" id="modal-pause" role="dialog" aria-modal="true" aria-labelledby="modal-pause-title">
   <div class="dialog-card">
     <div class="dialog-head">
-      <h2 id="modal-pause-title" style="font-size:1rem;">約束の変更・休む・やめる</h2>
+      <h2 id="modal-pause-title" style="font-size:1rem;">約束を変える・休む・やめる</h2>
       <button type="button" class="close-btn" data-close="modal-pause">とじる</button>
     </div>
-    <p class="body-sm">変更はこの先だけに反映します。見せるのをやめた記録は、もう使いません。</p>
+    <p class="body-sm">変えた約束は、この先の声かけから使います。</p>
 
     <div class="paper-band" style="margin-top:12px;">
       <div class="freq-grid">
@@ -2672,7 +1637,7 @@ body:has(.overlay.open) { overflow: hidden; }
       <a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" class="sos-link">https://www.mhlw.go.jp/mamorouyokokoro/</a>
     </div>
     <p class="note-small" style="margin-top:12px;">
-      ※ この体験サイトは台本で動く見本です。個別の相談を受ける場所ではありません。
+      このページでは、相談を受けられません。
     </p>
   </div>
 </div>
@@ -2682,40 +1647,6 @@ body:has(.overlay.open) { overflow: hidden; }
   'use strict';
 
   /* ==================== EMBEDDED REAL DATA (hours50.json) ==================== */
-  const HOURS50 = {
-    "A": "33333333333333333333333333333333333333333333333333",
-    "B": [
-      "33232332333333323332233333223333223223333322332233",
-      "33232323332333323332233233223333323223333322332332",
-      "33222323332333323332323233223323323223333323322332",
-      "33222323332333222332233333223222323223333332322322",
-      "33232323333233222232233333222222233232333332322322",
-      "33222223333323222232233333323222233232223322222322",
-      "33223223333323222232223333333333222322223222222322",
-      "32222323233223232332322223232223323323223323223322",
-      "11112120101111120222122011111011111111122122021100",
-      "11211121101111122222122011111021112111122122021111",
-      "21211121101111122222122111111021112111122122121112",
-      "21311222111211122222122111111022112111122122122212",
-      "21212222211221122222223121211022112222232122132212",
-      "21212222212221123222223121221222212222232222132222",
-      "31212232312221123222223121221222222222232322132222",
-      "31312223312221123222223222221322322223232322132323",
-      "32222222322221032222223221221222322222232222122223",
-      "32322222232121132222332321221223322212222222222223",
-      "22322122233221122222222321222223322212222222222232",
-      "22331232233221222222222321222222321222322222222233",
-      "22332222233221223222222221222222321322322222222222",
-      "22232222223121223222222221222222222223222232222123",
-      "33232322233233323333233323233322222223233323332233",
-      "33232322232233323333233333223333223222233222332233"
-    ],
-    "C": "33130111331133010032123113111230103310113023203300"
-  };
-
-  /* ==================== CONSTANTS & SCRIPT CONTENT ==================== */
-
-
   const $ = id => document.getElementById(id);
   const labels = { study:'学習', login:'ログイン', chat:'チャット' };
   const keys = Object.keys(labels);
@@ -2747,66 +1678,29 @@ body:has(.overlay.open) { overflow: hidden; }
       sceneIdx:0, phase:'idle', currentDay:1, blockedUntil:0,
       records:{}, visibleFrom:byKey(() => 1), freqChanged:false,
       outreachTotal:0, outreachByWeek:{1:0,2:0}, outreachDays:[], receivedMessages:[],
-      replyFollowupsCount:0, skipNext:'', resting:false, deferred:false, hardship:0, game:false,
+      replyFollowupsCount:0, skipNext:'', resting:false, deferred:false, hardship:0, told:{}, game:false,
       bridgeDay:null, bridgeChoice:null, knotState:'none'
     };
   }
   function preferences() {
     return { feeling:null, freq:null, share:null, perms:byKey(() => false) };
   }
-  const MIX_TIERS = {
-    normal: {
-      label: 'いつもどおり',
-      segments: [
-        { cls: 'praise', label: 'ほめる・認める 70%', pct: 70 },
-        { cls: 'chat',   label: '雑談 30%', pct: 30 }
-      ]
-    },
-    slight: {
-      label: '少し間が空いた',
-      segments: [
-        { cls: 'praise', label: '認める 40%', pct: 40 },
-        { cls: 'chat',   label: '雑談 30%', pct: 30 },
-        { cls: 'care',   label: '気遣い 30%', pct: 30 }
-      ]
-    },
-    wide: {
-      label: 'だいぶ空いた',
-      segments: [
-        { cls: 'praise', label: '認める 30%', pct: 30 },
-        { cls: 'care',   label: '気遣い 40%', pct: 40 },
-        { cls: 'ask',    label: '様子を聞く 30%', pct: 30 }
-      ]
-    }
-  };
-
   /* ==================== APPLICATION STATE ==================== */
   const state = {
     screen:'intro', sessionId:0, timers:new Set(), pendingFastForward:null,
-    ...preferences(), ...journey(),
-    clockStage:'B', clockHour:0, clockDemoPlayed:false, clockDemoTimers:new Set(),
-    prevPeopleLevels:null, rhythmHour:14
+    ...preferences(), ...journey()
   };
   const prefersReducedMotion = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ==================== TIMER MANAGEMENT (ZERO LEAKS) ==================== */
-  function stopClockDemo() {
-    state.clockDemoTimers.forEach((id) => {
-      clearTimeout(id);
-      state.timers.delete(id);
-    });
-    state.clockDemoTimers.clear();
-  }
-
   function clearTimers() {
     state.timers.forEach((id) => clearTimeout(id));
     state.timers.clear();
-    state.clockDemoTimers.clear();
     state.pendingFastForward = null;
   }
 
-  function schedule(fn, ms, isClockDemo) {
+  function schedule(fn, ms) {
     const sid = state.sessionId;
     const delay = prefersReducedMotion() ? 0 : ms;
     if (delay <= 0) {
@@ -2815,12 +1709,10 @@ body:has(.overlay.open) { overflow: hidden; }
     }
     const id = setTimeout(() => {
       state.timers.delete(id);
-      state.clockDemoTimers.delete(id);
       if (sid !== state.sessionId) return;
       fn();
     }, delay);
     state.timers.add(id);
-    if (isClockDemo) state.clockDemoTimers.add(id);
     return id;
   }
 
@@ -2833,7 +1725,7 @@ body:has(.overlay.open) { overflow: hidden; }
   }
 
   /* ==================== SCREEN NAVIGATION ==================== */
-  const SCREENS = ['intro', 'feeling', 'promise', 'play', 'reveal', 'stopped', 'clock', 'ending'];
+  const SCREENS = ['intro', 'feeling', 'promise', 'play', 'reveal', 'stopped'];
 
   function showScreen(name) {
     clearTimers();
@@ -2871,7 +1763,7 @@ body:has(.overlay.open) { overflow: hidden; }
   }
 
   /* One spare history entry lets the phone's back gesture close a dialog or step back a screen. */
-  let trapped = false, clockFrom = 'intro';
+  let trapped = false;
   function trap() {
     if (trapped) return;
     trapped = true;
@@ -2888,14 +1780,7 @@ body:has(.overlay.open) { overflow: hidden; }
       case 'intro': history.back(); break;
       case 'play': openModal('modal-pause'); break;
       case 'promise': showScreen('feeling'); break;
-      case 'ending': showScreen('clock'); break;
       case 'stopped': $('btn-resume-play') ? resumePlay() : showScreen('intro'); break;
-      case 'clock':
-        if (clockFrom === 'stopped' || clockFrom === 'reveal') {
-          showScreen(clockFrom);
-          if (clockFrom === 'reveal') renderRevealThreadSVG();
-        } else showScreen('intro');
-        break;
       default: showScreen('intro');
     }
   }
@@ -2939,7 +1824,6 @@ body:has(.overlay.open) { overflow: hidden; }
   }
   function openModal(id, opener = document.activeElement) {
     fastForwardTyping();
-    stopClockDemo();
     const el = $(id);
     if (id === 'modal-sight') renderSightInto($('mobile-sight-host'));
     if (id === 'modal-pause') syncMidPromiseControls();
@@ -2976,7 +1860,8 @@ body:has(.overlay.open) { overflow: hidden; }
   }
   function computeTsumugiView() {
     const gaps = byKey(k => {
-      let n = null;
+      // Opening the learning screen is the one thing that is always expected, so silence counts from the start.
+      let n = k === 'login' && state.perms.login ? 0 : null;
       for (const day of endDays) {
         const value = observation(day,k);
         if (value === true) n = 0;
@@ -2990,9 +1875,9 @@ body:has(.overlay.open) { overflow: hidden; }
     const gapKey = longest ? (known.includes('login') ? 'login' : known[0]) : null;
     const tier = longest >= 2 ? 'wide' : longest ? 'slight' : 'normal';
     const obsText = gapKey
-      ? `${labels[gapKey]}の記録があったあと、${longest}回の選択でその記録がありませんでした。`
-      : known.length ? `${known.map(k => labels[k]).join('・')}の記録がありました。気持ちまでは分かりません。`
-      : '見えている記録がないので、変化は分かりません。';
+      ? `${labels[gapKey]}の記録が${longest >= 2 ? '、しばらく' : '少し'}空いています。`
+      : known.length ? `${known.map(k => labels[k]).join('・')}の記録があります。`
+      : '見えている記録は、まだありません。';
     return {gaps, known, gapKey, tier, obsText};
   }
 
@@ -3023,19 +1908,20 @@ body:has(.overlay.open) { overflow: hidden; }
     state.game = false;
     if (bridge) {
       return hard
-        ? '蓮さん、約束の日だから、少しだけ。だれかと話したくなったら、プログラミングの好きな先輩も、先生もいるよ。いまじゃなくても大丈夫。'
-        : '蓮さん、約束の日だから、顔を出したよ。はじめに教えてくれた、プログラミングの話ができる先輩がいるんだ。のぞくだけでもいいし、先生に「少し話したい」とだけ伝えることもできるよ。';
+        ? '蓮さん、こんばんは。だれかと話したくなったら、プログラミングが好きな先輩も、先生もいるよ。いまじゃなくても大丈夫。'
+        : '蓮さん、プログラミングが好きって教えてくれたよね。話の合いそうな先輩がいるんだけど、のぞいてみる？ 見るだけでもいいよ。先生に「少し話したい」とだけ伝えることもできるよ。';
     }
     const now = view.known.find(key => observation(sc.day,key));
     const why = [
-      '蓮さん、はじめまして。',
-      gap ? `蓮さん、こんばんは。${gap}が少し空いてたから、声をかけたよ。` : '蓮さん、こんばんは。今日は約束の日だね。',
-      gap ? `こんにちは、蓮さん。${gap}が空いてたから、ちょっと顔を出したよ。` : 'こんにちは、蓮さん。約束の日だから、ちょっと顔を出したよ。',
+      '蓮さん、はじめまして。つむぎだよ。',
+      gap ? `蓮さん、こんばんは。${gap}が少し空いてたから、声をかけたよ。` : '蓮さん、こんばんは。約束の日だから、声をかけにきたよ。',
+      gap ? `こんにちは、蓮さん。${gap}が空いてたから、ちょっと顔を出したよ。` : 'こんにちは、蓮さん。今日も約束の日だから、ちょっと顔を出したよ。',
       '',
-      gap ? `蓮さん、今日で二週間だね。${gap}が空いてたから、ひとことだけ。` : '蓮さん、今日で二週間だね。最後の約束の日だから、来てみたよ。'
+      gap ? `蓮さん、今日で二週間だね。${gap}が空いてたから、ひとことだけ。` : '蓮さん、今日で二週間だね。'
     ][i];
-    if (!i) return why + (now ? `${now === 'chat' ? 'チャットに書いた日の記録だけ' : labels[now] + 'の記録を'}見て、声をかけたよ。最近、どう？` : '約束の日だから、声をかけたよ。最近、どう？');
-    const soft = ['','今日はあいさつだけだよ。','返事は、しなくても大丈夫だよ。','','ゆっくりしててね。'];
+    const saw = {study:'レポートを進めた記録が見えたから', login:'学習の画面を開いた記録が見えたから', chat:'チャットに書いた記録が見えたから'};
+    if (!i) return why + (now ? saw[now] : '約束の日だから') + '、声をかけてみたよ。最近、どう？';
+    const soft = ['','今日はあいさつだけ。ゆっくりしててね。','返事は、しなくても大丈夫だよ。','','ここまで、おつかれさま。ゆっくりしててね。'];
     const chat = ['','最近、どんな音楽を聴いてる？','プログラミング、最近なにか作ってる？','','今日はどんな一日だった？'];
     const games = ['','この前のゲーム、まだ続いてる？','話してくれたゲーム、あれからどう？','','あのゲーム、どこまで進んだ？'];
     const quietQuestion = i === 2 ? '返事は、気が向いたらで大丈夫。' : '気が向いたら、どんな二週間だったか聞かせてね。';
@@ -3144,219 +2030,21 @@ body:has(.overlay.open) { overflow: hidden; }
 
   }
 
-  function renderRevealThreadSVG() {
-    const svg = document.getElementById('reveal-thread-svg');
-    if (!svg) return;
-    const rect = svg.getBoundingClientRect();
-    const W = Math.max(240, Math.round(rect.width || 560));
-    const H = 136;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-
-    const colTeal = '#148570';
-    const colSlack = '#7CA69E';
-    const colCoral = '#D65E3C';
-    const colOchre = '#C48B36';
-    const colInk = '#1A313D';
-    const colMuted = '#5C707A';
-    const colBg = '#FBF6EC';
-
-    const startX = 24;
-    const endX = W - 24;
-    const step = (endX - startX) / 6;
-    const midY = 66;
-    const outreachSet = new Set(state.outreachDays);
-
-    const parts = [];
-
-    // Subtle day ruler ticks
-    for (let d = 1; d <= 7; d++) {
-      const x = startX + (d - 1) * step;
-      if (d === 1 || d === 4 || d === 6 || d === 7) {
-        parts.push(`<line x1="${x.toFixed(1)}" y1="${midY - 26}" x2="${x.toFixed(1)}" y2="${midY + 26}" stroke="rgba(26,49,61,0.12)" stroke-width="1" stroke-dasharray="2 3"/>`);
-      }
-    }
-
-    // Seven two-day segments
-    let activeCount = 0;
-    for (let d = 1; d <= 7; d++) {
-      if (dayHasRecord(d)) activeCount++;
-    }
-    for (let d = 1; d < 7; d++) {
-      const x1 = startX + (d - 1) * step;
-      const x2 = startX + d * step;
-      const mx = (x1 + x2) / 2;
-      const active = dayHasRecord(d + 1);
-      if (!observed(d+1)) {
-        parts.push(`<path d="M ${x1} ${midY} H ${x2}" stroke="${colSlack}" stroke-width="2" stroke-dasharray="4 5"/>`);
-      } else if (active) {
-        parts.push(`<path d="M ${x1.toFixed(1)} ${midY} Q ${mx.toFixed(1)} ${midY - 8} ${x2.toFixed(1)} ${midY}" stroke="${colTeal}" stroke-width="3.6" stroke-linecap="round"/>`);
-      } else {
-        parts.push(`<path d="M ${x1.toFixed(1)} ${midY} Q ${mx.toFixed(1)} ${midY + 22} ${x2.toFixed(1)} ${midY}" stroke="${colSlack}" stroke-width="3" stroke-linecap="round"/>`);
-      }
-    }
-
-    // Second coral thread on the introduction
-    const kx = startX + ((state.bridgeDay || 12) / 2 - 1) * step;
-    if (state.knotState === 'senior' || state.knotState === 'teacher') {
-      parts.push(`<path d="M ${(kx - 36).toFixed(1)} ${midY + 34} C ${(kx - 14).toFixed(1)} ${midY + 26}, ${(kx - 4).toFixed(1)} ${midY + 4}, ${kx.toFixed(1)} ${midY} C ${(Math.min(endX,kx + step)).toFixed(1)} ${midY - 12}, ${(endX - 10).toFixed(1)} ${midY - 14}, ${endX.toFixed(1)} ${midY - 10}" stroke="${colCoral}" stroke-width="3.2" stroke-linecap="round"/>`);
-      parts.push(`<circle cx="${kx.toFixed(1)}" cy="${midY}" r="10.5" fill="${colCoral}" opacity="0.22"/>`);
-    } else if (state.bridgeDay) {
-      parts.push(`<path d="M ${(kx - 16).toFixed(1)} ${midY + 30} Q ${((kx + endX) / 2).toFixed(1)} ${midY + 24} ${endX.toFixed(1)} ${midY + 24}" stroke="${colCoral}" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.75"/>`);
-    }
-
-    // Beads and outreach knots
-    for (let d = 1; d <= 7; d++) {
-      const x = startX + (d - 1) * step;
-      const active = dayHasRecord(d);
-      const hasOutreach = outreachSet.has(d*2);
-
-      if (hasOutreach) {
-        parts.push(`<path d="M ${(x - 6.5).toFixed(1)} ${midY} C ${(x - 5).toFixed(1)} ${(midY - 10.5).toFixed(1)}, ${(x + 5).toFixed(1)} ${(midY - 10.5).toFixed(1)}, ${(x + 6.5).toFixed(1)} ${midY} C ${(x + 5).toFixed(1)} ${(midY + 10.5).toFixed(1)}, ${(x - 5).toFixed(1)} ${(midY + 10.5).toFixed(1)}, ${(x - 6.5).toFixed(1)} ${midY}" fill="none" stroke="${colOchre}" stroke-width="2.3" stroke-linecap="round"/>`);
-      }
-
-      if (d*2 === state.bridgeDay && (state.knotState === 'senior' || state.knotState === 'teacher')) {
-        parts.push(`<circle cx="${x.toFixed(1)}" cy="${midY}" r="6.5" fill="${colCoral}" stroke="${colBg}" stroke-width="2"/>`);
-      } else if (!observed(d)) {
-        parts.push(`<circle cx="${x}" cy="${midY}" r="2.4" fill="${colSlack}"/>`);
-      } else if (active) {
-        parts.push(`<circle cx="${x.toFixed(1)}" cy="${midY}" r="4.8" fill="${colTeal}" stroke="${colBg}" stroke-width="1.4"/>`);
-      } else {
-        parts.push(`<circle cx="${x.toFixed(1)}" cy="${midY}" r="4.2" fill="${colBg}" stroke="${colSlack}" stroke-width="2.2"/>`);
-      }
-    }
-
-    // Short milestone annotations with leader ticks (non-overlapping even at 300px width)
-    const x1 = startX;
-    const nightX = startX + 3 * step;
-    const x14 = endX;
-    const bridgeWord = state.bridgeChoice ? state.bridgeChoice.shortLabel : 'つなぐ場面';
-    const isNarrow = W < 420;
-    const day1Label = isNarrow ? '1日目' : '1日目・はじまり';
-
-    // Leader ticks
-    parts.push(`<line x1="${x1.toFixed(1)}" y1="${midY - 9}" x2="${x1.toFixed(1)}" y2="30" stroke="rgba(26,49,61,0.22)" stroke-width="1"/>`);
-    parts.push(`<line x1="${nightX.toFixed(1)}" y1="${midY - 12}" x2="${nightX.toFixed(1)}" y2="30" stroke="rgba(26,49,61,0.22)" stroke-width="1"/>`);
-    parts.push(`<line x1="${x14.toFixed(1)}" y1="${midY - 9}" x2="${x14.toFixed(1)}" y2="30" stroke="rgba(26,49,61,0.22)" stroke-width="1"/>`);
-    parts.push(`<line x1="${kx.toFixed(1)}" y1="${midY + 12}" x2="${kx.toFixed(1)}" y2="104" stroke="rgba(214,94,60,0.4)" stroke-width="1"/>`);
-
-    // Top row labels
-    parts.push(`<text x="${(x1 - 6).toFixed(1)}" y="22" text-anchor="start" font-size="13" font-weight="700" fill="${colInk}">${day1Label}</text>`);
-    parts.push(`<text x="${nightX.toFixed(1)}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="${colMuted}">7日目・深夜</text>`);
-    parts.push(`<text x="${(x14 + 6).toFixed(1)}" y="22" text-anchor="end" font-size="13" font-weight="700" fill="${colInk}">14日目</text>`);
-
-    // Bottom row labels (left = first outreach, right = the introduction bridge)
-    const firstOutreach = state.outreachDays.find((d) => d <= 4);
-    if (firstOutreach) {
-      const ox = startX + (firstOutreach / 2 - 1) * step;
-      parts.push(`<line x1="${ox.toFixed(1)}" y1="${midY + 12}" x2="${ox.toFixed(1)}" y2="104" stroke="rgba(196,139,54,0.45)" stroke-width="1"/>`);
-      parts.push(`<text x="${(x1 - 6).toFixed(1)}" y="120" text-anchor="start" font-size="13" font-weight="700" fill="#7E5412">${firstOutreach}日目・声かけ</text>`);
-    }
-    parts.push(`<text x="${(x14 + 6).toFixed(1)}" y="120" text-anchor="end" font-size="13" font-weight="700" fill="#A93F20">${state.bridgeDay ? state.bridgeDay + "日目・" + bridgeWord : "紹介はお休み"}</text>`);
-
-    svg.innerHTML = parts.join('');
-
-    const summaryEl = document.getElementById('rev-thread-summary');
-    if (summaryEl) {
-      const records = activeCount ? `その時に見えていた記録 ${activeCount}区間` : '記録からは分からない';
-      summaryEl.textContent = `${records} ／ 声かけの結び目 ${state.outreachTotal}回`;
-    }
-  }
-
-  /* ==================== TSUMUGI'S SIGHT RENDERER ==================== */
   function buildSightHTML() {
     const view = computeTsumugiView();
-    const rows = [
-      { key: 'study', label: '学習した日' },
-      { key: 'login', label: 'ログインした日' },
-      { key: 'chat',  label: 'チャットに書いた日' }
-    ];
-
-    const matrixHTML = rows.map((r) => {
-      const allowed = state.perms[r.key];
-      if (!allowed) {
-        return `
-          <div class="dot-row">
-            <div class="dot-row-head">
-              <span>${r.label}</span>
-              <span class="dot-row-status">見せない約束</span>
-            </div>
-            <div class="hidden-row-bar">見えない（記録を使わない）</div>
-          </div>`;
-      }
-
-      const dots = endDays.map(d => {
-        const v = observation(d,r.key);
-        const hidden = d < state.visibleFrom[r.key];
-        const cls = hidden ? 'hidden-mark' : v === true ? 'has-data' : v === false ? 'unknown' : 'future';
-        const status = hidden ? '見えない' : v === true ? '記録あり' : v === false ? '記録なし' : '分からない';
-        const current = d === SCENES[state.sceneIdx].day ? ' current-col' : '';
-        return `<span class="day-dot ${cls}${current}" role="img" aria-label="${d-1}〜${d}日目：${status}" title="${d-1}〜${d}日目：${status}">${hidden ? '×' : ''}</span>`;
+    const rows = [['study','学習した日'],['login','ログインした日'],['chat','チャットに書いた日']].map(([k,label]) => {
+      if (!state.perms[k]) return `<div class="seen-row"><span class="seen-name">${label}</span><span class="seen-off">見せていません</span></div>`;
+      const cells = SCENES.map(s => {
+        const v = observation(s.day,k);
+        const word = v === true ? '記録あり' : v === false ? '記録なし' : 'まだ';
+        return `<span class="seen-cell ${v === true ? 'on' : v === false ? 'off' : ''}" role="img" aria-label="${s.day-1}〜${s.day}日目：${word}">${v === true ? '●' : v === false ? '–' : ''}</span>`;
       }).join('');
-      return `<div class="dot-row" data-kind="${r.key}">
-        <div class="dot-row-head"><span>${r.label}</span>
-        <span class="dot-row-status">${view.gaps[r.key] === null ? '変化は分からない' : '記録あり'}</span></div>
-        <div class="dots-7">${dots}</div></div>`;
+      return `<div class="seen-row" data-kind="${k}"><span class="seen-name">${label}</span><span class="seen-cells">${cells}</span></div>`;
     }).join('');
-    const mixHTML = ['normal', 'slight', 'wide'].map((k) => {
-      const t = MIX_TIERS[k];
-      const active = view.tier === k && view.known.length > 0;
-      const segs = t.segments.map((s) =>
-        `<div class="mix-seg ${s.cls}" style="width:${s.pct}%">${s.label.split(' ').map(word => `<span>${word}</span>`).join(' ')}</div>`
-      ).join('');
-      return `
-        <div class="mix-item${active ? ' is-active' : ''}">
-          <div class="mix-item-head">
-            <span>${t.label}</span>
-            ${active ? '<span class="mix-active-tag">いまの配合</span>' : ''}
-          </div>
-          <div class="mix-bar">${segs}</div>
-        </div>`;
-    }).join('');
-
-    const curWeek = weekOf(state.currentDay);
-
-    const freqLabel = state.freq === '1' ? '週1回' : '週2〜3回';
-
-    return `
-      <div class="sight-section">
-        <div class="sight-title"><span class="sight-num">1</span>見えた記録（2日ごとに1つの印）</div>
-        <div class="dot-matrix">${matrixHTML}</div>
-        <div class="dot-legend">
-          <span class="legend-item"><span class="legend-swatch on"></span>記録あり</span>
-          <span class="legend-item"><span class="legend-swatch unk"></span>記録なし</span><span>点線は分からない</span>
-        </div>
-        <p class="note-small" style="margin-top:6px;">
-          2日のどこかに記録があれば色がつきます。選ぶ前と、選択のない5〜6日目・9〜10日目は分かりません。一度も記録のない種類は「だまっている」と数えません。
-        </p>
-      </div>
-
-      <div class="sight-section">
-        <div class="sight-title"><span class="sight-num">2</span>見えた記録の変化</div>
-        <div class="obs-box">${view.obsText}</div>
-        <p class="note-small" style="margin-top:6px;">はじめに選んだ気持ちは見えません。返事は、次の言葉を選ぶのに使います。</p>
-      </div>
-
-      <div class="sight-section">
-        <div class="sight-title"><span class="sight-num">3</span>設計メモ：話題の混ぜ方の目安</div>
-        <div class="mix-list">${mixHTML}</div>
-        ${view.known.length ? '' : '<p class="note-small">見えた記録がないあいだは、目安を選びません。</p>'}
-        <p class="note-small">設計で決めた配合の目安です。この見本の文は、前もって書いてある台本です。</p>
-      </div>
-
-      <div class="sight-section">
-        <div class="sight-title"><span class="sight-num">4</span>声をかける回数</div>
-        <div class="freq-meter">
-          <div>
-            <div style="font-weight:700;">${state.freqChanged ? `変えた時からは、週${state.freq === '1' ? 1 : 3}回までです` : `約束：${freqLabel}`}</div>
-            <div class="note-small">${curWeek}週目に届いた声かけ　${state.outreachByWeek[curWeek]}回${state.freqChanged ? '（変える前の分も入っています）' : ''}</div>
-          </div>
-          <div class="freq-count-big">累計 ${state.outreachTotal}回</div>
-        </div>
-        <p class="note-small" style="margin-top:6px;">
-          調子が心配なときでも、声をかける回数は増やしません。返事がないときは、減らします。返事への返事は、回数に入りません。
-        </p>
-      </div>
-    `;
+    const head = `<div class="seen-row seen-head" aria-hidden="true"><span class="seen-name"></span><span class="seen-cells">${SCENES.map(s => `<span>${s.day}日目</span>`).join('')}</span></div>`;
+    return `<div class="seen">${head}${rows}</div>
+      <div class="obs-box">${view.obsText}</div>
+      <p class="hidden-badge"><span aria-hidden="true">●</span><span>蓮の気持ちは、つむぎには見えません</span></p>`;
   }
 
   function renderSightInto(host) {
@@ -3371,10 +2059,9 @@ body:has(.overlay.open) { overflow: hidden; }
   function updatePlayHUD(animate) {
     const sc = SCENES[state.sceneIdx];
     $('play-day-label').textContent = sc.night && !isNight() ? '8日目・昼' : sc.label;
-    $('play-scene-progress').textContent = `${weekOf(state.currentDay)}週目　場面 ${state.sceneIdx+1} / 5`;
+    $('play-scene-progress').textContent = `${state.sceneIdx+1} / 5`;
     document.body.classList.toggle('theme-night', !!isNight());
     renderThreadSVG(animate);
-    renderSightInto($('desktop-sight-host'));
   }
   /* ==================== CHAT STREAM RENDERING ==================== */
   function scrollChatToBottom() {
@@ -3413,7 +2100,7 @@ body:has(.overlay.open) { overflow: hidden; }
     const sender = document.createElement('div');
     sender.className = 'msg-sender';
     sender.style.textAlign = 'right';
-    sender.textContent = isActionLog ? '蓮の過ごし方' : '蓮';
+    sender.textContent = '蓮';
     const bubble = document.createElement('div');
     bubble.className = 'msg-bubble';
     bubble.textContent = text;
@@ -3468,16 +2155,10 @@ body:has(.overlay.open) { overflow: hidden; }
       return;
     }
 
-    trayPrompt.textContent = 'つむぎからメッセージが届いています';
-    trayHint.textContent = 'タップで早送り';
+    trayPrompt.textContent = 'つむぎが入力中…';
+    trayHint.textContent = '';
     trayBtns.className = 'choice-buttons';
     clearTray();
-    const ffBtn = document.createElement('button');
-    ffBtn.type = 'button';
-    ffBtn.className = 'fast-forward-btn';
-    ffBtn.textContent = 'いま読む（早送り）';
-    ffBtn.addEventListener('click', fastForwardTyping);
-    trayBtns.appendChild(ffBtn);
 
     state.pendingFastForward = finish;
     const ms = Math.min(850, Math.max(420, text.length * 10));
@@ -3542,7 +2223,7 @@ body:has(.overlay.open) { overflow: hidden; }
     appendDivider(sc.label);
     appendNarr(sc.narr);
     if (sc.night) note('（夜のあいだ、つむぎは声をかけません）','night');
-    choices(`${sc.day-1}〜${sc.day}日目の過ごし方を選ぶ`, 'action',
+    choices('蓮は、どう過ごす？', 'action',
       sc.actions.map((text,j) => [actionKeys[j],text]), (key,text) => {
         recordChoice(sc.day,key);
         appendRenMessage(text,true);
@@ -3557,20 +2238,16 @@ body:has(.overlay.open) { overflow: hidden; }
         } else deliver(sc,key);
       });
   }
-  function seenText(view) {
-    return view.gapKey ? `${labels[view.gapKey]}が${view.gaps[view.gapKey] > 1 ? view.gaps[view.gapKey] + '回続けて' : '今回は'}なし`
-      : view.known.length ? view.known.map(k => labels[k]).join('・') : 'なし（変化は分からない）';
-  }
   function deliver(sc,did) {
     state.currentDay = sc.day;
     const pick = decide(sc.day);
     if (!pick.send) {
       updatePlayHUD(true);
       const why = {
-        silent:'前の返事がなかったので、間を空けています', asked:'「そっとしておいて」と聞いたので、お休みしています',
-        rest:'お休みの日にしたので', later:'今週の1回は、もう少し先に取ってあります', pace:'週1回の約束に合わせています'
+        silent:'前の返事がなかったので、間を空けています', asked:'「そっとしておいて」と言われたので、お休みしています',
+        rest:'今日は休む、と決めたので', later:'週1回の約束なので', pace:'週1回の約束なので'
       }[pick.reason];
-      note(`つむぎは、今日は声をかけませんでした（${why}）`,pick.reason);
+      note(`つむぎは、今日は声をかけませんでした\n（${why}）`,pick.reason);
       state.phase = 'quiet';
       $('tray-prompt').textContent = '　';
       clearTray();
@@ -3590,8 +2267,7 @@ body:has(.overlay.open) { overflow: hidden; }
     updatePlayHUD(true);
     if (did === 'none') appendNarr('（スマホの通知が、そっと光った）');
     appendTsumugiMessage(text, () => {
-      if (pick.bridge) note('（選ぶまで、先輩にも先生にも、何も伝わりません）','privacy');
-      note(`見えた記録：${seenText(view)}\n約束の範囲：今週${state.outreachByWeek[wk]}回目`,'count');
+      if (pick.bridge) note('（選ぶまで、だれにも伝わりません）','privacy');
       state.phase = 'reply';
       const options = pick.bridge ? [
         ['senior','先輩の話を聞きたい'],['teacher','先生に伝えたい'],['pass','いまは、いい']
@@ -3617,14 +2293,15 @@ body:has(.overlay.open) { overflow: hidden; }
     if (key === 'teacher') {
       state.phase = 'confirm';
       appendNarr('先生に送るのは、この一文だけです：『少し話したいです』');
-      note('ほかの記録や会話は先生に渡しません。（体験用の見本です。実際には送られません）','privacy');
-      choices('先生への伝言を確認する','confirm',[['send','これで送る'],['cancel','やっぱりやめる']], (id,text) => {
+      note('（ほかの記録や会話は、先生に渡しません）','privacy');
+      choices('先生に送る？','confirm',[['send','これで送る'],['cancel','やっぱりやめる']], (id,text) => {
         appendRenMessage(text,false);
         finishBridge(id === 'send' ? 'teacher' : 'cancel');
       });
       return;
     }
     if (bridge) return finishBridge(key);
+    state.told[key] = true;
     if (key === 'hard') state.hardship = 2;
     if (key === 'game') state.game = true;
     if (key === 'space') state.skipNext = 'asked';
@@ -3633,7 +2310,7 @@ body:has(.overlay.open) { overflow: hidden; }
       ok:['','そっか、ぼちぼちか。','そっか。教えてくれて、ありがとう。','','うん、ぼちぼちだね。'],
       pass:['うん、分かった。またね。','','','','うん、分かったよ。'],
       space:['','分かった。つぎの約束の日は、声をかけないね。','分かった。つぎの約束の日は、お休みするね。'],
-      hard:['そっか、しんどいんだね。話してくれてありがとう。','そうだったんだ。くわしく話さなくても大丈夫だよ。','しんどいなか、教えてくれてありがとう。','','そっか。そのひとこと、ちゃんと受け取ったよ。']
+      hard:['そっか、しんどいんだね。話してくれてありがとう。「今日はいいや」の日があっても、全然OKだよ。','そうだったんだ。くわしく話さなくても大丈夫だよ。','しんどいなか、教えてくれてありがとう。','','そっか。そのひとこと、ちゃんと受け取ったよ。']
     };
     followUp(answers[key][state.sceneIdx],key === 'hard');
   }
@@ -3657,7 +2334,7 @@ body:has(.overlay.open) { overflow: hidden; }
         const link = document.createElement('button');
         link.className = 'offer-help';
         link.dataset.help = '';
-        link.textContent = '相談できる窓口を見る';
+        link.textContent = '話を聞いてくれる窓口もあります';
         $('chat-stream').append(link);
       }
       nextStep();
@@ -3675,7 +2352,7 @@ body:has(.overlay.open) { overflow: hidden; }
     const hint = document.getElementById('tray-hint');
     const box = document.getElementById('choice-buttons');
 
-    prompt.textContent = isPrimary ? '二週間がおわりました' : 'つぎへ';
+    prompt.textContent = '　';
     hint.textContent = '';
     box.className = 'choice-buttons';
     clearTray();
@@ -3695,32 +2372,34 @@ body:has(.overlay.open) { overflow: hidden; }
 
   /* ==================== REVEAL SCREEN ==================== */
 
-  function permissionHistory(k) {
-    const seen = endDays.filter(day => state.records[day]?.[k] !== undefined);
-    if (!seen.length) return '見えていませんでした';
-    const last = seen.at(-1);
-    const hadRecord = seen.some(day => state.records[day][k]);
-    const intervals = seen.map(d => `${d-1}〜${d}`).join('、');
-    const history = seen.length === SCENES.length ? '全5場面で見える約束でした' :
-      last === 14 ? `${intervals}日目が見える約束でした` : `${last}日目まで見えていました（${intervals}日目）`;
-    return history + (hadRecord ? '' : '。記録は一度もありませんでした');
-  }
   function openRevealScreen() {
     forgetTrip();
     const card = document.querySelector(`[data-feeling="${state.feeling}"]`);
     $('rev-feeling-title').textContent = card.querySelector('.choice-card-title').textContent;
-    $('rev-feeling-desc').textContent = card.querySelector('.choice-card-desc').textContent;
     const view = computeTsumugiView();
-    $('rev-tsumugi-tier').textContent = !view.known.length ? '変化は分からない' : view.gapKey ? MIX_TIERS[view.tier].label : '記録がありました';
+    const quiet = !view.known.length;
+    $('rev-tsumugi-tier').textContent = quiet ? '分からない' : {normal:'いつもどおり',slight:'少し間が空いた',wide:'だいぶ間が空いた'}[view.tier];
     $('rev-tsumugi-obs').textContent = view.obsText;
+    // Keep each clause together, so a line never breaks inside a word.
+    $('rev-gap').replaceChildren(...gapText(state.feeling,quiet,view.tier !== 'normal',state.told).match(/[^、。]+[、。]?/g).map(x => {
+      const el = document.createElement('span'); el.textContent = x; return el;
+    }));
     const got = state.receivedMessages;
     $('rev-sample-quote').textContent = (got.filter(m => m.day !== state.bridgeDay).at(-1) || got.at(-1))?.text || '（この二週間、声かけは届きませんでした）';
     setReframeTab(state.feeling);
-    $('rev-facts').innerHTML = `<div class="fact-tile"><div class="fact-k">届いた声かけ</div>
-      <div class="fact-v">1週目 ${state.outreachByWeek[1]}回、2週目 ${state.outreachByWeek[2]}回</div>${state.freqChanged ? `<div class="note-small">途中で約束を変えました（いまは${state.freq === '1' ? '週1回' : '週2〜3回'}）</div>` : ''}</div>` +
-      keys.map(k => `<div class="fact-tile"><div class="fact-k">${labels[k]}</div><div class="body-sm">${permissionHistory(k)}</div></div>`).join('');
     showScreen('reveal');
-    renderRevealThreadSVG();
+  }
+  // What the records could and could not show, for the feeling the reader chose.
+  function gapText(feeling,quiet,gap,told) {
+    const said = {shindoi:['hard','しんどいこと'], game:['game','ゲームに夢中なこと'], alone:['space','そっとしておいてほしいこと']}[feeling];
+    if (said && told[said[0]]) return `${said[1]}は、蓮が返事で教えてくれたから、伝わりました。記録だけでは分かりません。`;
+    if (quiet) return `${Object.values(state.perms).some(Boolean) ? '見せた記録が一度もなかった' : '記録を見せていない'}ので、つむぎには何も分からないままでした。`;
+    return {
+      shindoi: gap ? '間が空いたことには、気づけました。でも、しんどいかどうかは、分かりませんでした。' : 'しんどいことに、つむぎは気づけませんでした。',
+      game: gap ? '元気なのに、心配されていました。' : '元気なことは合っていました。ゲームに夢中なことは、記録には出ていません。',
+      alone: gap ? 'ひとりでいたいのか、困っているのか、記録では見分けがつきませんでした。' : 'ひとりでいたいことに、つむぎは気づけませんでした。',
+      unknown: '自分でもよく分からない気持ちは、つむぎにも分かりませんでした。'
+    }[feeling];
   }
   function setReframeTab(key) {
     document.querySelectorAll('[data-rf]').forEach(b => b.setAttribute('aria-selected',b.dataset.rf === key));
@@ -3737,23 +2416,6 @@ body:has(.overlay.open) { overflow: hidden; }
       ? '今日はもう、つむぎから声をかけません。気が向いたときに続きから戻っても、このまま終わっても大丈夫です。'
       : 'つむぎからの声かけは、ここで止まりました。';
 
-    const permLabels = { study: '学習', login: 'ログイン', chat: 'チャット' };
-    const unused = Object.keys(state.perms).filter((k) => !state.perms[k]).map((k) => permLabels[k]);
-    document.getElementById('stopped-facts').innerHTML = `
-      <div class="fact-tile">
-        <div class="fact-k">ここまでの日数</div>
-        <div class="fact-v">${state.currentDay}日目まで</div>
-      </div>
-      <div class="fact-tile">
-        <div class="fact-k">受け取った声かけ</div>
-        <div class="fact-v">${state.outreachTotal}回</div>
-      </div>
-      <div class="fact-tile">
-        <div class="fact-k">いま見せていない記録</div>
-        <div class="fact-v">${unused.length > 0 ? unused.join('・') : 'なし'}</div>
-      </div>
-    `;
-
     const actions = document.getElementById('stopped-actions');
     actions.innerHTML = '';
 
@@ -3767,244 +2429,15 @@ body:has(.overlay.open) { overflow: hidden; }
       actions.appendChild(resumeBtn);
     }
 
-    const clockBtn = document.createElement('button');
-    clockBtn.type = 'button';
-    clockBtn.className = isRest ? 'btn-secondary' : 'btn-primary';
-    clockBtn.id = 'btn-stopped-to-clock';
-    clockBtn.textContent = '50人と、時計を見る';
-    clockBtn.addEventListener('click', () => openClockScreen());
-    actions.appendChild(clockBtn);
-
     const restartBtn = document.createElement('button');
     restartBtn.type = 'button';
-    restartBtn.className = 'btn-ghost';
+    restartBtn.className = isRest ? 'btn-secondary' : 'btn-primary';
     restartBtn.id = 'btn-stopped-restart';
     restartBtn.textContent = 'はじめからやり直す';
     restartBtn.addEventListener('click', () => resetToIntro());
     actions.appendChild(restartBtn);
 
     showScreen('stopped');
-  }
-
-  /* ==================== 50 PEOPLE & CLOCK LAB ==================== */
-  function openClockScreen() {
-    if (state.screen !== 'ending') clockFrom = state.screen;
-    showScreen('clock');
-    renderClockLab();
-    startClockAutoDemo();
-  }
-
-  function startClockAutoDemo() {
-    if (state.clockDemoPlayed || prefersReducedMotion()) return;
-    state.clockDemoPlayed = true;
-    state.clockStage = 'B';
-    state.clockHour = 0;
-    renderClockLab();
-
-    for (let h = 1; h <= 9; h++) {
-      schedule(() => {
-        const rect = $('clock-caption').getBoundingClientRect();
-        if (state.screen !== 'clock' || rect.top < document.querySelector('header').getBoundingClientRect().bottom || rect.bottom > innerHeight) {
-          stopClockDemo();
-          return;
-        }
-        state.clockHour = h;
-        renderClockLab();
-      }, 1200 + h * 420, true);
-    }
-  }
-
-  function initPeopleGrid() {
-    const grid = document.getElementById('people-grid');
-    if (!grid || grid.childElementCount === 50) return;
-    let html = '';
-    for (let i = 0; i < 50; i++) {
-      html += `
-        <svg class="person-icon" viewBox="0 0 28 32" aria-hidden="true" data-person="${i}">
-          <circle cx="14" cy="9.5" r="5.5" class="p-part p-lv0"/>
-          <path d="M 4.5 29 C 4.5 21.5, 9 17.5, 14 17.5 C 19 17.5, 23.5 21.5, 23.5 29 Z" class="p-part p-lv0"/>
-        </svg>`;
-    }
-    grid.innerHTML = html;
-  }
-
-  function hourTimeWord(h) {
-    if (h === 0) return '深夜0時';
-    if (h <= 4) return `深夜${h}時`;
-    if (h <= 10) return `朝${h}時`;
-    if (h <= 15) return `昼${h}時`;
-    if (h <= 18) return `夕方${h}時`;
-    return `夜${h}時`;
-  }
-
-  function renderClockSVG(hour) {
-    const svg = document.getElementById('clock-svg');
-    if (!svg) return;
-    const cx = 110, cy = 110, r = 68;
-    const angleDeg = hour * 15 - 90;
-    const rad = (angleDeg * Math.PI) / 180;
-    const hx = cx + Math.cos(rad) * 44;
-    const hy = cy + Math.sin(rad) * 44;
-    const kx = cx + Math.cos(rad) * 52;
-    const ky = cy + Math.sin(rad) * 52;
-
-    let ticks = '';
-    for (let i = 0; i < 24; i++) {
-      const a = ((i * 15 - 90) * Math.PI) / 180;
-      const major = i % 6 === 0;
-      const r1 = major ? r - 10 : r - 5;
-      const r2 = r - 1;
-      ticks += `<line x1="${(cx + Math.cos(a) * r1).toFixed(1)}" y1="${(cy + Math.sin(a) * r1).toFixed(1)}"
-                      x2="${(cx + Math.cos(a) * r2).toFixed(1)}" y2="${(cy + Math.sin(a) * r2).toFixed(1)}"
-                      stroke="${major ? '#1A313D' : 'rgba(26,49,61,0.35)'}" stroke-width="${major ? 2.6 : 1.3}" stroke-linecap="round"/>`;
-    }
-
-    // One turn is 24 hours; the shaded part is 22:00 to 6:00.
-    svg.innerHTML = `
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#FBF6EC" stroke="#1A313D" stroke-width="2.4"/>
-      <path d="M ${cx} ${cy} L ${cx - 33} ${cy - 57.2} A 66 66 0 0 1 ${cx + 66} ${cy} Z" fill="#CBD9E0"/>
-      ${ticks}
-      <text x="110" y="30" text-anchor="middle" font-size="25" font-weight="700" fill="#1A313D">0</text>
-      <text x="198" y="119" text-anchor="middle" font-size="25" font-weight="700" fill="#1A313D">6</text>
-      <text x="110" y="211" text-anchor="middle" font-size="25" font-weight="700" fill="#1A313D">12</text>
-      <text x="20" y="119" text-anchor="middle" font-size="25" font-weight="700" fill="#1A313D">18</text>
-      <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#D65E3C" stroke-width="4.5" stroke-linecap="round"/>
-      <circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="8" fill="#D65E3C" stroke="#FBF6EC" stroke-width="2.2"/>
-      <circle cx="${cx}" cy="${cy}" r="6" fill="#1A313D"/>
-    `;
-  }
-
-  function renderClockLab() {
-    initPeopleGrid();
-    const st = state.clockStage;
-    const hr = state.clockHour;
-    const vec = st === 'A' ? HOURS50.A : (st === 'C' ? HOURS50.C : HOURS50.B[hr]);
-
-    // Tabs
-    ['A', 'B', 'C'].forEach((k) => {
-      const btn = document.getElementById('tab-stage-' + k);
-      if (btn) btn.setAttribute('aria-selected', k === st ? 'true' : 'false');
-    });
-
-    // Hour controls
-    const hourText = `${hr}時（${hourTimeWord(hr)}）`;
-    document.getElementById('clock-slider').value = String(hr);
-    document.getElementById('clock-hour-label').textContent = hourText;
-    const pillEl = document.getElementById('clock-hour-pill');
-    if (pillEl) pillEl.textContent = hourText;
-    document.querySelectorAll('.hour-presets [data-hour]').forEach((b) => {
-      b.classList.toggle('active', Number(b.dataset.hour) === hr);
-    });
-    renderClockSVG(hr);
-
-    // Update 50 people icons with subtle animation on changed people
-    const counts = [0, 0, 0, 0];
-    const icons = document.querySelectorAll('#people-grid .person-icon');
-    const nextLevels = new Array(50);
-    const animateChange = !prefersReducedMotion() && Array.isArray(state.prevPeopleLevels);
-
-    for (let i = 0; i < 50; i++) {
-      const lv = Number(vec[i]);
-      nextLevels[i] = lv;
-      counts[lv]++;
-      const icon = icons[i];
-      if (icon) {
-        const changed = animateChange && state.prevPeopleLevels[i] !== lv;
-        icon.querySelectorAll('.p-part').forEach((p) => {
-          p.setAttribute('class', 'p-part p-lv' + lv);
-        });
-        if (changed) {
-          icon.classList.remove('just-changed');
-          void icon.offsetWidth;
-          icon.classList.add('just-changed');
-        }
-      }
-    }
-    state.prevPeopleLevels = nextLevels;
-    $('people-grid').setAttribute('aria-label',`架空の50人。試作の判定は、リスク${counts[3]}人、兆候${counts[2]}人、軽い変化${counts[1]}人、元気${counts[0]}人`);
-
-    const riskEl = document.getElementById('clock-risk-num');
-    riskEl.textContent = String(counts[3]);
-    riskEl.classList.toggle('is-zero', counts[3] === 0);
-
-    document.getElementById('people-legend').innerHTML = `
-      <span><span class="pl-dot lv3"></span>「リスク」 ${counts[3]}人</span>
-      <span><span class="pl-dot lv2"></span>「兆候」 ${counts[2]}人</span>
-      <span><span class="pl-dot lv1"></span>「軽い変化」 ${counts[1]}人</span>
-      <span><span class="pl-dot lv0"></span>「元気」 ${counts[0]}人</span>
-    `;
-
-    $('clock-caption').textContent = {
-      A:'どの時刻でも、50人全員が「リスク」です。',
-      B:'同じ50人なのに、時刻だけで変わっています',
-      C:'時刻では変わらなくなりました。この17人が正しいかどうかは、まだ分かりません。'
-    }[st];
-    const explain = document.getElementById('clock-stage-explain');
-    if (st === 'A') {
-      explain.innerHTML = '<strong>A 最初の試作：</strong>何時に動かしても50人全員が「リスク」。チャットの書き込み記録が1件もないのを「2週間ずっとだまっている」と数え、さらに昼と夜も逆になっていました。';
-    } else if (st === 'B') {
-      explain.innerHTML = '<strong>B 半分直した（記録を足し、日本時間に直した段階）：</strong>架空データの時刻を「いまから何時間前」で作っていたため、<strong>同じ50人なのに</strong>、朝8〜10時は0人、15時は14人、深夜0時は34人と、動かす時刻だけで変わってしまいました。';
-    } else {
-      explain.innerHTML = '<strong>C 直したあと：</strong>同じ記録なら、どの時刻に計算しても「リスク」は17人になりました。';
-    }
-
-    renderRhythmLab();
-  }
-
-  function renderRhythmLab() {
-    const h = state.rhythmHour;
-    document.getElementById('rhythm-slider').value = String(h);
-    const labelSuffix = h === 14 ? '（昼の2時）' : (h === 1 ? '（夜中の1時）' : `（${hourTimeWord(h)}）`);
-    document.getElementById('rhythm-hour-label').textContent = `毎日 ${h}時${labelSuffix}`;
-
-    document.querySelectorAll('[data-rhour]').forEach((b) => {
-      b.classList.toggle('active', Number(b.dataset.rhour) === h);
-    });
-
-    const beforeHigh = h >= 7 && h <= 16;
-    const afterHigh  = h >= 22 || h <= 7;
-
-    const bCard = document.getElementById('rhythm-before-card');
-    const aCard = document.getElementById('rhythm-after-card');
-    bCard.classList.toggle('is-high', beforeHigh);
-    aCard.classList.toggle('is-high', afterHigh);
-
-    document.getElementById('rhythm-before-score').textContent = beforeHigh ? '100' : '0';
-    document.getElementById('rhythm-before-label').textContent = beforeHigh ? '「7〜16時」' : '「7〜16時の外」';
-
-    document.getElementById('rhythm-after-score').textContent = afterHigh ? '100' : '0';
-    document.getElementById('rhythm-after-label').textContent = afterHigh ? '「深夜〜早朝の時間帯」' : '「日中の時間帯」';
-  }
-
-  function setupClockDrag() {
-    const svg = document.getElementById('clock-svg');
-    if (!svg) return;
-    let dragging = false;
-
-    const updateFromPointer = (ev) => {
-      const rect = svg.getBoundingClientRect();
-      const x = ev.clientX - (rect.left + rect.width / 2);
-      const y = ev.clientY - (rect.top + rect.height / 2);
-      let deg = (Math.atan2(y, x) * 180) / Math.PI + 90;
-      if (deg < 0) deg += 360;
-      const hr = Math.round(deg / 15) % 24;
-      if (hr !== state.clockHour) {
-        state.clockHour = hr;
-        renderClockLab();
-      }
-    };
-
-    svg.addEventListener('pointerdown', (ev) => {
-      stopClockDemo();
-      dragging = true;
-      svg.setPointerCapture(ev.pointerId);
-      updateFromPointer(ev);
-    });
-    svg.addEventListener('pointermove', (ev) => {
-      if (dragging) updateFromPointer(ev);
-    });
-    svg.addEventListener('pointerup', () => { dragging = false; });
-    svg.addEventListener('pointercancel', () => { dragging = false; });
   }
 
   /* ==================== SETUP & MID-WAY PROMISE SYNC ==================== */
@@ -4027,8 +2460,7 @@ body:has(.overlay.open) { overflow: hidden; }
     const empty = state.share === 'some' && !onCount;
     $('btn-begin-days').disabled = !state.freq || !state.share || empty;
     $('promise-perm-note').textContent = empty ? '見せる記録を選んでください。' :
-      state.share === 'none' ? '記録を使わずに、約束の日に声をかけます。' :
-      state.share ? `選んだ${onCount}つの記録だけを見ます。` : '';
+      '';
   }
   function syncMidPromiseControls() {
     document.getElementById('mid-freq-1').classList.toggle('selected', state.freq === '1');
@@ -4050,7 +2482,6 @@ body:has(.overlay.open) { overflow: hidden; }
       c.classList.remove('selected');
       c.setAttribute('aria-pressed', 'false');
     });
-    document.getElementById('btn-to-promise').disabled = true;
     showScreen('intro');
   }
 
@@ -4060,8 +2491,6 @@ body:has(.overlay.open) { overflow: hidden; }
       const link = ev.target.closest('[data-help]');
       if (link) openModal('modal-sos',link);
     });
-    document.addEventListener('pointerdown',stopClockDemo);
-    window.addEventListener('scroll', () => { if (scrollY > 0) stopClockDemo(); });
     // Topbar
     document.getElementById('btn-home').addEventListener('click', () => {
       if (state.screen === 'play') openModal('modal-pause');
@@ -4100,12 +2529,10 @@ body:has(.overlay.open) { overflow: hidden; }
         renderThreadSVG(false);
         scrollChatToBottom();
       }
-      if (state.screen === 'reveal') renderRevealThreadSVG();
     });
 
     // Intro
     document.getElementById('btn-start-ren').addEventListener('click', () => showScreen('feeling'));
-    document.getElementById('btn-jump-clock').addEventListener('click', () => openClockScreen());
 
     // Feeling screen
     document.querySelectorAll('#feeling-options .choice-card').forEach((card) => {
@@ -4116,16 +2543,10 @@ body:has(.overlay.open) { overflow: hidden; }
           c.classList.toggle('selected', on);
           c.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-        document.getElementById('btn-to-promise').disabled = false;
+        updatePromiseUI();
+        showScreen('promise');
       });
     });
-    document.getElementById('btn-back-intro').addEventListener('click', () => showScreen('intro'));
-    document.getElementById('btn-to-promise').addEventListener('click', () => {
-      if (!state.feeling) return;
-      updatePromiseUI();
-      showScreen('promise');
-    });
-
     // Promise screen
     document.querySelectorAll('[data-freq]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -4191,60 +2612,13 @@ body:has(.overlay.open) { overflow: hidden; }
     document.querySelectorAll('#reframe-tabs .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => setReframeTab(btn.dataset.rf));
     });
-    document.getElementById('btn-to-clock').addEventListener('click', () => openClockScreen());
     document.getElementById('btn-retry-from-reveal').addEventListener('click', () => {
       resetToIntro();
       showScreen('feeling');
     });
 
-    // Clock & Rhythm lab
-    ['A', 'B', 'C'].forEach((k) => {
-      document.getElementById('tab-stage-' + k).addEventListener('click', () => {
-        stopClockDemo();
-        state.clockStage = k;
-        renderClockLab();
-      });
-    });
-    document.getElementById('clock-slider').addEventListener('pointerdown', () => stopClockDemo());
-    document.getElementById('clock-slider').addEventListener('input', (ev) => {
-      stopClockDemo();
-      state.clockHour = Number(ev.target.value);
-      renderClockLab();
-    });
-    document.querySelectorAll('.hour-presets [data-hour]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        stopClockDemo();
-        state.clockHour = Number(btn.dataset.hour);
-        renderClockLab();
-      });
-    });
-    setupClockDrag();
-
-    document.getElementById('rhythm-slider').addEventListener('input', (ev) => {
-      state.rhythmHour = Number(ev.target.value);
-      renderRhythmLab();
-    });
-    document.querySelectorAll('[data-rhour]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.rhythmHour = Number(btn.dataset.rhour);
-        renderRhythmLab();
-      });
-    });
-
-    document.getElementById('btn-to-ending').addEventListener('click', () => showScreen('ending'));
-    document.getElementById('btn-clock-to-ren').addEventListener('click', () => { resetToIntro(); showScreen('feeling'); });
-
-    // Ending screen
-    document.getElementById('btn-end-restart').addEventListener('click', () => {
-      resetToIntro();
-      showScreen('feeling');
-    });
-    document.getElementById('btn-end-to-clock').addEventListener('click', () => openClockScreen());
-    document.getElementById('btn-end-home').addEventListener('click', () => resetToIntro());
-
     window.addEventListener('popstate',goBack);
     updatePromiseUI();
-    renderClockLab();
     offerTrip();
   }
 
@@ -4265,10 +2639,6 @@ body:has(.overlay.open) { overflow: hidden; }
     outreachDays: [...state.outreachDays],
     replyFollowupsCount: state.replyFollowupsCount,
     receivedMessages: state.receivedMessages.map((m) => ({ ...m })),
-    clockStage: state.clockStage,
-    clockHour: state.clockHour,
-    clockDemoPlayed: state.clockDemoPlayed,
-    rhythmHour: state.rhythmHour,
     activeTimers: state.timers.size
   });
 
